@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spin the Wheel Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --deep-plum: #502064;
+      --crimson-wine: #6B0F1A;
+      --ink-black: #1A1A1A;
+      --royal-violet: #6B3A7E;
+      --soft-lilac: #D8B4D9;
+      --blush-pink: #F48FB1;
+      --bg-light: #FAF7FC;
+      --card-bg: #FFFFFF;
+      --card-tint: #F4EDF8;
+      --border-subtle: rgba(107, 58, 126, 0.22);
+      --shadow-soft: 0 10px 28px rgba(80, 32, 100, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Century Gothic", CenturyGothic, AppleGothic, sans-serif;
+      background: radial-gradient(circle at top left, #F5ECF9 0%, var(--bg-light) 55%, #FDF9FE 100%);
+      color: var(--ink-black);
+      min-height: 100vh;
+      padding: 20px;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, .winner-word {
+      font-family: "Cinzel", Georgia, serif;
+      color: var(--deep-plum);
+      letter-spacing: 0.04em;
+    }
+
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Header */
+    .top-bar {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-top: 4px solid var(--deep-plum);
+      border-radius: 16px;
+      padding: 18px 24px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .title-group h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .title-group p {
+      font-size: 0.88rem;
+      color: var(--royal-violet);
+      margin-top: 2px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      font-family: "Century Gothic", CenturyGothic, AppleGothic, sans-serif;
+      font-weight: 700;
+      font-size: 0.84rem;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.2s ease, filter 0.2s ease, opacity 0.2s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--deep-plum);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(80, 32, 100, 0.22);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--royal-violet);
+    }
+
+    .btn-secondary {
+      background: var(--soft-lilac);
+      color: var(--ink-black);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #CBB0D6;
+    }
+
+    .btn-accent {
+      background: var(--blush-pink);
+      color: var(--ink-black);
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      filter: brightness(0.96);
+    }
+
+    .btn-danger {
+      background: var(--crimson-wine);
+      color: #FFFFFF;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      filter: brightness(1.12);
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--deep-plum);
+      border: 1.5px solid var(--royal-violet);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--card-tint);
+    }
+
+    .mini-btn {
+      padding: 5px 9px;
+      font-size: 0.75rem;
+      border-radius: 7px;
+    }
+
+    /* Layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 940px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--soft-lilac);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .panel-header h2 {
+      font-size: 1.22rem;
+    }
+
+    /* Wheel Stage */
+    .wheel-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .wheel-wrapper {
+      position: relative;
+      width: 390px;
+      height: 390px;
+      max-width: 84vw;
+      max-height: 84vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      padding: 10px;
+      background: linear-gradient(135deg, var(--soft-lilac), var(--blush-pink));
+      box-shadow: 0 14px 32px rgba(80, 32, 100, 0.16);
+    }
+
+    .pointer-arrow {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 16px solid transparent;
+      border-right: 16px solid transparent;
+      border-top: 32px solid var(--crimson-wine);
+      filter: drop-shadow(0 4px 6px rgba(26, 26, 26, 0.25));
+      z-index: 10;
+    }
+
+    #wheelCanvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #FFFFFF;
+      display: block;
+    }
+
+    .center-hub {
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--deep-plum);
+      color: #FFFFFF;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 4px 14px rgba(26, 26, 26, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Cinzel", Georgia, serif;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    .spin-cta {
+      padding: 13px 32px;
+      font-size: 1rem;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+    }
+
+    .winner-card {
+      width: 100%;
+      background: var(--card-tint);
+      border: 1.5px solid var(--soft-lilac);
+      border-radius: 14px;
+      padding: 14px 18px;
+      text-align: center;
+      min-height: 82px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .winner-card.active-winner {
+      background: #F6E6FC;
+      border-color: var(--deep-plum);
+      animation: winnerPop 0.4s ease;
+    }
+
+    @keyframes winnerPop {
+      0% { transform: scale(0.94); }
+      65% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    .winner-caption {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--royal-violet);
+      font-weight: 700;
+    }
+
+    .winner-word {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--crimson-wine);
+      word-break: break-word;
+    }
+
+    .option-toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--royal-violet);
+      font-weight: 700;
+    }
+
+    /* Sidebar */
+    .sidebar-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .small-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--royal-violet);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    textarea {
+      font-family: "Century Gothic", CenturyGothic, AppleGothic, sans-serif;
+      font-size: 0.88rem;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--soft-lilac);
+      background: var(--bg-light);
+      color: var(--ink-black);
+      width: 100%;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--deep-plum);
+      background: #FFFFFF;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 84px;
+    }
+
+    .inline-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .lists-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .lists-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sub-box {
+      background: var(--bg-light);
+      border: 1px solid var(--soft-lilac);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sub-box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--deep-plum);
+    }
+
+    .pill-list {
+      max-height: 180px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 2px;
+    }
+
+    .pill-item {
+      background: #FFFFFF;
+      border: 1px solid var(--soft-lilac);
+      border-radius: 8px;
+      padding: 6px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.82rem;
+    }
+
+    .pill-item.eliminated {
+      background: #FDEEEF;
+      border-color: rgba(107, 15, 26, 0.28);
+      color: var(--crimson-wine);
+    }
+
+    .pill-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .pill-actions {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Confetti */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--deep-plum);
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(26, 26, 26, 0.22);
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="title-group">
+        <h1>SPIN THE WHEEL</h1>
+        <p>True Random Selection &bull; Custom Words &bull; Instant Elimination</p>
+      </div>
+
+      <div class="toolbar-actions">
+        <button class="btn-outline" id="soundBtn" type="button">Sound: ON</button>
+        <button class="btn-secondary" id="saveBtn" type="button">Save Wheel</button>
+        <button class="btn-outline" id="resetEliminatedBtn" type="button">Reset Eliminated</button>
+        <button class="btn-danger" id="clearAllBtn" type="button">Clear List</button>
+        <button class="btn-primary" id="newWheelBtn" type="button">New Wheel</button>
+      </div>
+    </header>
+
+    <!-- Main Grid -->
+    <main class="main-grid">
+      <!-- Left: Wheel & Result -->
+      <section class="panel wheel-stage">
+        <div class="panel-header" style="width: 100%;">
+          <h2>Wheel Stage</h2>
+          <span class="small-label" style="margin: 0;">Active Options: <strong id="activeCountLabel">0</strong></span>
+        </div>
+
+        <div class="wheel-wrapper">
+          <div class="pointer-arrow" aria-hidden="true"></div>
+          <canvas id="wheelCanvas" width="520" height="520"></canvas>
+          <div class="center-hub">SPIN</div>
+        </div>
+
+        <button class="btn-primary spin-cta" id="spinBtn" type="button">SPIN THE WHEEL</button>
+
+        <label class="option-toggle-row">
+          <input type="checkbox" id="autoEliminateToggle" checked />
+          Automatically eliminate picked word after spin
+        </label>
+
+        <div class="winner-card" id="winnerCard">
+          <span class="winner-caption">Selected Result</span>
+          <div class="winner-word" id="winnerText">Ready to Spin</div>
+        </div>
+      </section>
+
+      <!-- Right: Add Words & Active / Eliminated Lists -->
+      <aside class="sidebar-stack">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Add Words</h2>
+          </div>
+
+          <div class="control-group">
+            <div>
+              <label class="small-label" for="singleWordInput">Single Word / Phrase</label>
+              <div class="inline-row">
+                <input type="text" id="singleWordInput" placeholder="Enter any word or phrase..." />
+                <button class="btn-primary" id="addSingleBtn" type="button">Add</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="small-label" for="bulkWordsInput">Unlimited Bulk Words (one per line or comma-separated)</label>
+              <textarea id="bulkWordsInput" placeholder="Aurora&#10;Velvet&#10;Eclipse&#10;Solstice&#10;Labyrinth"></textarea>
+              <div class="inline-row" style="margin-top: 6px;">
+                <button class="btn-secondary" id="addBulkBtn" type="button">Add All to Wheel</button>
+                <button class="btn-outline" id="sampleWordsBtn" type="button">Load Sample Set</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Words Pool</h2>
+          </div>
+
+          <div class="lists-grid">
+            <!-- Active Words -->
+            <div class="sub-box">
+              <div class="sub-box-header">
+                <span>On Wheel (<span id="activePoolCount">0</span>)</span>
+              </div>
+              <div class="pill-list" id="activeList"></div>
+            </div>
+
+            <!-- Eliminated Words -->
+            <div class="sub-box">
+              <div class="sub-box-header">
+                <span>Eliminated (<span id="eliminatedPoolCount">0</span>)</span>
+              </div>
+              <div class="pill-list" id="eliminatedList"></div>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "spin_the_wheel_studio_v1";
+
+      const SAMPLE_WORDS = [
+        "Velvet",
+        "Eclipse",
+        "Solstice",
+        "Labyrinth",
+        "Crimson",
+        "Mirage",
+        "Cascade",
+        "Zenith"
+      ];
+
+      // Light-friendly harmonious slice palette using requested colors + soft tints
+      const SLICE_PALETTE = [
+        { bg: "#502064", fg: "#FFFFFF" },
+        { bg: "#F48FB1", fg: "#1A1A1A" },
+        { bg: "#6B3A7E", fg: "#FFFFFF" },
+        { bg: "#D8B4D9", fg: "#1A1A1A" },
+        { bg: "#6B0F1A", fg: "#FFFFFF" },
+        { bg: "#EBD6F2", fg: "#1A1A1A" }
+      ];
+
+      let state = {
+        activeWords: [...SAMPLE_WORDS],
+        eliminatedWords: [],
+        lastWinner: null,
+        autoEliminate: true,
+        soundEnabled: true,
+        rotation: 0 // in radians
+      };
+
+      let isSpinning = false;
+      let audioCtx = null;
+
+      const els = {
+        wheelCanvas: document.getElementById("wheelCanvas"),
+        spinBtn: document.getElementById("spinBtn"),
+        winnerCard: document.getElementById("winnerCard"),
+        winnerText: document.getElementById("winnerText"),
+        activeCountLabel: document.getElementById("activeCountLabel"),
+        autoEliminateToggle: document.getElementById("autoEliminateToggle"),
+        singleWordInput: document.getElementById("singleWordInput"),
+        addSingleBtn: document.getElementById("addSingleBtn"),
+        bulkWordsInput: document.getElementById("bulkWordsInput"),
+        addBulkBtn: document.getElementById("addBulkBtn"),
+        sampleWordsBtn: document.getElementById("sampleWordsBtn"),
+        activeList: document.getElementById("activeList"),
+        eliminatedList: document.getElementById("eliminatedList"),
+        activePoolCount: document.getElementById("activePoolCount"),
+        eliminatedPoolCount: document.getElementById("eliminatedPoolCount"),
+        soundBtn: document.getElementById("soundBtn"),
+        saveBtn: document.getElementById("saveBtn"),
+        resetEliminatedBtn: document.getElementById("resetEliminatedBtn"),
+        clearAllBtn: document.getElementById("clearAllBtn"),
+        newWheelBtn: document.getElementById("newWheelBtn"),
+        toast: document.getElementById("toast")
+      };
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          els.toast.classList.remove("show");
+        }, 2300);
+      }
+
+      // Cryptographically strong random integer in [0, max - 1]
+      function randomInt(max) {
+        if (max <= 1) return 0;
+        const array = new Uint32Array(1);
+        const limit = Math.floor(0x100000000 / max) * max;
+        let val;
+        do {
+          window.crypto.getRandomValues(array);
+          val = array[0];
+        } while (val >= limit);
+        return val % max;
+      }
+
+      // Random float in [0, 1)
+      function randomFloat() {
+        const array = new Uint32Array(1);
+        window.crypto.getRandomValues(array);
+        return array[0] / 0x100000000;
+      }
+
+      // Web Audio API Sound Effects
+      function playSound(kind) {
+        if (!state.soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+          const now = audioCtx.currentTime;
+
+          if (kind === "tick") {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(760, now);
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.05);
+          } else if (kind === "win") {
+            const notes = [523.25, 659.25, 783.99, 1046.5];
+            notes.forEach((freq, idx) => {
+              const osc = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              osc.type = "triangle";
+              osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+              gain.gain.setValueAtTime(0.16, now + idx * 0.1);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.28);
+              osc.connect(gain);
+              gain.connect(audioCtx.destination);
+              osc.start(now + idx * 0.1);
+              osc.stop(now + idx * 0.1 + 0.3);
+            });
+          } else if (kind === "add") {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(587.33, now);
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.11);
+          }
+        } catch (e) {
+          // Ignore audio errors
+        }
+      }
+
+      // Confetti Burst
+      function fireConfetti() {
+        const canvas = document.getElementById("confettiCanvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const palette = ["#502064", "#6B0F1A", "#6B3A7E", "#D8B4D9", "#F48FB1"];
+        const particles = Array.from({ length: 110 }, () => ({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 180,
+          w: 7 + Math.random() * 7,
+          h: 10 + Math.random() * 8,
+          color: palette[randomInt(palette.length)],
+          vx: (randomFloat() - 0.5) * 3.4,
+          vy: 2.8 + randomFloat() * 4.2,
+          rot: randomFloat() * 360,
+          vRot: (randomFloat() - 0.5) * 10
+        }));
+
+        let tick = 0;
+        function frame() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          particles.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vRot;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rot * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          });
+          tick++;
+          if (tick < 140) {
+            requestAnimationFrame(frame);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+          }
+        }
+        frame();
+      }
+
+      // Draw Wheel on Canvas
+      function drawWheel() {
+        const canvas = els.wheelCanvas;
+        const ctx = canvas.getContext("2d");
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+        const radius = Math.min(cx, cy) - 8;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const words = state.activeWords;
+        if (!words.length) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+          ctx.fillStyle = "#F4EDF8";
+          ctx.fill();
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = "#D8B4D9";
+          ctx.stroke();
+
+          ctx.fillStyle = "#502064";
+          ctx.font = 'bold 20px "Century Gothic", sans-serif';
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("No active words on wheel", cx, cy);
+          return;
+        }
+
+        const arc = (Math.PI * 2) / words.length;
+
+        words.forEach((word, i) => {
+          const startAngle = state.rotation + i * arc;
+          const endAngle = startAngle + arc;
+          const theme = SLICE_PALETTE[i % SLICE_PALETTE.length];
+
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, radius, startAngle, endAngle);
+          ctx.closePath();
+          ctx.fillStyle = theme.bg;
+          ctx.fill();
+
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = "#FFFFFF";
+          ctx.stroke();
+
+          // Text label along slice bisector
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(startAngle + arc / 2);
+          ctx.textAlign = "right";
+          ctx.textBaseline = "middle";
+          ctx.fillStyle = theme.fg;
+
+          const fontSize = words.length > 18 ? 13 : words.length > 12 ? 15 : 18;
+          ctx.font = `bold ${fontSize}px "Century Gothic", sans-serif`;
+
+          const displayLabel = word.length > 16 ? word.slice(0, 15) + "…" : word;
+          ctx.fillText(displayLabel, radius - 22, 0);
+          ctx.restore();
+        });
+
+        // Outer border ring
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = "#502064";
+        ctx.stroke();
+      }
+
+      // Spin Mechanics (True Random Winner + Angle Alignment)
+      function spinWheel() {
+        if (isSpinning) return;
+        if (!state.activeWords.length) {
+          showToast("Add words to the wheel or reset eliminated words first.");
+          return;
+        }
+
+        isSpinning = true;
+        els.spinBtn.disabled = true;
+        els.winnerCard.classList.remove("active-winner");
+        els.winnerText.textContent = "Spinning...";
+
+        const count = state.activeWords.length;
+        const winnerIndex = randomInt(count);
+        const arc = (Math.PI * 2) / count;
+
+        // Pointer is at top (-Math.PI / 2). Slice `winnerIndex` spans [winnerIndex * arc, (winnerIndex + 1) * arc]
+        // Place pointer inside winnerIndex with a small random margin from borders
+        const margin = Math.min(arc * 0.18, 0.08);
+        const offsetInsideSlice = margin + randomFloat() * Math.max(0.02, arc - margin * 2);
+        const pointerAngle = -Math.PI / 2;
+
+        // Desired final angle modulo 2*PI so pointer lands inside winnerIndex
+        let targetMod = (pointerAngle - (winnerIndex * arc + offsetInsideSlice)) % (Math.PI * 2);
+        if (targetMod < 0) targetMod += Math.PI * 2;
+
+        const currentMod = ((state.rotation % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        let deltaToTarget = targetMod - currentMod;
+        if (deltaToTarget < 0) deltaToTarget += Math.PI * 2;
+
+        const extraSpins = (5 + randomInt(4)) * Math.PI * 2;
+        const startRotation = state.rotation;
+        const totalDelta = extraSpins + deltaToTarget;
+        const duration = 3800 + randomInt(900);
+        const startTime = performance.now();
+
+        let lastTickSegment = -1;
+
+        function easeOutQuart(t) {
+          return 1 - Math.pow(1 - t, 4);
+        }
+
+        function step(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(1, elapsed / duration);
+          const eased = easeOutQuart(progress);
+
+          state.rotation = startRotation + totalDelta * eased;
+          drawWheel();
+
+          // Tick sound when crossing slice boundary under top pointer
+          const normalized = (((-Math.PI / 2 - state.rotation) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+          const currentSegment = Math.floor(normalized / arc) % count;
+          if (currentSegment !== lastTickSegment) {
+            lastTickSegment = currentSegment;
+            playSound("tick");
+          }
+
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            finishSpin(winnerIndex);
+          }
+        }
+
+        requestAnimationFrame(step);
+      }
+
+      function finishSpin(winnerIndex) {
+        const chosenWord = state.activeWords[winnerIndex];
+        state.lastWinner = chosenWord;
+
+        if (state.autoEliminate) {
+          state.activeWords.splice(winnerIndex, 1);
+          state.eliminatedWords.unshift(chosenWord);
+        }
+
+        isSpinning = false;
+        els.spinBtn.disabled = state.activeWords.length === 0;
+        els.winnerCard.classList.add("active-winner");
+        els.winnerText.textContent = chosenWord;
+
+        playSound("win");
+        fireConfetti();
+        autoSave();
+        renderAll();
+      }
+
+      // Pool & List Actions
+      function parseInputWords(raw) {
+        return raw
+          .split(/[\n,]+/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+      }
+
+      function addSingleWord() {
+        const val = els.singleWordInput.value.trim();
+        if (!val) {
+          showToast("Please type a word or phrase.");
+          return;
+        }
+        state.activeWords.push(val);
+        els.singleWordInput.value = "";
+        playSound("add");
+        autoSave();
+        renderAll();
+        showToast(`Added "${val}".`);
+      }
+
+      function addBulkWords() {
+        const items = parseInputWords(els.bulkWordsInput.value);
+        if (!items.length) {
+          showToast("Enter at least one word to add.");
+          return;
+        }
+        state.activeWords.push(...items);
+        els.bulkWordsInput.value = "";
+        playSound("add");
+        autoSave();
+        renderAll();
+        showToast(`Added ${items.length} word(s) to the wheel.`);
+      }
+
+      function eliminateActiveAt(idx) {
+        if (isSpinning) return;
+        const [removed] = state.activeWords.splice(idx, 1);
+        if (removed) {
+          state.eliminatedWords.unshift(removed);
+          autoSave();
+          renderAll();
+          showToast(`Eliminated "${removed}".`);
+        }
+      }
+
+      function restoreEliminatedAt(idx) {
+        if (isSpinning) return;
+        const [restored] = state.eliminatedWords.splice(idx, 1);
+        if (restored) {
+          state.activeWords.push(restored);
+          autoSave();
+          renderAll();
+          showToast(`Restored "${restored}" to wheel.`);
+        }
+      }
+
+      function resetEliminated() {
+        if (isSpinning) return;
+        if (!state.eliminatedWords.length) {
+          showToast("No eliminated words to reset.");
+          return;
+        }
+        state.activeWords.push(...state.eliminatedWords);
+        state.eliminatedWords = [];
+        autoSave();
+        renderAll();
+        showToast("All eliminated words restored!");
+      }
+
+      function clearAll() {
+        if (isSpinning) return;
+        state.activeWords = [];
+        state.eliminatedWords = [];
+        state.lastWinner = null;
+        els.winnerText.textContent = "List Cleared";
+        els.winnerCard.classList.remove("active-winner");
+        autoSave();
+        renderAll();
+        showToast("All words cleared.");
+      }
+
+      function newWheel() {
+        if (isSpinning) return;
+        state.activeWords = [];
+        state.eliminatedWords = [];
+        state.lastWinner = null;
+        state.rotation = 0;
+        els.winnerText.textContent = "New Wheel Ready — Add Words";
+        els.winnerCard.classList.remove("active-winner");
+        els.singleWordInput.focus();
+        autoSave();
+        renderAll();
+        showToast("Started a fresh wheel.");
+      }
+
+      // Rendering Lists & Controls
+      function renderLists() {
+        els.activeCountLabel.textContent = state.activeWords.length;
+        els.activePoolCount.textContent = state.activeWords.length;
+        els.eliminatedPoolCount.textContent = state.eliminatedWords.length;
+        els.spinBtn.disabled = isSpinning || state.activeWords.length === 0;
+        els.autoEliminateToggle.checked = state.autoEliminate;
+        els.soundBtn.textContent = state.soundEnabled ? "Sound: ON" : "Sound: OFF";
+
+        els.activeList.innerHTML = "";
+        state.activeWords.forEach((word, idx) => {
+          const item = document.createElement("div");
+          item.className = "pill-item";
+
+          const label = document.createElement("span");
+          label.className = "pill-label";
+          label.textContent = word;
+          label.title = word;
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-outline mini-btn";
+          delBtn.textContent = "Remove";
+          delBtn.addEventListener("click", () => eliminateActiveAt(idx));
+
+          item.appendChild(label);
+          item.appendChild(delBtn);
+          els.activeList.appendChild(item);
+        });
+
+        els.eliminatedList.innerHTML = "";
+        state.eliminatedWords.forEach((word, idx) => {
+          const item = document.createElement("div");
+          item.className = "pill-item eliminated";
+
+          const label = document.createElement("span");
+          label.className = "pill-label";
+          label.textContent = word;
+          label.title = word;
+
+          const restoreBtn = document.createElement("button");
+          restoreBtn.type = "button";
+          restoreBtn.className = "btn-secondary mini-btn";
+          restoreBtn.textContent = "Restore";
+          restoreBtn.addEventListener("click", () => restoreEliminatedAt(idx));
+
+          item.appendChild(label);
+          item.appendChild(restoreBtn);
+          els.eliminatedList.appendChild(item);
+        });
+      }
+
+      function renderAll() {
+        renderLists();
+        drawWheel();
+      }
+
+      // Persistence (localStorage)
+      function autoSave() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage issues
+        }
+      }
+
+      function loadSaved(notify = false) {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return false;
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+          if (state.lastWinner) {
+            els.winnerText.textContent = state.lastWinner;
+          }
+          if (notify) showToast("Wheel loaded from browser storage.");
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      // Event Listeners
+      els.spinBtn.addEventListener("click", spinWheel);
+
+      els.autoEliminateToggle.addEventListener("change", (e) => {
+        state.autoEliminate = e.target.checked;
+        autoSave();
+      });
+
+      els.addSingleBtn.addEventListener("click", addSingleWord);
+      els.singleWordInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") addSingleWord();
+      });
+
+      els.addBulkBtn.addEventListener("click", addBulkWords);
+
+      els.sampleWordsBtn.addEventListener("click", () => {
+        if (isSpinning) return;
+        state.activeWords = [...SAMPLE_WORDS];
+        state.eliminatedWords = [];
+        state.lastWinner = null;
+        els.winnerText.textContent = "Sample Set Loaded";
+        els.winnerCard.classList.remove("active-winner");
+        autoSave();
+        renderAll();
+        showToast("Sample words loaded.");
+      });
+
+      els.soundBtn.addEventListener("click", () => {
+        state.soundEnabled = !state.soundEnabled;
+        autoSave();
+        renderLists();
+        if (state.soundEnabled) playSound("add");
+      });
+
+      els.saveBtn.addEventListener("click", () => {
+        autoSave();
+        showToast("Wheel saved in browser!");
+      });
+
+      els.resetEliminatedBtn.addEventListener("click", resetEliminated);
+      els.clearAllBtn.addEventListener("click", clearAll);
+      els.newWheelBtn.addEventListener("click", newWheel);
+
+      // Init
+      loadSaved(false);
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
