@@ -128,10 +128,6 @@
       color: var(--ink-black);
     }
 
-    .btn-accent:hover:not(:disabled) {
-      filter: brightness(0.96);
-    }
-
     .btn-danger {
       background: var(--crimson-wine);
       color: #FFFFFF;
@@ -204,10 +200,10 @@
 
     .wheel-wrapper {
       position: relative;
-      width: 390px;
-      height: 390px;
-      max-width: 84vw;
-      max-height: 84vw;
+      width: 400px;
+      height: 400px;
+      max-width: 86vw;
+      max-height: 86vw;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -273,12 +269,12 @@
       border-radius: 14px;
       padding: 14px 18px;
       text-align: center;
-      min-height: 82px;
+      min-height: 92px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
       transition: all 0.25s ease;
     }
 
@@ -300,6 +296,28 @@
       letter-spacing: 0.08em;
       color: var(--royal-violet);
       font-weight: 700;
+    }
+
+    .winner-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .winner-img {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid var(--deep-plum);
+      background: #FFFFFF;
+      display: none;
+    }
+
+    .winner-img.has-img {
+      display: block;
     }
 
     .winner-word {
@@ -328,7 +346,7 @@
     .control-group {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .small-label {
@@ -353,7 +371,7 @@
       transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    input:focus,
+    input[type="text"]:focus,
     textarea:focus {
       border-color: var(--deep-plum);
       background: #FFFFFF;
@@ -361,7 +379,47 @@
 
     textarea {
       resize: vertical;
-      min-height: 84px;
+      min-height: 76px;
+    }
+
+    .upload-box {
+      background: var(--bg-light);
+      border: 1.5px dashed var(--royal-violet);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .upload-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .upload-preview {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1.5px solid var(--soft-lilac);
+      background: #FFFFFF;
+      display: none;
+      flex-shrink: 0;
+    }
+
+    .upload-preview.show {
+      display: block;
+    }
+
+    .upload-meta {
+      font-size: 0.78rem;
+      color: var(--royal-violet);
+      font-weight: 700;
     }
 
     .inline-row {
@@ -403,7 +461,7 @@
     }
 
     .pill-list {
-      max-height: 180px;
+      max-height: 200px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -415,7 +473,7 @@
       background: #FFFFFF;
       border: 1px solid var(--soft-lilac);
       border-radius: 8px;
-      padding: 6px 9px;
+      padding: 6px 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -429,17 +487,27 @@
       color: var(--crimson-wine);
     }
 
+    .pill-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .pill-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid var(--soft-lilac);
+      flex-shrink: 0;
+    }
+
     .pill-label {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
       font-weight: 700;
-    }
-
-    .pill-actions {
-      display: flex;
-      gap: 4px;
-      flex-shrink: 0;
     }
 
     /* Confetti */
@@ -483,7 +551,7 @@
     <header class="top-bar">
       <div class="title-group">
         <h1>SPIN THE WHEEL</h1>
-        <p>True Random Selection &bull; Custom Words &bull; Instant Elimination</p>
+        <p>True Random Selection &bull; Custom Words &amp; Device Images &bull; Instant Elimination</p>
       </div>
 
       <div class="toolbar-actions">
@@ -506,7 +574,7 @@
 
         <div class="wheel-wrapper">
           <div class="pointer-arrow" aria-hidden="true"></div>
-          <canvas id="wheelCanvas" width="520" height="520"></canvas>
+          <canvas id="wheelCanvas" width="540" height="540"></canvas>
           <div class="center-hub">SPIN</div>
         </div>
 
@@ -519,31 +587,48 @@
 
         <div class="winner-card" id="winnerCard">
           <span class="winner-caption">Selected Result</span>
-          <div class="winner-word" id="winnerText">Ready to Spin</div>
+          <div class="winner-content">
+            <img id="winnerImg" class="winner-img" alt="Selected option image" />
+            <div class="winner-word" id="winnerText">Ready to Spin</div>
+          </div>
         </div>
       </section>
 
-      <!-- Right: Add Words & Active / Eliminated Lists -->
+      <!-- Right: Add Words (with Device Image) & Active / Eliminated Lists -->
       <aside class="sidebar-stack">
         <section class="panel">
           <div class="panel-header">
-            <h2>Add Words</h2>
+            <h2>Add Word + Image</h2>
           </div>
 
           <div class="control-group">
             <div>
-              <label class="small-label" for="singleWordInput">Single Word / Phrase</label>
-              <div class="inline-row">
-                <input type="text" id="singleWordInput" placeholder="Enter any word or phrase..." />
-                <button class="btn-primary" id="addSingleBtn" type="button">Add</button>
-              </div>
+              <label class="small-label" for="singleWordInput">Word or Phrase</label>
+              <input type="text" id="singleWordInput" placeholder="Enter a word or phrase..." />
             </div>
 
             <div>
-              <label class="small-label" for="bulkWordsInput">Unlimited Bulk Words (one per line or comma-separated)</label>
-              <textarea id="bulkWordsInput" placeholder="Aurora&#10;Velvet&#10;Eclipse&#10;Solstice&#10;Labyrinth"></textarea>
+              <label class="small-label">Attach Image from Device (optional)</label>
+              <div class="upload-box">
+                <div class="upload-left">
+                  <img id="uploadPreview" class="upload-preview" alt="Preview" />
+                  <span class="upload-meta" id="uploadFileName">No image selected</span>
+                </div>
+                <div class="inline-row">
+                  <input type="file" id="imageFileInput" accept="image/*" style="display: none;" />
+                  <button class="btn-outline mini-btn" id="chooseImageBtn" type="button">Choose Image</button>
+                  <button class="btn-danger mini-btn" id="removeImageBtn" type="button" style="display: none;">Remove</button>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn-primary" id="addSingleBtn" type="button" style="width: 100%;">Add Word to Wheel</button>
+
+            <div style="padding-top: 8px; border-top: 1px solid var(--soft-lilac);">
+              <label class="small-label" for="bulkWordsInput">Bulk Text Words (one per line or comma-separated)</label>
+              <textarea id="bulkWordsInput" placeholder="Aurora&#10;Velvet&#10;Eclipse&#10;Solstice"></textarea>
               <div class="inline-row" style="margin-top: 6px;">
-                <button class="btn-secondary" id="addBulkBtn" type="button">Add All to Wheel</button>
+                <button class="btn-secondary" id="addBulkBtn" type="button">Add Bulk Words</button>
                 <button class="btn-outline" id="sampleWordsBtn" type="button">Load Sample Set</button>
               </div>
             </div>
@@ -581,20 +666,19 @@
 
   <script>
     (() => {
-      const STORAGE_KEY = "spin_the_wheel_studio_v1";
+      const STORAGE_KEY = "spin_the_wheel_studio_img_v1";
 
       const SAMPLE_WORDS = [
-        "Velvet",
-        "Eclipse",
-        "Solstice",
-        "Labyrinth",
-        "Crimson",
-        "Mirage",
-        "Cascade",
-        "Zenith"
+        { text: "Velvet", image: null },
+        { text: "Eclipse", image: null },
+        { text: "Solstice", image: null },
+        { text: "Labyrinth", image: null },
+        { text: "Crimson", image: null },
+        { text: "Mirage", image: null },
+        { text: "Cascade", image: null },
+        { text: "Zenith", image: null }
       ];
 
-      // Light-friendly harmonious slice palette using requested colors + soft tints
       const SLICE_PALETTE = [
         { bg: "#502064", fg: "#FFFFFF" },
         { bg: "#F48FB1", fg: "#1A1A1A" },
@@ -605,25 +689,33 @@
       ];
 
       let state = {
-        activeWords: [...SAMPLE_WORDS],
+        activeWords: SAMPLE_WORDS.map((item) => ({ ...item })),
         eliminatedWords: [],
-        lastWinner: null,
+        lastWinner: null, // { text, image }
         autoEliminate: true,
         soundEnabled: true,
-        rotation: 0 // in radians
+        rotation: 0
       };
 
+      let pendingImageDataUrl = null;
       let isSpinning = false;
       let audioCtx = null;
+      const imageCache = new Map(); // dataUrl -> HTMLImageElement
 
       const els = {
         wheelCanvas: document.getElementById("wheelCanvas"),
         spinBtn: document.getElementById("spinBtn"),
         winnerCard: document.getElementById("winnerCard"),
+        winnerImg: document.getElementById("winnerImg"),
         winnerText: document.getElementById("winnerText"),
         activeCountLabel: document.getElementById("activeCountLabel"),
         autoEliminateToggle: document.getElementById("autoEliminateToggle"),
         singleWordInput: document.getElementById("singleWordInput"),
+        imageFileInput: document.getElementById("imageFileInput"),
+        chooseImageBtn: document.getElementById("chooseImageBtn"),
+        removeImageBtn: document.getElementById("removeImageBtn"),
+        uploadPreview: document.getElementById("uploadPreview"),
+        uploadFileName: document.getElementById("uploadFileName"),
         addSingleBtn: document.getElementById("addSingleBtn"),
         bulkWordsInput: document.getElementById("bulkWordsInput"),
         addBulkBtn: document.getElementById("addBulkBtn"),
@@ -646,10 +738,10 @@
         clearTimeout(showToast._timer);
         showToast._timer = setTimeout(() => {
           els.toast.classList.remove("show");
-        }, 2300);
+        }, 2500);
       }
 
-      // Cryptographically strong random integer in [0, max - 1]
+      // True random helpers using Web Crypto API
       function randomInt(max) {
         if (max <= 1) return 0;
         const array = new Uint32Array(1);
@@ -662,14 +754,13 @@
         return val % max;
       }
 
-      // Random float in [0, 1)
       function randomFloat() {
         const array = new Uint32Array(1);
         window.crypto.getRandomValues(array);
         return array[0] / 0x100000000;
       }
 
-      // Web Audio API Sound Effects
+      // Web Audio API sound effects
       function playSound(kind) {
         if (!state.soundEnabled) return;
         try {
@@ -723,7 +814,7 @@
         }
       }
 
-      // Confetti Burst
+      // Confetti
       function fireConfetti() {
         const canvas = document.getElementById("confettiCanvas");
         const ctx = canvas.getContext("2d");
@@ -767,7 +858,62 @@
         frame();
       }
 
-      // Draw Wheel on Canvas
+      // Compress uploaded image via canvas for fast rendering & localStorage safety
+      function compressUploadedImage(file, maxSize = 240, quality = 0.82) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              let { width, height } = img;
+              if (width > maxSize || height > maxSize) {
+                if (width >= height) {
+                  height = Math.round((height * maxSize) / width);
+                  width = maxSize;
+                } else {
+                  width = Math.round((width * maxSize) / height);
+                  height = maxSize;
+                }
+              }
+              const offCanvas = document.createElement("canvas");
+              offCanvas.width = width;
+              offCanvas.height = height;
+              const offCtx = offCanvas.getContext("2d");
+              offCtx.drawImage(img, 0, 0, width, height);
+              const dataUrl = offCanvas.toDataURL("image/jpeg", quality);
+              resolve(dataUrl);
+            };
+            img.onerror = reject;
+            img.src = ev.target.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function getCachedImage(dataUrl) {
+        if (!dataUrl) return null;
+        if (imageCache.has(dataUrl)) {
+          const cached = imageCache.get(dataUrl);
+          return cached.complete ? cached : null;
+        }
+        const img = new Image();
+        img.onload = () => drawWheel();
+        img.src = dataUrl;
+        imageCache.set(dataUrl, img);
+        return null;
+      }
+
+      function clearPendingUpload() {
+        pendingImageDataUrl = null;
+        els.imageFileInput.value = "";
+        els.uploadPreview.src = "";
+        els.uploadPreview.classList.remove("show");
+        els.uploadFileName.textContent = "No image selected";
+        els.removeImageBtn.style.display = "none";
+      }
+
+      // Draw Wheel
       function drawWheel() {
         const canvas = els.wheelCanvas;
         const ctx = canvas.getContext("2d");
@@ -777,8 +923,8 @@
 
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        const words = state.activeWords;
-        if (!words.length) {
+        const items = state.activeWords;
+        if (!items.length) {
           ctx.beginPath();
           ctx.arc(cx, cy, radius, 0, Math.PI * 2);
           ctx.fillStyle = "#F4EDF8";
@@ -795,9 +941,9 @@
           return;
         }
 
-        const arc = (Math.PI * 2) / words.length;
+        const arc = (Math.PI * 2) / items.length;
 
-        words.forEach((word, i) => {
+        items.forEach((item, i) => {
           const startAngle = state.rotation + i * arc;
           const endAngle = startAngle + arc;
           const theme = SLICE_PALETTE[i % SLICE_PALETTE.length];
@@ -813,23 +959,47 @@
           ctx.strokeStyle = "#FFFFFF";
           ctx.stroke();
 
-          // Text label along slice bisector
+          // Draw image & text aligned along slice bisector
           ctx.save();
           ctx.translate(cx, cy);
           ctx.rotate(startAngle + arc / 2);
+
+          const imgObj = getCachedImage(item.image);
+          const thumbSize = items.length > 14 ? 22 : items.length > 8 ? 28 : 34;
+          let textRightEdge = radius - 20;
+
+          if (imgObj) {
+            const imgX = radius - thumbSize - 18;
+            const imgY = -thumbSize / 2;
+            ctx.save();
+            ctx.beginPath();
+            ctx.roundRect(imgX, imgY, thumbSize, thumbSize, 6);
+            ctx.clip();
+            ctx.drawImage(imgObj, imgX, imgY, thumbSize, thumbSize);
+            ctx.restore();
+
+            ctx.strokeStyle = "#FFFFFF";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.roundRect(imgX, imgY, thumbSize, thumbSize, 6);
+            ctx.stroke();
+
+            textRightEdge = imgX - 8;
+          }
+
           ctx.textAlign = "right";
           ctx.textBaseline = "middle";
           ctx.fillStyle = theme.fg;
 
-          const fontSize = words.length > 18 ? 13 : words.length > 12 ? 15 : 18;
+          const fontSize = items.length > 18 ? 12 : items.length > 12 ? 14 : 16;
           ctx.font = `bold ${fontSize}px "Century Gothic", sans-serif`;
 
-          const displayLabel = word.length > 16 ? word.slice(0, 15) + "…" : word;
-          ctx.fillText(displayLabel, radius - 22, 0);
+          const maxChars = imgObj ? 11 : 16;
+          const displayLabel = item.text.length > maxChars ? item.text.slice(0, maxChars - 1) + "…" : item.text;
+          ctx.fillText(displayLabel, textRightEdge, 0);
           ctx.restore();
         });
 
-        // Outer border ring
         ctx.beginPath();
         ctx.arc(cx, cy, radius, 0, Math.PI * 2);
         ctx.lineWidth = 4;
@@ -837,7 +1007,7 @@
         ctx.stroke();
       }
 
-      // Spin Mechanics (True Random Winner + Angle Alignment)
+      // Spin Mechanics
       function spinWheel() {
         if (isSpinning) return;
         if (!state.activeWords.length) {
@@ -848,19 +1018,17 @@
         isSpinning = true;
         els.spinBtn.disabled = true;
         els.winnerCard.classList.remove("active-winner");
+        els.winnerImg.classList.remove("has-img");
         els.winnerText.textContent = "Spinning...";
 
         const count = state.activeWords.length;
         const winnerIndex = randomInt(count);
         const arc = (Math.PI * 2) / count;
 
-        // Pointer is at top (-Math.PI / 2). Slice `winnerIndex` spans [winnerIndex * arc, (winnerIndex + 1) * arc]
-        // Place pointer inside winnerIndex with a small random margin from borders
         const margin = Math.min(arc * 0.18, 0.08);
         const offsetInsideSlice = margin + randomFloat() * Math.max(0.02, arc - margin * 2);
         const pointerAngle = -Math.PI / 2;
 
-        // Desired final angle modulo 2*PI so pointer lands inside winnerIndex
         let targetMod = (pointerAngle - (winnerIndex * arc + offsetInsideSlice)) % (Math.PI * 2);
         if (targetMod < 0) targetMod += Math.PI * 2;
 
@@ -888,7 +1056,6 @@
           state.rotation = startRotation + totalDelta * eased;
           drawWheel();
 
-          // Tick sound when crossing slice boundary under top pointer
           const normalized = (((-Math.PI / 2 - state.rotation) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
           const currentSegment = Math.floor(normalized / arc) % count;
           if (currentSegment !== lastTickSegment) {
@@ -907,18 +1074,17 @@
       }
 
       function finishSpin(winnerIndex) {
-        const chosenWord = state.activeWords[winnerIndex];
-        state.lastWinner = chosenWord;
+        const chosenItem = { ...state.activeWords[winnerIndex] };
+        state.lastWinner = chosenItem;
 
         if (state.autoEliminate) {
           state.activeWords.splice(winnerIndex, 1);
-          state.eliminatedWords.unshift(chosenWord);
+          state.eliminatedWords.unshift(chosenItem);
         }
 
         isSpinning = false;
         els.spinBtn.disabled = state.activeWords.length === 0;
-        els.winnerCard.classList.add("active-winner");
-        els.winnerText.textContent = chosenWord;
+        renderWinnerCard(chosenItem, true);
 
         playSound("win");
         fireConfetti();
@@ -926,22 +1092,39 @@
         renderAll();
       }
 
-      // Pool & List Actions
-      function parseInputWords(raw) {
-        return raw
-          .split(/[\n,]+/)
-          .map((s) => s.trim())
-          .filter(Boolean);
+      function renderWinnerCard(item, highlight = false) {
+        els.winnerCard.classList.toggle("active-winner", highlight);
+        if (!item) {
+          els.winnerImg.classList.remove("has-img");
+          els.winnerImg.src = "";
+          els.winnerText.textContent = "Ready to Spin";
+          return;
+        }
+        els.winnerText.textContent = item.text;
+        if (item.image) {
+          els.winnerImg.src = item.image;
+          els.winnerImg.classList.add("has-img");
+        } else {
+          els.winnerImg.classList.remove("has-img");
+          els.winnerImg.src = "";
+        }
       }
 
+      // Pool & List Actions
       function addSingleWord() {
         const val = els.singleWordInput.value.trim();
         if (!val) {
           showToast("Please type a word or phrase.");
           return;
         }
-        state.activeWords.push(val);
+
+        state.activeWords.push({
+          text: val,
+          image: pendingImageDataUrl || null
+        });
+
         els.singleWordInput.value = "";
+        clearPendingUpload();
         playSound("add");
         autoSave();
         renderAll();
@@ -949,11 +1132,17 @@
       }
 
       function addBulkWords() {
-        const items = parseInputWords(els.bulkWordsInput.value);
+        const items = els.bulkWordsInput.value
+          .split(/[\n,]+/)
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .map((text) => ({ text, image: null }));
+
         if (!items.length) {
           showToast("Enter at least one word to add.");
           return;
         }
+
         state.activeWords.push(...items);
         els.bulkWordsInput.value = "";
         playSound("add");
@@ -969,7 +1158,7 @@
           state.eliminatedWords.unshift(removed);
           autoSave();
           renderAll();
-          showToast(`Eliminated "${removed}".`);
+          showToast(`Eliminated "${removed.text}".`);
         }
       }
 
@@ -980,7 +1169,7 @@
           state.activeWords.push(restored);
           autoSave();
           renderAll();
-          showToast(`Restored "${restored}" to wheel.`);
+          showToast(`Restored "${restored.text}" to wheel.`);
         }
       }
 
@@ -1002,8 +1191,8 @@
         state.activeWords = [];
         state.eliminatedWords = [];
         state.lastWinner = null;
+        renderWinnerCard(null, false);
         els.winnerText.textContent = "List Cleared";
-        els.winnerCard.classList.remove("active-winner");
         autoSave();
         renderAll();
         showToast("All words cleared.");
@@ -1015,15 +1204,16 @@
         state.eliminatedWords = [];
         state.lastWinner = null;
         state.rotation = 0;
+        clearPendingUpload();
+        renderWinnerCard(null, false);
         els.winnerText.textContent = "New Wheel Ready — Add Words";
-        els.winnerCard.classList.remove("active-winner");
         els.singleWordInput.focus();
         autoSave();
         renderAll();
         showToast("Started a fresh wheel.");
       }
 
-      // Rendering Lists & Controls
+      // Render Lists
       function renderLists() {
         els.activeCountLabel.textContent = state.activeWords.length;
         els.activePoolCount.textContent = state.activeWords.length;
@@ -1032,46 +1222,50 @@
         els.autoEliminateToggle.checked = state.autoEliminate;
         els.soundBtn.textContent = state.soundEnabled ? "Sound: ON" : "Sound: OFF";
 
-        els.activeList.innerHTML = "";
-        state.activeWords.forEach((word, idx) => {
-          const item = document.createElement("div");
-          item.className = "pill-item";
+        const buildRow = (item, isEliminated, onAction, actionLabel, btnClass) => {
+          const row = document.createElement("div");
+          row.className = "pill-item" + (isEliminated ? " eliminated" : "");
+
+          const left = document.createElement("div");
+          left.className = "pill-left";
+
+          if (item.image) {
+            const thumb = document.createElement("img");
+            thumb.className = "pill-thumb";
+            thumb.src = item.image;
+            thumb.alt = item.text;
+            left.appendChild(thumb);
+          }
 
           const label = document.createElement("span");
           label.className = "pill-label";
-          label.textContent = word;
-          label.title = word;
+          label.textContent = item.text;
+          label.title = item.text;
+          left.appendChild(label);
 
-          const delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.className = "btn-outline mini-btn";
-          delBtn.textContent = "Remove";
-          delBtn.addEventListener("click", () => eliminateActiveAt(idx));
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `${btnClass} mini-btn`;
+          btn.textContent = actionLabel;
+          btn.addEventListener("click", onAction);
 
-          item.appendChild(label);
-          item.appendChild(delBtn);
-          els.activeList.appendChild(item);
+          row.appendChild(left);
+          row.appendChild(btn);
+          return row;
+        };
+
+        els.activeList.innerHTML = "";
+        state.activeWords.forEach((item, idx) => {
+          els.activeList.appendChild(
+            buildRow(item, false, () => eliminateActiveAt(idx), "Remove", "btn-outline")
+          );
         });
 
         els.eliminatedList.innerHTML = "";
-        state.eliminatedWords.forEach((word, idx) => {
-          const item = document.createElement("div");
-          item.className = "pill-item eliminated";
-
-          const label = document.createElement("span");
-          label.className = "pill-label";
-          label.textContent = word;
-          label.title = word;
-
-          const restoreBtn = document.createElement("button");
-          restoreBtn.type = "button";
-          restoreBtn.className = "btn-secondary mini-btn";
-          restoreBtn.textContent = "Restore";
-          restoreBtn.addEventListener("click", () => restoreEliminatedAt(idx));
-
-          item.appendChild(label);
-          item.appendChild(restoreBtn);
-          els.eliminatedList.appendChild(item);
+        state.eliminatedWords.forEach((item, idx) => {
+          els.eliminatedList.appendChild(
+            buildRow(item, true, () => restoreEliminatedAt(idx), "Restore", "btn-secondary")
+          );
         });
       }
 
@@ -1081,24 +1275,24 @@
       }
 
       // Persistence (localStorage)
-      function autoSave() {
+      function autoSave(showSuccessToast = false) {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          if (showSuccessToast) showToast("Wheel saved in browser!");
         } catch (e) {
-          // Ignore storage issues
+          showToast("Storage full: try removing some large images before saving.");
         }
       }
 
-      function loadSaved(notify = false) {
+      function loadSaved() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return false;
           const parsed = JSON.parse(raw);
           state = { ...state, ...parsed };
           if (state.lastWinner) {
-            els.winnerText.textContent = state.lastWinner;
+            renderWinnerCard(state.lastWinner, false);
           }
-          if (notify) showToast("Wheel loaded from browser storage.");
           return true;
         } catch (e) {
           return false;
@@ -1106,6 +1300,28 @@
       }
 
       // Event Listeners
+      els.chooseImageBtn.addEventListener("click", () => {
+        els.imageFileInput.click();
+      });
+
+      els.imageFileInput.addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const compressed = await compressUploadedImage(file);
+          pendingImageDataUrl = compressed;
+          els.uploadPreview.src = compressed;
+          els.uploadPreview.classList.add("show");
+          els.uploadFileName.textContent = file.name;
+          els.removeImageBtn.style.display = "inline-block";
+          showToast("Image attached!");
+        } catch (err) {
+          showToast("Could not read image file.");
+        }
+      });
+
+      els.removeImageBtn.addEventListener("click", clearPendingUpload);
+
       els.spinBtn.addEventListener("click", spinWheel);
 
       els.autoEliminateToggle.addEventListener("change", (e) => {
@@ -1122,11 +1338,11 @@
 
       els.sampleWordsBtn.addEventListener("click", () => {
         if (isSpinning) return;
-        state.activeWords = [...SAMPLE_WORDS];
+        state.activeWords = SAMPLE_WORDS.map((item) => ({ ...item }));
         state.eliminatedWords = [];
         state.lastWinner = null;
+        renderWinnerCard(null, false);
         els.winnerText.textContent = "Sample Set Loaded";
-        els.winnerCard.classList.remove("active-winner");
         autoSave();
         renderAll();
         showToast("Sample words loaded.");
@@ -1139,17 +1355,13 @@
         if (state.soundEnabled) playSound("add");
       });
 
-      els.saveBtn.addEventListener("click", () => {
-        autoSave();
-        showToast("Wheel saved in browser!");
-      });
-
+      els.saveBtn.addEventListener("click", () => autoSave(true));
       els.resetEliminatedBtn.addEventListener("click", resetEliminated);
       els.clearAllBtn.addEventListener("click", clearAll);
       els.newWheelBtn.addEventListener("click", newWheel);
 
       // Init
-      loadSaved(false);
+      loadSaved();
       renderAll();
     })();
   </script>
