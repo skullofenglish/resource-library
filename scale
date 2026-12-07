@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Scale Sorter | Skull of English</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Questrial&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Clássica Gótica Palette + Light Theme Surface */
+      --bg-page: #FAF7FB;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F4EEF7;
+      --primary: #502064;
+      --secondary: #6B3A7E;
+      --crimson: #6B0F1A;
+      --ink: #1A1A1A;
+      --ink-muted: #554B59;
+      --lilac: #D8B4D9;
+      --pink: #F48FB1;
+      --pink-soft: #FDE8F0;
+      --border: #E2D1E6;
+      --shadow: 0 10px 28px rgba(80, 32, 100, 0.08);
+      --radius: 16px;
+      --font-title: 'Cinzel', Georgia, serif;
+      --font-body: 'Century Gothic', 'Questrial', 'Apple Gothic', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(216, 180, 217, 0.25) 0%, transparent 38%),
+        radial-gradient(circle at 88% 85%, rgba(244, 143, 177, 0.18) 0%, transparent 40%);
+      color: var(--ink);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding: 24px 16px 56px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 20px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .brand-block h1 {
+      font-family: var(--font-title);
+      font-size: clamp(1.35rem, 2.5vw, 1.95rem);
+      color: var(--primary);
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+
+    .brand-block p {
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+      margin-top: 4px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button, .btn {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 999px;
+      padding: 9px 18px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      border: 1.5px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg-subtle);
+      color: var(--primary);
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(80, 32, 100, 0.12);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+
+    .btn-crimson {
+      background: var(--crimson);
+      color: #FFFFFF;
+    }
+
+    .btn-crimson:hover {
+      background: #871422;
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      border-color: var(--lilac);
+      color: var(--primary);
+    }
+
+    .btn-outline.active {
+      background: var(--pink-soft);
+      border-color: var(--crimson);
+      color: var(--crimson);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    /* Main Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.02fr 1.18fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-family: var(--font-title);
+      font-size: 1.15rem;
+      color: var(--primary);
+      letter-spacing: 0.03em;
+    }
+
+    .badge {
+      background: var(--bg-subtle);
+      color: var(--primary);
+      border: 1px solid var(--lilac);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* Active Prompt Box */
+    .prompt-stage {
+      background: linear-gradient(145deg, #FFFFFF 0%, #F8F2FA 100%);
+      border: 1.5px solid var(--lilac);
+      border-radius: 14px;
+      padding: 26px 22px;
+      text-align: center;
+      min-height: 155px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      margin-bottom: 22px;
+    }
+
+    .prompt-counter {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .prompt-text {
+      font-size: clamp(1.12rem, 1.8vw, 1.35rem);
+      color: var(--ink);
+      max-width: 95%;
+      margin-top: 8px;
+    }
+
+    .prompt-text mark, .highlight-target {
+      background: var(--pink-soft);
+      color: var(--crimson);
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border-bottom: 2px solid var(--pink);
+    }
+
+    .prompt-hint {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    /* Slider Area */
+    .slider-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .scale-readout {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .scale-readout-label {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .scale-pill {
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      box-shadow: 0 4px 10px rgba(80, 32, 100, 0.2);
+      transition: background 0.2s ease;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--lilac) 0%, var(--secondary) 50%, var(--crimson) 100%);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 4px solid var(--primary);
+      box-shadow: 0 3px 10px rgba(26, 26, 26, 0.25);
+      cursor: grab;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      border-color: var(--crimson);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 4px solid var(--primary);
+      box-shadow: 0 3px 10px rgba(26, 26, 26, 0.25);
+      cursor: grab;
+    }
+
+    .scale-anchors {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-weight: 700;
+      gap: 8px;
+    }
+
+    .scale-anchors span {
+      max-width: 32%;
+    }
+
+    .scale-anchors span:nth-child(2) {
+      text-align: center;
+    }
+
+    .scale-anchors span:last-child {
+      text-align: right;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+
+    thead {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    th {
+      font-family: var(--font-title);
+      font-weight: 700;
+      text-align: left;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      letter-spacing: 0.04em;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tbody tr {
+      background: #FFFFFF;
+      transition: background 0.15s ease;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #FCF9FD;
+    }
+
+    tbody tr:hover {
+      background: var(--pink-soft);
+    }
+
+    tbody tr.just-added {
+      animation: rowPop 0.45s ease;
+    }
+
+    @keyframes rowPop {
+      0% { background-color: var(--pink); transform: scale(1.01); }
+      100% { background-color: #FFFFFF; transform: scale(1); }
+    }
+
+    .scale-chip {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      border: 1px solid var(--lilac);
+      background: var(--bg-subtle);
+      color: var(--primary);
+    }
+
+    .scale-chip.high {
+      background: var(--crimson);
+      color: #FFFFFF;
+      border-color: var(--crimson);
+    }
+
+    .scale-chip.mid {
+      background: var(--secondary);
+      color: #FFFFFF;
+      border-color: var(--secondary);
+    }
+
+    .key-note {
+      display: block;
+      margin-top: 6px;
+      padding: 6px 10px;
+      background: #FFF5F8;
+      border-left: 3px solid var(--crimson);
+      color: var(--crimson);
+      font-size: 0.82rem;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+
+    .icon-btn {
+      padding: 5px 9px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      color: var(--primary);
+    }
+
+    .icon-btn.del:hover {
+      background: var(--crimson);
+      color: #FFFFFF;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Modal Editor */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 26, 26, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #FFFFFF;
+      border: 1px solid var(--lilac);
+      border-top: 6px solid var(--primary);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 880px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(26, 26, 26, 0.3);
+    }
+
+    .modal-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h2 {
+      font-family: var(--font-title);
+      color: var(--primary);
+      font-size: 1.25rem;
+    }
+
+    .modal-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 12px 24px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .modal-body {
+      padding: 22px 24px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .field input, .field select, .field textarea {
+      font-family: var(--font-body);
+      font-size: 0.93rem;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      color: var(--ink);
+      background: #FFFFFF;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--secondary);
+    }
+
+    .editor-item-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .editor-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .editable-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--lilac);
+      border-radius: 10px;
+      padding: 5px 10px;
+    }
+
+    .editable-chip input {
+      border: none;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      width: 130px;
+      color: var(--ink);
+    }
+
+    .editable-chip input:focus {
+      outline: none;
+    }
+
+    .modal-footer {
+      padding: 14px 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      background: #FCF9FD;
+      border-radius: 0 0 var(--radius) var(--radius);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border-left: 4px solid var(--pink);
+      font-size: 0.88rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 2000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="brand-block">
+        <h1 id="appTitle">Modals of Opinion &amp; Prediction</h1>
+        <p id="appSubtitle">Slide the bar to rank each statement on the certainty scale and build your reference table.</p>
+      </div>
+      <div class="toolbar">
+        <button id="soundToggleBtn" class="btn-outline" title="Toggle Sound Effects">🔊 Sound: On</button>
+        <button id="ccqToggleBtn" class="btn-outline" title="Show/Hide Teacher CCQ Key">🔑 Teacher Key</button>
+        <button id="openEditorBtn" class="btn-primary">⚙️ Edit Activity</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Left Column: Interactive Prompt & Slider -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">1. Evaluate the Statement</h2>
+          <span class="badge" id="progressBadge">1 / 5</span>
+        </div>
+
+        <div class="prompt-stage" id="promptStage">
+          <span class="prompt-counter" id="promptStatusLabel">Current Item</span>
+          <div class="prompt-text" id="promptText"></div>
+          <div class="prompt-hint" id="promptHint"></div>
+        </div>
+
+        <div class="slider-box">
+          <div class="scale-readout">
+            <span class="scale-readout-label" id="scaleLabel">Certainty Level</span>
+            <span class="scale-pill" id="scaleValueDisplay">50%</span>
+          </div>
+
+          <input type="range" id="certaintySlider" min="0" max="100" step="5" value="50" />
+
+          <div class="scale-anchors" id="scaleAnchors">
+            <span id="anchorLow">0% • Unlikely</span>
+            <span id="anchorMid">50% • Possible</span>
+            <span id="anchorHigh">100% • Inevitable</span>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <div style="display:flex; gap:8px;">
+            <button id="prevBtn" class="btn-outline btn-sm">← Prev</button>
+            <button id="skipBtn" class="btn-outline btn-sm">Skip →</button>
+          </div>
+          <button id="placeBtn" class="btn-crimson">Place on Scale ↓</button>
+        </div>
+      </section>
+
+      <!-- Right Column: Auto-Sorted Table -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="tableSectionTitle">2. Ranked Scale Table</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="sortOrderBtn" class="btn-outline btn-sm">Sort: High → Low</button>
+            <button id="resetProgressBtn" class="btn-outline btn-sm">↺ Reset</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead id="tableHead"></thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="emptyState">
+          Slide the bar on the left and click <strong>“Place on Scale”</strong> to organize statements here.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Full Customization Modal -->
+  <div class="modal-backdrop" id="editorModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Customize Exercise &amp; Scale</h2>
+        <button id="closeEditorBtn" class="btn-outline btn-sm">✕ Close</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button class="tab-btn active" data-tab="tab-general">1. Title &amp; Scale</button>
+        <button class="tab-btn" data-tab="tab-columns">2. Table Categories</button>
+        <button class="tab-btn" data-tab="tab-items">3. Sentences / Cards</button>
+        <button class="tab-btn" data-tab="tab-share">4. Share / Export</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Tab 1: General & Scale -->
+        <div class="tab-pane active" id="tab-general">
+          <div class="form-grid">
+            <div class="field">
+              <label>Activity Title</label>
+              <input type="text" id="editTitle" />
+            </div>
+            <div class="field">
+              <label>Table Section Title</label>
+              <input type="text" id="editTableTitle" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Instructions / Subtitle</label>
+            <input type="text" id="editSubtitle" />
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>Scale Name (e.g., Certainty, Emotion, Formality)</label>
+              <input type="text" id="editScaleName" />
+            </div>
+            <div class="field">
+              <label>Scale Type</label>
+              <select id="editScaleMode">
+                <option value="numeric">Numeric Range (e.g., 0% to 100%)</option>
+                <option value="steps">Custom Words / Emojis / Levels</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Numeric Scale Options -->
+          <div id="numericScaleConfig" class="editor-item-card">
+            <div class="form-grid">
+              <div class="field">
+                <label>Min Value</label>
+                <input type="number" id="editNumMin" />
+              </div>
+              <div class="field">
+                <label>Max Value</label>
+                <input type="number" id="editNumMax" />
+              </div>
+              <div class="field">
+                <label>Step</label>
+                <input type="number" id="editNumStep" min="1" />
+              </div>
+              <div class="field">
+                <label>Unit (e.g., %, pts, /10)</label>
+                <input type="text" id="editNumUnit" />
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label>Left Label (Low)</label>
+                <input type="text" id="editAnchorLow" />
+              </div>
+              <div class="field">
+                <label>Center Label (Mid)</label>
+                <input type="text" id="editAnchorMid" />
+              </div>
+              <div class="field">
+                <label>Right Label (High)</label>
+                <input type="text" id="editAnchorHigh" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Custom Steps Scale Options -->
+          <div id="stepsScaleConfig" class="editor-item-card" style="display:none;">
+            <label style="font-size:0.85rem; font-weight:700; color:var(--primary);">
+              Scale Steps (Ordered from Lowest/Left to Highest/Right — words, phrases, or emojis)
+            </label>
+            <div class="chip-list" id="stepsListContainer"></div>
+            <div style="margin-top:12px; display:flex; gap:8px;">
+              <input type="text" id="newStepInput" placeholder="e.g., 😅 Nervous or Almost Never" style="flex:1; padding:8px 12px; border-radius:8px; border:1.5px solid var(--border);" />
+              <button type="button" id="addStepBtn" class="btn-primary btn-sm">+ Add Level</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Table Categories / Columns -->
+        <div class="tab-pane" id="tab-columns">
+          <div class="form-grid">
+            <div class="field">
+              <label>Scale Column Header</label>
+              <input type="text" id="editScaleColHeader" placeholder="e.g., Certainty / Tone / Mood" />
+            </div>
+            <div class="field">
+              <label>Main Statement Column Header</label>
+              <input type="text" id="editStatementColHeader" placeholder="e.g., Statement / Example" />
+            </div>
+          </div>
+
+          <div class="editor-item-card">
+            <label style="font-size:0.86rem; font-weight:700; color:var(--primary);">
+              Extra Category Columns (e.g., Target Structure, Register, Grammar Note)
+            </label>
+            <p style="font-size:0.82rem; color:var(--ink-muted); margin:4px 0 10px;">
+              Add optional category columns to classify each sentence by grammar form, function, or context.
+            </p>
+            <div class="chip-list" id="extraColsContainer"></div>
+            <div style="margin-top:12px; display:flex; gap:8px;">
+              <input type="text" id="newColInput" placeholder="New column name (e.g., Grammar Form)" style="flex:1; padding:8px 12px; border-radius:8px; border:1.5px solid var(--border);" />
+              <button type="button" id="addColBtn" class="btn-primary btn-sm">+ Add Column</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Sentences / Cards -->
+        <div class="tab-pane" id="tab-items">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+            <span style="font-size:0.85rem; color:var(--ink-muted);">
+              Tip: Wrap target words in <strong>*asterisks*</strong> (e.g., <code>*are bound to*</code>) to highlight them in rose.
+            </span>
+            <button type="button" id="addItemBtn" class="btn-primary btn-sm">+ Add Sentence</button>
+          </div>
+          <div id="itemsEditorList"></div>
+        </div>
+
+        <!-- Tab 4: Share & Export -->
+        <div class="tab-pane" id="tab-share">
+          <div class="editor-item-card">
+            <h3 style="font-family:var(--font-title); font-size:1rem; color:var(--primary); margin-bottom:6px;">
+              Shareable Student Link
+            </h3>
+            <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:12px;">
+              Generates a link with all your custom sentences, scale labels, and table columns embedded so your student opens your exact activity.
+            </p>
+            <button type="button" id="copyShareUrlBtn" class="btn-crimson">🔗 Copy Shareable Link</button>
+          </div>
+
+          <div class="editor-item-card">
+            <h3 style="font-family:var(--font-title); font-size:1rem; color:var(--primary); margin-bottom:6px;">
+              Backup / Load Preset (JSON)
+            </h3>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+              <button type="button" id="exportJsonBtn" class="btn-outline btn-sm">⬇ Download JSON</button>
+              <label class="btn btn-outline btn-sm" style="margin:0;">
+                ⬆ Upload JSON
+                <input type="file" id="importJsonInput" accept=".json" style="display:none;" />
+              </label>
+              <button type="button" id="restoreDefaultBtn" class="btn-outline btn-sm">↺ Restore Gen Z Default</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <span style="font-size:0.82rem; color:var(--ink-muted); align-self:center;">
+          Changes save automatically in your browser.
+        </span>
+        <button type="button" id="saveEditorBtn" class="btn-primary">✓ Apply &amp; Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ==========================================================================
+       1. DEFAULT DATA (B2/C1 Gen Z Agency Lesson)
+       ========================================================================== */
+    const DEFAULT_CONFIG = {
+      title: "Modals of Opinion & Prediction",
+      subtitle: "Slide the bar to rank each statement on the certainty scale and build your reference table.",
+      tableTitle: "2. Ranked Certainty Table",
+      scaleName: "Certainty Level",
+      scaleMode: "numeric", // "numeric" | "steps"
+      numeric: {
+        min: 0,
+        max: 100,
+        step: 5,
+        unit: "%",
+        anchorLow: "0% • Unlikely / Low",
+        anchorMid: "50% • Possible",
+        anchorHigh: "100% • Almost Inevitable"
+      },
+      steps: [
+        "❄️ Very Unlikely",
+        "🤔 Possible",
+        "👍 Likely",
+        "🔥 Almost Certain",
+        "💎 Inevitable"
+      ],
+      scaleColHeader: "Certainty",
+      statementColHeader: "Statement",
+      extraColumns: ["Structure", "Function"],
+      items: [
+        {
+          id: "item-1",
+          text: "Small agencies that mentor Gen Z talent *are bound to* build stronger teams.",
+          hint: "Consider how confident the writer sounds about this outcome.",
+          suggestedValue: 95,
+          teacherNote: "CCQ: Is this 100% guaranteed or viewed as virtually inevitable (~90–99%)? Form: be bound to + infinitive.",
+          extraValues: {
+            "Structure": "be bound to + inf.",
+            "Function": "Near-certain prediction"
+          }
+        },
+        {
+          id: "item-2",
+          text: "Clear examples and realistic targets *are far more likely to* pay off than vague briefs.",
+          hint: "Compare 'likely to' with 'bound to' — which is slightly softer?",
+          suggestedValue: 80,
+          teacherNote: "CCQ: Strong probability (~75–85%), intensified by 'far more'.",
+          extraValues: {
+            "Structure": "be likely to + inf.",
+            "Function": "Strong probability"
+          }
+        },
+        {
+          id: "item-3",
+          text: "A twenty-something intern *might well* spot a format shift before older marketers do.",
+          hint: "Notice how 'well' modifies 'might'.",
+          suggestedValue: 65,
+          teacherNote: "CCQ: Adding 'well' after may/might/could raises plausibility (~60–70%).",
+          extraValues: {
+            "Structure": "might well + base verb",
+            "Function": "Plausible prediction"
+          }
+        },
+        {
+          id: "item-4",
+          text: "A candidate who seems laid-back *could easily* miss crucial deadlines without clear structure.",
+          hint: "Does 'easily' make this risk feel realistic or remote?",
+          suggestedValue: 60,
+          teacherNote: "CCQ: 'Could easily' signals a very realistic possibility (~55–65%).",
+          extraValues: {
+            "Structure": "could easily + base verb",
+            "Function": "Realistic risk / opinion"
+          }
+        },
+        {
+          id: "item-5",
+          text: "Traditional nine-to-five routines *may not* disappear completely in every sector.",
+          hint: "Negative possibility — not ruled out, not guaranteed.",
+          suggestedValue: 40,
+          teacherNote: "CCQ: Expresses an open negative possibility (~35–45%). Note: 'may not' cannot be contracted.",
+          extraValues: {
+            "Structure": "may not + base verb",
+            "Function": "Cautious caveat"
+          }
+        }
+      ]
+    };
+
+    /* ==========================================================================
+       2. STATE MANAGEMENT & URL/LOCALSTORAGE PERSISTENCE
+       ========================================================================== */
+    const STORAGE_KEY = "skull_scale_sorter_v1";
+    let config = loadInitialConfig();
+    let currentIndex = 0;
+    let placements = {}; // { itemId: { value: number, timestamp: number } }
+    let sortDescending = true;
+    let showTeacherKey = false;
+    let soundEnabled = true;
+    let lastPlacedId = null;
+
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function encodeConfigToHash(cfg) {
+      const json = JSON.stringify(cfg);
+      const bytes = new TextEncoder().encode(json);
+      let bin = "";
+      bytes.forEach((b) => (bin += String.fromCharCode(b)));
+      return btoa(bin);
+    }
+
+    function decodeConfigFromHash(hashStr) {
+      try {
+        const bin = atob(hashStr);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const json = new TextDecoder().decode(bytes);
+        return JSON.parse(json);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function loadInitialConfig() {
+      const hash = window.location.hash;
+      if (hash && hash.startsWith("#data=")) {
+        const decoded = decodeConfigFromHash(hash.slice(6));
+        if (decoded && Array.isArray(decoded.items)) {
+          return decoded;
+        }
+      }
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.items)) return parsed;
+        }
+      } catch (e) {}
+      return deepClone(DEFAULT_CONFIG);
+    }
+
+    function saveConfig() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+      } catch (e) {}
+    }
+
+    /* ==========================================================================
+       3. WEB AUDIO SYNTHESIZER (Subtle UI Sounds)
+       ========================================================================== */
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      return audioCtx;
+    }
+
+    function playTickSound(ratio = 0.5) {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(280 + ratio * 340, ctx.currentTime);
+      gain.gain.setValueAtTime(0.04, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.045);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.05);
+    }
+
+    function playPlaceSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [440, 554.37, 659.25].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now + idx * 0.055);
+        gain.gain.setValueAtTime(0.07, now + idx * 0.055);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.055 + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.055);
+        osc.stop(now + idx * 0.055 + 0.24);
+      });
+    }
+
+    /* ==========================================================================
+       4. RENDERING & SCALE HELPERS
+       ========================================================================== */
+    function formatHighlightedText(rawText) {
+      const escaped = rawText
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      return escaped.replace(/\*([^*]+)\*/g, '<span class="highlight-target">$1</span>');
+    }
+
+    function formatScaleValue(rawVal) {
+      if (config.scaleMode === "steps") {
+        const idx = Math.max(0, Math.min(config.steps.length - 1, Number(rawVal)));
+        return config.steps[idx] || "";
+      }
+      return `${rawVal}${config.numeric.unit || ""}`;
+    }
+
+    function getNormalizedRatio(rawVal) {
+      if (config.scaleMode === "steps") {
+        const maxIdx = Math.max(1, config.steps.length - 1);
+        return Number(rawVal) / maxIdx;
+      }
+      const span = Math.max(1, config.numeric.max - config.numeric.min);
+      return (Number(rawVal) - config.numeric.min) / span;
+    }
+
+    function configureSliderBounds() {
+      const slider = document.getElementById("certaintySlider");
+      const anchors = document.getElementById("scaleAnchors");
+
+      if (config.scaleMode === "steps") {
+        const maxIdx = Math.max(0, config.steps.length - 1);
+        slider.min = 0;
+        slider.max = maxIdx;
+        slider.step = 1;
+        const midIdx = Math.floor(maxIdx / 2);
+        anchors.innerHTML = `
+          <span>${config.steps[0] || ""}</span>
+          <span>${config.steps[midIdx] || ""}</span>
+          <span>${config.steps[maxIdx] || ""}</span>
+        `;
+      } else {
+        slider.min = config.numeric.min;
+        slider.max = config.numeric.max;
+        slider.step = config.numeric.step || 1;
+        anchors.innerHTML = `
+          <span>${config.numeric.anchorLow}</span>
+          <span>${config.numeric.anchorMid}</span>
+          <span>${config.numeric.anchorHigh}</span>
+        `;
+      }
+    }
+
+    function syncSliderToCurrentItem() {
+      const slider = document.getElementById("certaintySlider");
+      const item = config.items[currentIndex];
+      if (item && placements[item.id] !== undefined) {
+        slider.value = placements[item.id].value;
+      } else if (config.scaleMode === "steps") {
+        slider.value = Math.floor((config.steps.length - 1) / 2);
+      } else {
+        slider.value = Math.round((Number(config.numeric.min) + Number(config.numeric.max)) / 2);
+      }
+      updateSliderReadout();
+    }
+
+    function updateSliderReadout() {
+      const slider = document.getElementById("certaintySlider");
+      const display = document.getElementById("scaleValueDisplay");
+      const val = Number(slider.value);
+      display.textContent = formatScaleValue(val);
+
+      const ratio = getNormalizedRatio(val);
+      if (ratio >= 0.72) {
+        display.style.background = "var(--crimson)";
+      } else if (ratio >= 0.4) {
+        display.style.background = "var(--secondary)";
+      } else {
+        display.style.background = "var(--primary)";
+      }
+    }
+
+    function renderPromptStage() {
+      const total = config.items.length;
+      const badge = document.getElementById("progressBadge");
+      const promptText = document.getElementById("promptText");
+      const promptHint = document.getElementById("promptHint");
+      const statusLabel = document.getElementById("promptStatusLabel");
+      const placeBtn = document.getElementById("placeBtn");
+
+      if (total === 0) {
+        badge.textContent = "0 / 0";
+        promptText.innerHTML = "No sentences yet. Click <strong>Edit Activity</strong> to add items.";
+        promptHint.textContent = "";
+        return;
+      }
+
+      if (currentIndex >= total) currentIndex = 0;
+      const item = config.items[currentIndex];
+      const placedCount = Object.keys(placements).length;
+      const isAlreadyPlaced = placements[item.id] !== undefined;
+
+      badge.textContent = `${placedCount} / ${total} Ranked`;
+      statusLabel.textContent = `Item ${currentIndex + 1} of ${total}` + (isAlreadyPlaced ? " • Placed ✓" : "");
+      promptText.innerHTML = formatHighlightedText(item.text);
+      promptHint.textContent = item.hint ? `💡 ${item.hint}` : "";
+      placeBtn.textContent = isAlreadyPlaced ? "Update Position ↓" : "Place on Scale ↓";
+    }
+
+    function renderTable() {
+      const thead = document.getElementById("tableHead");
+      const tbody = document.getElementById("tableBody");
+      const emptyState = document.getElementById("emptyState");
+
+      // Build Headers
+      let headHtml = `<tr>
+        <th style="width:140px;">${config.scaleColHeader || "Scale"}</th>
+        <th>${config.statementColHeader || "Statement"}</th>`;
+      (config.extraColumns || []).forEach((col) => {
+        headHtml += `<th>${col}</th>`;
+      });
+      headHtml += `<th style="width:88px; text-align:right;">Edit</th></tr>`;
+      thead.innerHTML = headHtml;
+
+      // Sort placed items
+      const placedItems = config.items
+        .filter((it) => placements[it.id] !== undefined)
+        .sort((a, b) => {
+          const diff = placements[b.id].value - placements[a.id].value;
+          return sortDescending ? diff : -diff;
+        });
+
+      if (placedItems.length === 0) {
+        tbody.innerHTML = "";
+        emptyState.style.display = "block";
+        return;
+      }
+
+      emptyState.style.display = "none";
+      tbody.innerHTML = placedItems
+        .map((item) => {
+          const val = placements[item.id].value;
+          const ratio = getNormalizedRatio(val);
+          const chipClass = ratio >= 0.72 ? "scale-chip high" : ratio >= 0.4 ? "scale-chip mid" : "scale-chip";
+          const isNew = item.id === lastPlacedId ? "just-added" : "";
+
+          let keyHtml = "";
+          if (showTeacherKey) {
+            const sugText =
+              item.suggestedValue !== undefined && item.suggestedValue !== ""
+                ? `Target: ${formatScaleValue(item.suggestedValue)}`
+                : "";
+            const noteText = item.teacherNote || "";
+            if (sugText || noteText) {
+              keyHtml = `<span class="key-note"><strong>${sugText}</strong>${sugText && noteText ? " — " : ""}${noteText}</span>`;
+            }
+          }
+
+          const extraCells = (config.extraColumns || [])
+            .map((col) => `<td>${(item.extraValues && item.extraValues[col]) || "—"}</td>`)
+            .join("");
+
+          return `<tr class="${isNew}">
+            <td><span class="${chipClass}">${formatScaleValue(val)}</span></td>
+            <td>${formatHighlightedText(item.text)}${keyHtml}</td>
+            ${extraCells}
+            <td>
+              <div class="row-actions">
+                <button class="icon-btn" title="Re-evaluate" onclick="focusItem('${item.id}')">✎</button>
+                <button class="icon-btn del" title="Remove from table" onclick="removePlacement('${item.id}')">✕</button>
+              </div>
+            </td>
+          </tr>`;
+        })
+        .join("");
+
+      lastPlacedId = null;
+    }
+
+    function renderAll() {
+      document.getElementById("appTitle").textContent = config.title;
+      document.getElementById("appSubtitle").textContent = config.subtitle;
+      document.getElementById("tableSectionTitle").textContent = config.tableTitle;
+      document.getElementById("scaleLabel").textContent = config.scaleName;
+
+      configureSliderBounds();
+      syncSliderToCurrentItem();
+      renderPromptStage();
+      renderTable();
+    }
+
+    /* ==========================================================================
+       5. INTERACTIVE ACTIONS
+       ========================================================================== */
+    function placeCurrentItem() {
+      if (config.items.length === 0) return;
+      const item = config.items[currentIndex];
+      const val = Number(document.getElementById("certaintySlider").value);
+      placements[item.id] = { value: val, timestamp: Date.now() };
+      lastPlacedId = item.id;
+      playPlaceSound();
+
+      // Advance to next unplaced item if available
+      const nextUnplaced = config.items.findIndex((it, idx) => idx > currentIndex && placements[it.id] === undefined);
+      if (nextUnplaced !== -1) {
+        currentIndex = nextUnplaced;
+      } else {
+        const firstUnplaced = config.items.findIndex((it) => placements[it.id] === undefined);
+        if (firstUnplaced !== -1) {
+          currentIndex = firstUnplaced;
+        } else {
+          currentIndex = (currentIndex + 1) % config.items.length;
+        }
+      }
+
+      syncSliderToCurrentItem();
+      renderPromptStage();
+      renderTable();
+    }
+
+    window.focusItem = function (itemId) {
+      const idx = config.items.findIndex((it) => it.id === itemId);
+      if (idx !== -1) {
+        currentIndex = idx;
+        syncSliderToCurrentItem();
+        renderPromptStage();
+      }
+    };
+
+    window.removePlacement = function (itemId) {
+      delete placements[itemId];
+      renderPromptStage();
+      renderTable();
+    };
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    /* ==========================================================================
+       6. FULL CUSTOMIZATION EDITOR LOGIC
+       ========================================================================== */
+    let draftConfig = null;
+
+    function openEditor() {
+      draftConfig = deepClone(config);
+      populateEditorFields();
+      document.getElementById("editorModal").classList.add("open");
+    }
+
+    function closeEditor() {
+      document.getElementById("editorModal").classList.remove("open");
+    }
+
+    function populateEditorFields() {
+      document.getElementById("editTitle").value = draftConfig.title;
+      document.getElementById("editTableTitle").value = draftConfig.tableTitle;
+      document.getElementById("editSubtitle").value = draftConfig.subtitle;
+      document.getElementById("editScaleName").value = draftConfig.scaleName;
+      document.getElementById("editScaleMode").value = draftConfig.scaleMode;
+
+      document.getElementById("editNumMin").value = draftConfig.numeric.min;
+      document.getElementById("editNumMax").value = draftConfig.numeric.max;
+      document.getElementById("editNumStep").value = draftConfig.numeric.step;
+      document.getElementById("editNumUnit").value = draftConfig.numeric.unit;
+      document.getElementById("editAnchorLow").value = draftConfig.numeric.anchorLow;
+      document.getElementById("editAnchorMid").value = draftConfig.numeric.anchorMid;
+      document.getElementById("editAnchorHigh").value = draftConfig.numeric.anchorHigh;
+
+      document.getElementById("editScaleColHeader").value = draftConfig.scaleColHeader;
+      document.getElementById("editStatementColHeader").value = draftConfig.statementColHeader;
+
+      toggleScaleModePanels();
+      renderEditorSteps();
+      renderEditorColumns();
+      renderEditorItems();
+    }
+
+    function toggleScaleModePanels() {
+      const mode = document.getElementById("editScaleMode").value;
+      draftConfig.scaleMode = mode;
+      document.getElementById("numericScaleConfig").style.display = mode === "numeric" ? "block" : "none";
+      document.getElementById("stepsScaleConfig").style.display = mode === "steps" ? "block" : "none";
+    }
+
+    function renderEditorSteps() {
+      const container = document.getElementById("stepsListContainer");
+      container.innerHTML = draftConfig.steps
+        .map(
+          (step, idx) => `
+          <div class="editable-chip">
+            <span style="font-size:0.75rem; color:var(--secondary); font-weight:700;">${idx + 1}</span>
+            <input type="text" value="${step.replace(/"/g, "&quot;")}" onchange="updateDraftStep(${idx}, this.value)" />
+            <button type="button" class="icon-btn del" onclick="removeDraftStep(${idx})">✕</button>
+          </div>`
+        )
+        .join("");
+    }
+
+    window.updateDraftStep = function (idx, val) {
+      draftConfig.steps[idx] = val.trim() || `Level ${idx + 1}`;
+      renderEditorItems();
+    };
+
+    window.removeDraftStep = function (idx) {
+      if (draftConfig.steps.length <= 2) {
+        showToast("Keep at least 2 scale levels.");
+        return;
+      }
+      draftConfig.steps.splice(idx, 1);
+      renderEditorSteps();
+      renderEditorItems();
+    };
+
+    function renderEditorColumns() {
+      const container = document.getElementById("extraColsContainer");
+      container.innerHTML = draftConfig.extraColumns
+        .map(
+          (col, idx) => `
+          <div class="editable-chip">
+            <input type="text" value="${col.replace(/"/g, "&quot;")}" onchange="renameDraftColumn(${idx}, this.value)" />
+            <button type="button" class="icon-btn del" onclick="removeDraftColumn(${idx})">✕</button>
+          </div>`
+        )
+        .join("");
+    }
+
+    window.renameDraftColumn = function (idx, newName) {
+      const oldName = draftConfig.extraColumns[idx];
+      const clean = newName.trim() || oldName;
+      draftConfig.extraColumns[idx] = clean;
+      draftConfig.items.forEach((it) => {
+        if (it.extraValues && oldName in it.extraValues) {
+          it.extraValues[clean] = it.extraValues[oldName];
+          if (clean !== oldName) delete it.extraValues[oldName];
+        }
+      });
+      renderEditorItems();
+    };
+
+    window.removeDraftColumn = function (idx) {
+      const removed = draftConfig.extraColumns.splice(idx, 1)[0];
+      draftConfig.items.forEach((it) => {
+        if (it.extraValues) delete it.extraValues[removed];
+      });
+      renderEditorColumns();
+      renderEditorItems();
+    };
+
+    function renderEditorItems() {
+      const container = document.getElementById("itemsEditorList");
+      container.innerHTML = draftConfig.items
+        .map((item, idx) => {
+          const extraInputs = draftConfig.extraColumns
+            .map((col) => {
+              const val = (item.extraValues && item.extraValues[col]) || "";
+              return `<div class="field" style="margin-bottom:6px;">
+                <label>${col}</label>
+                <input type="text" value="${val.replace(/"/g, "&quot;")}" onchange="updateDraftItemExtra(${idx}, '${col.replace(/'/g, "\\'")}', this.value)" />
+              </div>`;
+            })
+            .join("");
+
+          let targetInputHtml = "";
+          if (draftConfig.scaleMode === "steps") {
+            const opts = draftConfig.steps
+              .map(
+                (st, sIdx) =>
+                  `<option value="${sIdx}" ${Number(item.suggestedValue) === sIdx ? "selected" : ""}>${st}</option>`
+              )
+              .join("");
+            targetInputHtml = `<select onchange="updateDraftItemField(${idx}, 'suggestedValue', Number(this.value))">${opts}</select>`;
+          } else {
+            targetInputHtml = `<input type="number" value="${item.suggestedValue ?? ""}" placeholder="e.g., 85" onchange="updateDraftItemField(${idx}, 'suggestedValue', this.value === '' ? '' : Number(this.value))" />`;
+          }
+
+          return `<div class="editor-item-card">
+            <div class="editor-item-top">
+              <strong style="color:var(--primary); font-size:0.9rem;">Card #${idx + 1}</strong>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="icon-btn" onclick="moveDraftItem(${idx}, -1)">↑</button>
+                <button type="button" class="icon-btn" onclick="moveDraftItem(${idx}, 1)">↓</button>
+                <button type="button" class="icon-btn del" onclick="deleteDraftItem(${idx})">Delete</button>
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:8px;">
+              <label>Sentence / Prompt (use *asterisks* to highlight)</label>
+              <input type="text" value="${item.text.replace(/"/g, "&quot;")}" onchange="updateDraftItemField(${idx}, 'text', this.value)" />
+            </div>
+            <div class="form-grid" style="margin-bottom:4px;">
+              <div class="field" style="margin-bottom:6px;">
+                <label>Student Hint (Optional)</label>
+                <input type="text" value="${(item.hint || "").replace(/"/g, "&quot;")}" onchange="updateDraftItemField(${idx}, 'hint', this.value)" />
+              </div>
+              <div class="field" style="margin-bottom:6px;">
+                <label>Teacher Key Target Value</label>
+                ${targetInputHtml}
+              </div>
+            </div>
+            <div class="form-grid" style="margin-bottom:4px;">
+              ${extraInputs}
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>Teacher CCQ / Grammar Note (Shown when Teacher Key is ON)</label>
+              <input type="text" value="${(item.teacherNote || "").replace(/"/g, "&quot;")}" onchange="updateDraftItemField(${idx}, 'teacherNote', this.value)" />
+            </div>
+          </div>`;
+        })
+        .join("");
+    }
+
+    window.updateDraftItemField = function (idx, field, val) {
+      draftConfig.items[idx][field] = val;
+    };
+
+    window.updateDraftItemExtra = function (idx, col, val) {
+      if (!draftConfig.items[idx].extraValues) draftConfig.items[idx].extraValues = {};
+      draftConfig.items[idx].extraValues[col] = val;
+    };
+
+    window.moveDraftItem = function (idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= draftConfig.items.length) return;
+      const temp = draftConfig.items[idx];
+      draftConfig.items[idx] = draftConfig.items[target];
+      draftConfig.items[target] = temp;
+      renderEditorItems();
+    };
+
+    window.deleteDraftItem = function (idx) {
+      draftConfig.items.splice(idx, 1);
+      renderEditorItems();
+    };
+
+    function collectGeneralEditorInputs() {
+      draftConfig.title = document.getElementById("editTitle").value.trim() || "Interactive Scale Activity";
+      draftConfig.tableTitle = document.getElementById("editTableTitle").value.trim() || "2. Ranked Scale Table";
+      draftConfig.subtitle = document.getElementById("editSubtitle").value.trim();
+      draftConfig.scaleName = document.getElementById("editScaleName").value.trim() || "Scale Level";
+      draftConfig.scaleMode = document.getElementById("editScaleMode").value;
+
+      draftConfig.numeric.min = Number(document.getElementById("editNumMin").value) || 0;
+      draftConfig.numeric.max = Number(document.getElementById("editNumMax").value) || 100;
+      draftConfig.numeric.step = Math.max(1, Number(document.getElementById("editNumStep").value) || 5);
+      draftConfig.numeric.unit = document.getElementById("editNumUnit").value;
+      draftConfig.numeric.anchorLow = document.getElementById("editAnchorLow").value;
+      draftConfig.numeric.anchorMid = document.getElementById("editAnchorMid").value;
+      draftConfig.numeric.anchorHigh = document.getElementById("editAnchorHigh").value;
+
+      draftConfig.scaleColHeader = document.getElementById("editScaleColHeader").value.trim() || "Scale";
+      draftConfig.statementColHeader = document.getElementById("editStatementColHeader").value.trim() || "Statement";
+    }
+
+    function applyEditorChanges() {
+      collectGeneralEditorInputs();
+      config = deepClone(draftConfig);
+      placements = {};
+      currentIndex = 0;
+      saveConfig();
+      renderAll();
+      closeEditor();
+      showToast("Activity updated!");
+    }
+
+    /* ==========================================================================
+       7. EVENT LISTENERS
+       ========================================================================== */
+    let lastTickStep = null;
+    document.getElementById("certaintySlider").addEventListener("input", (e) => {
+      updateSliderReadout();
+      if (e.target.value !== lastTickStep) {
+        lastTickStep = e.target.value;
+        playTickSound(getNormalizedRatio(Number(e.target.value)));
+      }
+    });
+
+    document.getElementById("placeBtn").addEventListener("click", placeCurrentItem);
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (config.items.length === 0) return;
+      currentIndex = (currentIndex - 1 + config.items.length) % config.items.length;
+      syncSliderToCurrentItem();
+      renderPromptStage();
+    });
+
+    document.getElementById("skipBtn").addEventListener("click", () => {
+      if (config.items.length === 0) return;
+      currentIndex = (currentIndex + 1) % config.items.length;
+      syncSliderToCurrentItem();
+      renderPromptStage();
+    });
+
+    document.getElementById("sortOrderBtn").addEventListener("click", (e) => {
+      sortDescending = !sortDescending;
+      e.target.textContent = sortDescending ? "Sort: High → Low" : "Sort: Low → High";
+      renderTable();
+    });
+
+    document.getElementById("resetProgressBtn").addEventListener("click", () => {
+      placements = {};
+      currentIndex = 0;
+      syncSliderToCurrentItem();
+      renderPromptStage();
+      renderTable();
+      showToast("Table cleared.");
+    });
+
+    document.getElementById("soundToggleBtn").addEventListener("click", (e) => {
+      soundEnabled = !soundEnabled;
+      e.target.textContent = soundEnabled ? "🔊 Sound: On" : "🔇 Sound: Off";
+    });
+
+    document.getElementById("ccqToggleBtn").addEventListener("click", (e) => {
+      showTeacherKey = !showTeacherKey;
+      e.target.classList.toggle("active", showTeacherKey);
+      renderTable();
+    });
+
+    // Modal controls
+    document.getElementById("openEditorBtn").addEventListener("click", openEditor);
+    document.getElementById("closeEditorBtn").addEventListener("click", closeEditor);
+    document.getElementById("saveEditorBtn").addEventListener("click", applyEditorChanges);
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.getElementById("editScaleMode").addEventListener("change", () => {
+      toggleScaleModePanels();
+      renderEditorItems();
+    });
+
+    document.getElementById("addStepBtn").addEventListener("click", () => {
+      const inp = document.getElementById("newStepInput");
+      const val = inp.value.trim();
+      if (!val) return;
+      draftConfig.steps.push(val);
+      inp.value = "";
+      renderEditorSteps();
+      renderEditorItems();
+    });
+
+    document.getElementById("addColBtn").addEventListener("click", () => {
+      const inp = document.getElementById("newColInput");
+      const val = inp.value.trim();
+      if (!val) return;
+      if (!draftConfig.extraColumns.includes(val)) {
+        draftConfig.extraColumns.push(val);
+      }
+      inp.value = "";
+      renderEditorColumns();
+      renderEditorItems();
+    });
+
+    document.getElementById("addItemBtn").addEventListener("click", () => {
+      draftConfig.items.push({
+        id: "item-" + Date.now(),
+        text: "New example sentence with *target language* highlighted.",
+        hint: "",
+        suggestedValue: draftConfig.scaleMode === "steps" ? 0 : 50,
+        teacherNote: "",
+        extraValues: {}
+      });
+      renderEditorItems();
+    });
+
+    document.getElementById("copyShareUrlBtn").addEventListener("click", () => {
+      collectGeneralEditorInputs();
+      const encoded = encodeConfigToHash(draftConfig);
+      const baseUrl = window.location.href.split("#")[0];
+      const shareUrl = `${baseUrl}#data=${encoded}`;
+      navigator.clipboard.writeText(shareUrl).then(() => {
+        showToast("Shareable link copied to clipboard!");
+      });
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      collectGeneralEditorInputs();
+      const blob = new Blob([JSON.stringify(draftConfig, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "scale-activity-preset.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("importJsonInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && Array.isArray(parsed.items)) {
+            draftConfig = parsed;
+            populateEditorFields();
+            showToast("JSON preset loaded!");
+          }
+        } catch (err) {
+          showToast("Invalid JSON file.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("restoreDefaultBtn").addEventListener("click", () => {
+      draftConfig = deepClone(DEFAULT_CONFIG);
+      populateEditorFields();
+      showToast("Restored Gen Z default preset.");
+    });
+
+    // Initialize
+    renderAll();
+  </script>
+</body>
+</html>
