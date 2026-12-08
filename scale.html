@@ -21,6 +21,8 @@
       --lilac: #D8B4D9;
       --pink: #F48FB1;
       --pink-soft: #FDE8F0;
+      --success: #1E6B4B;
+      --success-soft: #E7F6EF;
       --border: #E2D1E6;
       --shadow: 0 10px 28px rgba(80, 32, 100, 0.08);
       --radius: 16px;
@@ -151,7 +153,7 @@
     /* Main Grid */
     .workspace {
       display: grid;
-      grid-template-columns: 1.02fr 1.18fr;
+      grid-template-columns: 1.04fr 1.16fr;
       gap: 24px;
       align-items: start;
     }
@@ -210,7 +212,25 @@
       justify-content: center;
       align-items: center;
       position: relative;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .prompt-stage.shake {
+      animation: shakeAnim 0.36s ease;
+      border-color: var(--crimson);
+    }
+
+    .prompt-stage.correct-flash {
+      border-color: var(--success);
+      background: linear-gradient(145deg, #FFFFFF 0%, var(--success-soft) 100%);
+    }
+
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      50% { transform: translateX(7px); }
+      75% { transform: translateX(-4px); }
     }
 
     .prompt-counter {
@@ -231,7 +251,7 @@
       margin-top: 8px;
     }
 
-    .prompt-text mark, .highlight-target {
+    .highlight-target {
       background: var(--pink-soft);
       color: var(--crimson);
       font-weight: 700;
@@ -245,6 +265,39 @@
       font-size: 0.86rem;
       color: var(--ink-muted);
       font-style: italic;
+    }
+
+    /* Validation Feedback Banner */
+    .feedback-banner {
+      display: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      animation: fadeSlide 0.22s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .feedback-banner.error {
+      display: flex;
+      background: var(--pink-soft);
+      border: 1.5px solid var(--crimson);
+      color: var(--crimson);
+    }
+
+    .feedback-banner.success {
+      display: flex;
+      background: var(--success-soft);
+      border: 1.5px solid var(--success);
+      color: var(--success);
     }
 
     /* Slider Area */
@@ -431,6 +484,14 @@
       border-color: var(--secondary);
     }
 
+    .status-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--success);
+    }
+
     .key-note {
       display: block;
       margin-top: 6px;
@@ -491,7 +552,7 @@
       border-top: 6px solid var(--primary);
       border-radius: var(--radius);
       width: 100%;
-      max-width: 880px;
+      max-width: 900px;
       max-height: 90vh;
       display: flex;
       flex-direction: column;
@@ -552,7 +613,7 @@
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 14px;
       margin-bottom: 16px;
     }
@@ -583,6 +644,25 @@
     .field input:focus, .field select:focus, .field textarea:focus {
       outline: none;
       border-color: var(--secondary);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
     }
 
     .editor-item-card {
@@ -671,7 +751,7 @@
     <header>
       <div class="brand-block">
         <h1 id="appTitle">Modals of Opinion &amp; Prediction</h1>
-        <p id="appSubtitle">Slide the bar to rank each statement on the certainty scale and build your reference table.</p>
+        <p id="appSubtitle">Slide the bar to place each statement in the right certainty zone and build your reference table.</p>
       </div>
       <div class="toolbar">
         <button id="soundToggleBtn" class="btn-outline" title="Toggle Sound Effects">🔊 Sound: On</button>
@@ -686,13 +766,19 @@
       <section class="card">
         <div class="card-header">
           <h2 class="card-title">1. Evaluate the Statement</h2>
-          <span class="badge" id="progressBadge">1 / 5</span>
+          <span class="badge" id="progressBadge">0 / 5</span>
         </div>
 
         <div class="prompt-stage" id="promptStage">
           <span class="prompt-counter" id="promptStatusLabel">Current Item</span>
           <div class="prompt-text" id="promptText"></div>
           <div class="prompt-hint" id="promptHint"></div>
+        </div>
+
+        <!-- Immediate Right/Wrong Feedback Banner -->
+        <div class="feedback-banner" id="feedbackBanner">
+          <span id="feedbackMessage"></span>
+          <button type="button" id="revealAnswerBtn" class="btn-outline btn-sm" style="display:none; background:#fff;">Show Answer</button>
         </div>
 
         <div class="slider-box">
@@ -715,7 +801,7 @@
             <button id="prevBtn" class="btn-outline btn-sm">← Prev</button>
             <button id="skipBtn" class="btn-outline btn-sm">Skip →</button>
           </div>
-          <button id="placeBtn" class="btn-crimson">Place on Scale ↓</button>
+          <button id="placeBtn" class="btn-crimson">Check &amp; Place ↓</button>
         </div>
       </section>
 
@@ -736,7 +822,7 @@
           </table>
         </div>
         <div class="empty-state" id="emptyState">
-          Slide the bar on the left and click <strong>“Place on Scale”</strong> to organize statements here.
+          Slide the bar on the left and click <strong>“Check &amp; Place”</strong> to validate and organize statements here.
         </div>
       </section>
     </main>
@@ -746,20 +832,30 @@
   <div class="modal-backdrop" id="editorModal">
     <div class="modal">
       <div class="modal-header">
-        <h2>Customize Exercise &amp; Scale</h2>
+        <h2>Customize Exercise &amp; Validation</h2>
         <button id="closeEditorBtn" class="btn-outline btn-sm">✕ Close</button>
       </div>
 
       <div class="modal-tabs">
         <button class="tab-btn active" data-tab="tab-general">1. Title &amp; Scale</button>
         <button class="tab-btn" data-tab="tab-columns">2. Table Categories</button>
-        <button class="tab-btn" data-tab="tab-items">3. Sentences / Cards</button>
+        <button class="tab-btn" data-tab="tab-items">3. Sentences &amp; Answers</button>
         <button class="tab-btn" data-tab="tab-share">4. Share / Export</button>
       </div>
 
       <div class="modal-body">
         <!-- Tab 1: General & Scale -->
         <div class="tab-pane active" id="tab-general">
+          <label class="checkbox-row">
+            <input type="checkbox" id="editValidateAnswers" checked />
+            <div>
+              <strong style="color:var(--primary); display:block;">Check Right / Wrong (Auto-Validation)</strong>
+              <span style="font-size:0.82rem; color:var(--ink-muted);">
+                When ON, the student must land within each card's accepted range to place it in the table. Turn OFF for open-ended opinion scales.
+              </span>
+            </div>
+          </label>
+
           <div class="form-grid">
             <div class="field">
               <label>Activity Title</label>
@@ -867,11 +963,11 @@
           </div>
         </div>
 
-        <!-- Tab 3: Sentences / Cards -->
+        <!-- Tab 3: Sentences & Accepted Answers -->
         <div class="tab-pane" id="tab-items">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
             <span style="font-size:0.85rem; color:var(--ink-muted);">
-              Tip: Wrap target words in <strong>*asterisks*</strong> (e.g., <code>*are bound to*</code>) to highlight them in rose.
+              Tip: Wrap target words in <strong>*asterisks*</strong> (e.g., <code>*are bound to*</code>) to highlight them in rose. Set the accepted <strong>Min–Max range</strong> for validation.
             </span>
             <button type="button" id="addItemBtn" class="btn-primary btn-sm">+ Add Sentence</button>
           </div>
@@ -885,7 +981,7 @@
               Shareable Student Link
             </h3>
             <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:12px;">
-              Generates a link with all your custom sentences, scale labels, and table columns embedded so your student opens your exact activity.
+              Generates a link with all your custom sentences, accepted answer ranges, and scale labels embedded so your student opens your exact activity.
             </p>
             <button type="button" id="copyShareUrlBtn" class="btn-crimson">🔗 Copy Shareable Link</button>
           </div>
@@ -919,13 +1015,14 @@
 
   <script>
     /* ==========================================================================
-       1. DEFAULT DATA (B2/C1 Gen Z Agency Lesson)
+       1. DEFAULT DATA (B2/C1 Gen Z Agency Lesson with Answer Ranges)
        ========================================================================== */
     const DEFAULT_CONFIG = {
       title: "Modals of Opinion & Prediction",
-      subtitle: "Slide the bar to rank each statement on the certainty scale and build your reference table.",
+      subtitle: "Slide the bar to place each statement in the right certainty zone and build your reference table.",
       tableTitle: "2. Ranked Certainty Table",
       scaleName: "Certainty Level",
+      validateAnswers: true,
       scaleMode: "numeric", // "numeric" | "steps"
       numeric: {
         min: 0,
@@ -951,8 +1048,10 @@
           id: "item-1",
           text: "Small agencies that mentor Gen Z talent *are bound to* build stronger teams.",
           hint: "Consider how confident the writer sounds about this outcome.",
+          acceptMin: 90,
+          acceptMax: 100,
           suggestedValue: 95,
-          teacherNote: "CCQ: Is this 100% guaranteed or viewed as virtually inevitable (~90–99%)? Form: be bound to + infinitive.",
+          teacherNote: "CCQ: Is this 100% guaranteed or viewed as virtually inevitable (90–99%)? Form: be bound to + infinitive.",
           extraValues: {
             "Structure": "be bound to + inf.",
             "Function": "Near-certain prediction"
@@ -961,9 +1060,11 @@
         {
           id: "item-2",
           text: "Clear examples and realistic targets *are far more likely to* pay off than vague briefs.",
-          hint: "Compare 'likely to' with 'bound to' — which is slightly softer?",
+          hint: "Compare 'likely to' with 'bound to' — strong probability, just below inevitable.",
+          acceptMin: 70,
+          acceptMax: 85,
           suggestedValue: 80,
-          teacherNote: "CCQ: Strong probability (~75–85%), intensified by 'far more'.",
+          teacherNote: "CCQ: Strong probability (70–85%), intensified by 'far more'.",
           extraValues: {
             "Structure": "be likely to + inf.",
             "Function": "Strong probability"
@@ -972,9 +1073,11 @@
         {
           id: "item-3",
           text: "A twenty-something intern *might well* spot a format shift before older marketers do.",
-          hint: "Notice how 'well' modifies 'might'.",
+          hint: "Notice how 'well' raises the plausibility of 'might'.",
+          acceptMin: 55,
+          acceptMax: 70,
           suggestedValue: 65,
-          teacherNote: "CCQ: Adding 'well' after may/might/could raises plausibility (~60–70%).",
+          teacherNote: "CCQ: Adding 'well' after may/might/could makes a possibility noticeably stronger (55–70%).",
           extraValues: {
             "Structure": "might well + base verb",
             "Function": "Plausible prediction"
@@ -983,9 +1086,11 @@
         {
           id: "item-4",
           text: "A candidate who seems laid-back *could easily* miss crucial deadlines without clear structure.",
-          hint: "Does 'easily' make this risk feel realistic or remote?",
+          hint: "Does 'easily' make this risk feel realistic (above 50%) or remote?",
+          acceptMin: 50,
+          acceptMax: 65,
           suggestedValue: 60,
-          teacherNote: "CCQ: 'Could easily' signals a very realistic possibility (~55–65%).",
+          teacherNote: "CCQ: 'Could easily' signals a very realistic possibility (50–65%).",
           extraValues: {
             "Structure": "could easily + base verb",
             "Function": "Realistic risk / opinion"
@@ -994,9 +1099,11 @@
         {
           id: "item-5",
           text: "Traditional nine-to-five routines *may not* disappear completely in every sector.",
-          hint: "Negative possibility — not ruled out, not guaranteed.",
+          hint: "Negative possibility — not ruled out, below 50%.",
+          acceptMin: 30,
+          acceptMax: 45,
           suggestedValue: 40,
-          teacherNote: "CCQ: Expresses an open negative possibility (~35–45%). Note: 'may not' cannot be contracted.",
+          teacherNote: "CCQ: Expresses an open negative possibility (30–45%). Note: 'may not' cannot be contracted.",
           extraValues: {
             "Structure": "may not + base verb",
             "Function": "Cautious caveat"
@@ -1008,10 +1115,11 @@
     /* ==========================================================================
        2. STATE MANAGEMENT & URL/LOCALSTORAGE PERSISTENCE
        ========================================================================== */
-    const STORAGE_KEY = "skull_scale_sorter_v1";
+    const STORAGE_KEY = "skull_scale_sorter_v2";
     let config = loadInitialConfig();
     let currentIndex = 0;
-    let placements = {}; // { itemId: { value: number, timestamp: number } }
+    let placements = {}; // { itemId: { value: number, attempts: number, revealed: boolean } }
+    let attemptTracker = {}; // { itemId: number }
     let sortDescending = true;
     let showTeacherKey = false;
     let soundEnabled = true;
@@ -1045,9 +1153,7 @@
       const hash = window.location.hash;
       if (hash && hash.startsWith("#data=")) {
         const decoded = decodeConfigFromHash(hash.slice(6));
-        if (decoded && Array.isArray(decoded.items)) {
-          return decoded;
-        }
+        if (decoded && Array.isArray(decoded.items)) return decoded;
       }
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
@@ -1085,7 +1191,7 @@
       const gain = ctx.createGain();
       osc.type = "sine";
       osc.frequency.setValueAtTime(280 + ratio * 340, ctx.currentTime);
-      gain.gain.setValueAtTime(0.04, ctx.currentTime);
+      gain.gain.setValueAtTime(0.035, ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.045);
       osc.connect(gain);
       gain.connect(ctx.destination);
@@ -1093,22 +1199,41 @@
       osc.stop(ctx.currentTime + 0.05);
     }
 
-    function playPlaceSound() {
+    function playSuccessSound() {
       if (!soundEnabled) return;
       const ctx = getAudioCtx();
       if (!ctx) return;
       const now = ctx.currentTime;
-      [440, 554.37, 659.25].forEach((freq, idx) => {
+      [523.25, 659.25, 783.99].forEach((freq, idx) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = "triangle";
-        osc.frequency.setValueAtTime(freq, now + idx * 0.055);
-        gain.gain.setValueAtTime(0.07, now + idx * 0.055);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.055 + 0.22);
+        osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+        gain.gain.setValueAtTime(0.075, now + idx * 0.06);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.24);
         osc.connect(gain);
         gain.connect(ctx.destination);
-        osc.start(now + idx * 0.055);
-        osc.stop(now + idx * 0.055 + 0.24);
+        osc.start(now + idx * 0.06);
+        osc.stop(now + idx * 0.06 + 0.26);
+      });
+    }
+
+    function playErrorSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [230, 185].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+        gain.gain.setValueAtTime(0.045, now + idx * 0.11);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.16);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.11);
+        osc.stop(now + idx * 0.11 + 0.18);
       });
     }
 
@@ -1129,6 +1254,13 @@
         return config.steps[idx] || "";
       }
       return `${rawVal}${config.numeric.unit || ""}`;
+    }
+
+    function formatAcceptedRange(item) {
+      const minV = item.acceptMin !== undefined ? Number(item.acceptMin) : Number(item.suggestedValue ?? 50);
+      const maxV = item.acceptMax !== undefined ? Number(item.acceptMax) : minV;
+      if (minV === maxV) return formatScaleValue(minV);
+      return `${formatScaleValue(minV)} – ${formatScaleValue(maxV)}`;
     }
 
     function getNormalizedRatio(rawVal) {
@@ -1165,6 +1297,25 @@
           <span>${config.numeric.anchorHigh}</span>
         `;
       }
+    }
+
+    function clearFeedbackBanner() {
+      const banner = document.getElementById("feedbackBanner");
+      const stage = document.getElementById("promptStage");
+      banner.className = "feedback-banner";
+      banner.style.display = "none";
+      stage.classList.remove("shake", "correct-flash");
+      document.getElementById("revealAnswerBtn").style.display = "none";
+    }
+
+    function showFeedbackBanner(type, message, showReveal = false) {
+      const banner = document.getElementById("feedbackBanner");
+      const msgEl = document.getElementById("feedbackMessage");
+      const revealBtn = document.getElementById("revealAnswerBtn");
+      banner.className = `feedback-banner ${type}`;
+      banner.style.display = "flex";
+      msgEl.textContent = message;
+      revealBtn.style.display = showReveal ? "inline-flex" : "none";
     }
 
     function syncSliderToCurrentItem() {
@@ -1216,11 +1367,16 @@
       const placedCount = Object.keys(placements).length;
       const isAlreadyPlaced = placements[item.id] !== undefined;
 
-      badge.textContent = `${placedCount} / ${total} Ranked`;
-      statusLabel.textContent = `Item ${currentIndex + 1} of ${total}` + (isAlreadyPlaced ? " • Placed ✓" : "");
+      badge.textContent = `${placedCount} / ${total} Completed`;
+      statusLabel.textContent = `Item ${currentIndex + 1} of ${total}` + (isAlreadyPlaced ? " • Verified ✓" : "");
       promptText.innerHTML = formatHighlightedText(item.text);
       promptHint.textContent = item.hint ? `💡 ${item.hint}` : "";
-      placeBtn.textContent = isAlreadyPlaced ? "Update Position ↓" : "Place on Scale ↓";
+
+      if (config.validateAnswers) {
+        placeBtn.textContent = isAlreadyPlaced ? "Re-check Position ↓" : "Check & Place ↓";
+      } else {
+        placeBtn.textContent = isAlreadyPlaced ? "Update Position ↓" : "Place on Scale ↓";
+      }
     }
 
     function renderTable() {
@@ -1228,9 +1384,8 @@
       const tbody = document.getElementById("tableBody");
       const emptyState = document.getElementById("emptyState");
 
-      // Build Headers
       let headHtml = `<tr>
-        <th style="width:140px;">${config.scaleColHeader || "Scale"}</th>
+        <th style="width:145px;">${config.scaleColHeader || "Scale"}</th>
         <th>${config.statementColHeader || "Statement"}</th>`;
       (config.extraColumns || []).forEach((col) => {
         headHtml += `<th>${col}</th>`;
@@ -1238,7 +1393,6 @@
       headHtml += `<th style="width:88px; text-align:right;">Edit</th></tr>`;
       thead.innerHTML = headHtml;
 
-      // Sort placed items
       const placedItems = config.items
         .filter((it) => placements[it.id] !== undefined)
         .sort((a, b) => {
@@ -1255,21 +1409,24 @@
       emptyState.style.display = "none";
       tbody.innerHTML = placedItems
         .map((item) => {
-          const val = placements[item.id].value;
+          const record = placements[item.id];
+          const val = record.value;
           const ratio = getNormalizedRatio(val);
           const chipClass = ratio >= 0.72 ? "scale-chip high" : ratio >= 0.4 ? "scale-chip mid" : "scale-chip";
           const isNew = item.id === lastPlacedId ? "just-added" : "";
 
+          let statusHtml = "";
+          if (config.validateAnswers) {
+            statusHtml = record.revealed
+              ? `<div class="status-tag" style="color:var(--secondary);">Target Zone: ${formatAcceptedRange(item)}</div>`
+              : `<div class="status-tag">✓ Correct (${formatAcceptedRange(item)})</div>`;
+          }
+
           let keyHtml = "";
           if (showTeacherKey) {
-            const sugText =
-              item.suggestedValue !== undefined && item.suggestedValue !== ""
-                ? `Target: ${formatScaleValue(item.suggestedValue)}`
-                : "";
+            const rangeText = `Target Zone: ${formatAcceptedRange(item)}`;
             const noteText = item.teacherNote || "";
-            if (sugText || noteText) {
-              keyHtml = `<span class="key-note"><strong>${sugText}</strong>${sugText && noteText ? " — " : ""}${noteText}</span>`;
-            }
+            keyHtml = `<span class="key-note"><strong>${rangeText}</strong>${noteText ? " — " + noteText : ""}</span>`;
           }
 
           const extraCells = (config.extraColumns || [])
@@ -1277,7 +1434,10 @@
             .join("");
 
           return `<tr class="${isNew}">
-            <td><span class="${chipClass}">${formatScaleValue(val)}</span></td>
+            <td>
+              <span class="${chipClass}">${formatScaleValue(val)}</span>
+              ${statusHtml}
+            </td>
             <td>${formatHighlightedText(item.text)}${keyHtml}</td>
             ${extraCells}
             <td>
@@ -1306,38 +1466,104 @@
     }
 
     /* ==========================================================================
-       5. INTERACTIVE ACTIONS
+       5. INTERACTIVE VALIDATION & PLACEMENT
        ========================================================================== */
-    function placeCurrentItem() {
+    function checkAndPlaceCurrentItem() {
       if (config.items.length === 0) return;
       const item = config.items[currentIndex];
       const val = Number(document.getElementById("certaintySlider").value);
-      placements[item.id] = { value: val, timestamp: Date.now() };
-      lastPlacedId = item.id;
-      playPlaceSound();
+      const stage = document.getElementById("promptStage");
 
-      // Advance to next unplaced item if available
-      const nextUnplaced = config.items.findIndex((it, idx) => idx > currentIndex && placements[it.id] === undefined);
-      if (nextUnplaced !== -1) {
-        currentIndex = nextUnplaced;
-      } else {
-        const firstUnplaced = config.items.findIndex((it) => placements[it.id] === undefined);
-        if (firstUnplaced !== -1) {
-          currentIndex = firstUnplaced;
-        } else {
-          currentIndex = (currentIndex + 1) % config.items.length;
+      if (config.validateAnswers) {
+        const minOk = item.acceptMin !== undefined ? Number(item.acceptMin) : Number(item.suggestedValue ?? 50);
+        const maxOk = item.acceptMax !== undefined ? Number(item.acceptMax) : minOk;
+
+        if (val < minOk || val > maxOk) {
+          attemptTracker[item.id] = (attemptTracker[item.id] || 0) + 1;
+          playErrorSound();
+          stage.classList.remove("shake");
+          void stage.offsetWidth; // trigger reflow for repeat shake
+          stage.classList.add("shake");
+
+          const directionHint =
+            val < minOk
+              ? `✗ Too low (${formatScaleValue(val)}). This expression signals stronger certainty — slide higher!`
+              : `✗ Too high (${formatScaleValue(val)}). This expression is more cautious — slide lower!`;
+
+          showFeedbackBanner("error", directionHint, attemptTracker[item.id] >= 2);
+          return;
         }
       }
 
-      syncSliderToCurrentItem();
+      // Validated or open mode -> Place in table!
+      placements[item.id] = {
+        value: val,
+        attempts: attemptTracker[item.id] || 1,
+        revealed: false
+      };
+      lastPlacedId = item.id;
+      playSuccessSound();
+
+      stage.classList.remove("shake");
+      stage.classList.add("correct-flash");
+
+      if (config.validateAnswers) {
+        showFeedbackBanner("success", `✓ Spot on! ${formatScaleValue(val)} fits the target range (${formatAcceptedRange(item)}).`);
+      } else {
+        clearFeedbackBanner();
+      }
+
       renderPromptStage();
       renderTable();
+
+      // Advance smoothly to next unplaced item after brief visual confirmation
+      setTimeout(() => {
+        const nextUnplaced = config.items.findIndex((it, idx) => idx > currentIndex && placements[it.id] === undefined);
+        const firstUnplaced = config.items.findIndex((it) => placements[it.id] === undefined);
+        if (nextUnplaced !== -1) {
+          currentIndex = nextUnplaced;
+          clearFeedbackBanner();
+          syncSliderToCurrentItem();
+          renderPromptStage();
+        } else if (firstUnplaced !== -1) {
+          currentIndex = firstUnplaced;
+          clearFeedbackBanner();
+          syncSliderToCurrentItem();
+          renderPromptStage();
+        }
+      }, 950);
     }
+
+    document.getElementById("revealAnswerBtn").addEventListener("click", () => {
+      const item = config.items[currentIndex];
+      if (!item) return;
+      const minOk = item.acceptMin !== undefined ? Number(item.acceptMin) : Number(item.suggestedValue ?? 50);
+      const maxOk = item.acceptMax !== undefined ? Number(item.acceptMax) : minOk;
+      const targetVal =
+        item.suggestedValue !== undefined && item.suggestedValue !== ""
+          ? Number(item.suggestedValue)
+          : Math.round((minOk + maxOk) / 2);
+
+      document.getElementById("certaintySlider").value = targetVal;
+      updateSliderReadout();
+
+      placements[item.id] = {
+        value: targetVal,
+        attempts: attemptTracker[item.id] || 2,
+        revealed: true
+      };
+      lastPlacedId = item.id;
+      playSuccessSound();
+      showFeedbackBanner("success", `Target zone placed: ${formatAcceptedRange(item)}.`);
+      renderPromptStage();
+      renderTable();
+    });
 
     window.focusItem = function (itemId) {
       const idx = config.items.findIndex((it) => it.id === itemId);
       if (idx !== -1) {
         currentIndex = idx;
+        clearFeedbackBanner();
         syncSliderToCurrentItem();
         renderPromptStage();
       }
@@ -1345,6 +1571,8 @@
 
     window.removePlacement = function (itemId) {
       delete placements[itemId];
+      delete attemptTracker[itemId];
+      clearFeedbackBanner();
       renderPromptStage();
       renderTable();
     };
@@ -1373,6 +1601,7 @@
     }
 
     function populateEditorFields() {
+      document.getElementById("editValidateAnswers").checked = draftConfig.validateAnswers !== false;
       document.getElementById("editTitle").value = draftConfig.title;
       document.getElementById("editTableTitle").value = draftConfig.tableTitle;
       document.getElementById("editSubtitle").value = draftConfig.subtitle;
@@ -1481,17 +1710,39 @@
             })
             .join("");
 
-          let targetInputHtml = "";
+          let rangeInputsHtml = "";
           if (draftConfig.scaleMode === "steps") {
-            const opts = draftConfig.steps
+            const minOpts = draftConfig.steps
               .map(
                 (st, sIdx) =>
-                  `<option value="${sIdx}" ${Number(item.suggestedValue) === sIdx ? "selected" : ""}>${st}</option>`
+                  `<option value="${sIdx}" ${Number(item.acceptMin ?? 0) === sIdx ? "selected" : ""}>${st}</option>`
               )
               .join("");
-            targetInputHtml = `<select onchange="updateDraftItemField(${idx}, 'suggestedValue', Number(this.value))">${opts}</select>`;
+            const maxOpts = draftConfig.steps
+              .map(
+                (st, sIdx) =>
+                  `<option value="${sIdx}" ${Number(item.acceptMax ?? 0) === sIdx ? "selected" : ""}>${st}</option>`
+              )
+              .join("");
+            rangeInputsHtml = `
+              <div class="field" style="margin-bottom:6px;">
+                <label>Accepted Min Level</label>
+                <select onchange="updateDraftItemField(${idx}, 'acceptMin', Number(this.value))">${minOpts}</select>
+              </div>
+              <div class="field" style="margin-bottom:6px;">
+                <label>Accepted Max Level</label>
+                <select onchange="updateDraftItemField(${idx}, 'acceptMax', Number(this.value))">${maxOpts}</select>
+              </div>`;
           } else {
-            targetInputHtml = `<input type="number" value="${item.suggestedValue ?? ""}" placeholder="e.g., 85" onchange="updateDraftItemField(${idx}, 'suggestedValue', this.value === '' ? '' : Number(this.value))" />`;
+            rangeInputsHtml = `
+              <div class="field" style="margin-bottom:6px;">
+                <label>Accepted Min (${draftConfig.numeric.unit || ""})</label>
+                <input type="number" value="${item.acceptMin ?? item.suggestedValue ?? 50}" onchange="updateDraftItemField(${idx}, 'acceptMin', Number(this.value))" />
+              </div>
+              <div class="field" style="margin-bottom:6px;">
+                <label>Accepted Max (${draftConfig.numeric.unit || ""})</label>
+                <input type="number" value="${item.acceptMax ?? item.suggestedValue ?? 50}" onchange="updateDraftItemField(${idx}, 'acceptMax', Number(this.value))" />
+              </div>`;
           }
 
           return `<div class="editor-item-card">
@@ -1508,13 +1759,10 @@
               <input type="text" value="${item.text.replace(/"/g, "&quot;")}" onchange="updateDraftItemField(${idx}, 'text', this.value)" />
             </div>
             <div class="form-grid" style="margin-bottom:4px;">
+              ${rangeInputsHtml}
               <div class="field" style="margin-bottom:6px;">
                 <label>Student Hint (Optional)</label>
                 <input type="text" value="${(item.hint || "").replace(/"/g, "&quot;")}" onchange="updateDraftItemField(${idx}, 'hint', this.value)" />
-              </div>
-              <div class="field" style="margin-bottom:6px;">
-                <label>Teacher Key Target Value</label>
-                ${targetInputHtml}
               </div>
             </div>
             <div class="form-grid" style="margin-bottom:4px;">
@@ -1531,6 +1779,11 @@
 
     window.updateDraftItemField = function (idx, field, val) {
       draftConfig.items[idx][field] = val;
+      if (field === "acceptMin" || field === "acceptMax") {
+        const minV = Number(draftConfig.items[idx].acceptMin ?? 0);
+        const maxV = Number(draftConfig.items[idx].acceptMax ?? minV);
+        draftConfig.items[idx].suggestedValue = Math.round((minV + maxV) / 2);
+      }
     };
 
     window.updateDraftItemExtra = function (idx, col, val) {
@@ -1553,6 +1806,7 @@
     };
 
     function collectGeneralEditorInputs() {
+      draftConfig.validateAnswers = document.getElementById("editValidateAnswers").checked;
       draftConfig.title = document.getElementById("editTitle").value.trim() || "Interactive Scale Activity";
       draftConfig.tableTitle = document.getElementById("editTableTitle").value.trim() || "2. Ranked Scale Table";
       draftConfig.subtitle = document.getElementById("editSubtitle").value.trim();
@@ -1575,7 +1829,9 @@
       collectGeneralEditorInputs();
       config = deepClone(draftConfig);
       placements = {};
+      attemptTracker = {};
       currentIndex = 0;
+      clearFeedbackBanner();
       saveConfig();
       renderAll();
       closeEditor();
@@ -1594,11 +1850,12 @@
       }
     });
 
-    document.getElementById("placeBtn").addEventListener("click", placeCurrentItem);
+    document.getElementById("placeBtn").addEventListener("click", checkAndPlaceCurrentItem);
 
     document.getElementById("prevBtn").addEventListener("click", () => {
       if (config.items.length === 0) return;
       currentIndex = (currentIndex - 1 + config.items.length) % config.items.length;
+      clearFeedbackBanner();
       syncSliderToCurrentItem();
       renderPromptStage();
     });
@@ -1606,6 +1863,7 @@
     document.getElementById("skipBtn").addEventListener("click", () => {
       if (config.items.length === 0) return;
       currentIndex = (currentIndex + 1) % config.items.length;
+      clearFeedbackBanner();
       syncSliderToCurrentItem();
       renderPromptStage();
     });
@@ -1618,7 +1876,9 @@
 
     document.getElementById("resetProgressBtn").addEventListener("click", () => {
       placements = {};
+      attemptTracker = {};
       currentIndex = 0;
+      clearFeedbackBanner();
       syncSliderToCurrentItem();
       renderPromptStage();
       renderTable();
@@ -1682,7 +1942,9 @@
         id: "item-" + Date.now(),
         text: "New example sentence with *target language* highlighted.",
         hint: "",
-        suggestedValue: draftConfig.scaleMode === "steps" ? 0 : 50,
+        acceptMin: draftConfig.scaleMode === "steps" ? 1 : 45,
+        acceptMax: draftConfig.scaleMode === "steps" ? 2 : 60,
+        suggestedValue: draftConfig.scaleMode === "steps" ? 1 : 50,
         teacherNote: "",
         extraValues: {}
       });
