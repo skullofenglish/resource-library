@@ -37,6 +37,10 @@
             border-color: #6B3A7E !important;
             border-top-left-radius: 0.5rem;
             border-top-right-radius: 0.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            box-shadow: 0 2px 8px rgba(80, 32, 100, 0.12);
         }
         .ql-container.ql-snow {
             background-color: #FFFFFF !important;
@@ -51,7 +55,7 @@
         }
         .ql-editor {
             min-height: 400px;
-            overflow: auto;
+            overflow: visible;
         }
         .ql-editor img {
             cursor: pointer;
@@ -506,8 +510,8 @@
                         newHeight = Math.round(newWidth / aspectRatio);
                         selectedImg.style.width = `${newWidth}px`;
                         selectedImg.style.height = 'auto';
-                        selectedImg.setAttribute('width', newWidth);
                         selectedImg.removeAttribute('height');
+                        selectedImg.setAttribute('width', newWidth);
                     } else {
                         selectedImg.style.width = `${newWidth}px`;
                         selectedImg.style.height = `${newHeight}px`;
@@ -548,7 +552,7 @@
         });
 
         // Reposition overlay on scroll or window resize
-        quill.root.addEventListener('scroll', syncOverlayPosition);
+        window.addEventListener('scroll', syncOverlayPosition, true);
         window.addEventListener('resize', syncOverlayPosition);
         quill.on('text-change', () => {
             if (selectedImg && !document.body.contains(selectedImg)) {
