@@ -60,6 +60,12 @@
       padding: 18px 24px;
       box-shadow: var(--shadow-soft);
       display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .top-bar-main {
+      display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
@@ -82,6 +88,49 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      align-items: center;
+    }
+
+    .wheel-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--soft-lilac);
+    }
+
+    .wheel-name-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .wheel-name-group label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--royal-violet);
+      white-space: nowrap;
+    }
+
+    .wheel-name-input {
+      max-width: 340px;
+      font-weight: 700;
+      background: var(--bg-light);
+    }
+
+    .wheel-status-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card-tint);
+      color: var(--deep-plum);
+      border: 1px solid var(--soft-lilac);
+      white-space: nowrap;
     }
 
     button {
@@ -515,8 +564,8 @@
       font-weight: 700;
     }
 
-    /* Large Result Modal (Pop-up) */
-    .winner-modal-overlay {
+    /* Modals (Result & Saved Wheels Library) */
+    .modal-overlay {
       position: fixed;
       inset: 0;
       background: rgba(26, 12, 34, 0.74);
@@ -532,13 +581,13 @@
       transition: opacity 0.28s ease, visibility 0.28s ease;
     }
 
-    .winner-modal-overlay.open {
+    .modal-overlay.open {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
     }
 
-    .winner-modal-card {
+    .modal-card {
       position: relative;
       width: 100%;
       max-width: 680px;
@@ -548,19 +597,30 @@
       border: 3px solid var(--deep-plum);
       border-top: 8px solid var(--crimson-wine);
       border-radius: 24px;
-      padding: 36px 32px 30px;
+      padding: 32px 28px 26px;
       box-shadow: 0 28px 70px rgba(26, 10, 36, 0.45);
+      transform: scale(0.9) translateY(14px);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-overlay.open .modal-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .winner-modal-card {
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 20px;
-      transform: scale(0.84) translateY(18px);
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .winner-modal-overlay.open .winner-modal-card {
-      transform: scale(1) translateY(0);
+    .library-modal-card {
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      border-top-color: var(--deep-plum);
     }
 
     .modal-close-x {
@@ -647,6 +707,87 @@
       min-width: 150px;
     }
 
+    /* Saved Wheels Library List */
+    .saved-wheels-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 52vh;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .saved-wheel-item {
+      background: #FFFFFF;
+      border: 1.5px solid var(--soft-lilac);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .saved-wheel-item.is-current {
+      border-color: var(--deep-plum);
+      background: var(--card-tint);
+    }
+
+    .saved-wheel-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .saved-wheel-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .saved-wheel-name {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--deep-plum);
+    }
+
+    .current-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--deep-plum);
+      color: #FFFFFF;
+    }
+
+    .saved-wheel-meta {
+      font-size: 0.8rem;
+      color: var(--royal-violet);
+    }
+
+    .saved-wheel-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .empty-library-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--royal-violet);
+      background: var(--bg-light);
+      border: 1.5px dashed var(--soft-lilac);
+      border-radius: 14px;
+      font-size: 0.9rem;
+    }
+
     /* Confetti */
     #confettiCanvas {
       position: fixed;
@@ -686,17 +827,32 @@
   <div class="app-shell">
     <!-- Top Bar -->
     <header class="top-bar">
-      <div class="title-group">
-        <h1>SPIN THE WHEEL</h1>
-        <p>True Random Selection &bull; Custom Words &amp; Device Images &bull; Instant Elimination</p>
+      <div class="top-bar-main">
+        <div class="title-group">
+          <h1>SPIN THE WHEEL</h1>
+          <p>True Random Selection &bull; Multi-Wheel Library &bull; Custom Words &amp; Images</p>
+        </div>
+
+        <div class="toolbar-actions">
+          <button class="btn-outline" id="soundBtn" type="button">Sound: ON</button>
+          <button class="btn-outline" id="openLibraryBtn" type="button">Saved Wheels (<span id="savedWheelsCount">0</span>)</button>
+          <button class="btn-secondary" id="saveBtn" type="button">Save Wheel</button>
+          <button class="btn-outline" id="saveAsNewBtn" type="button">Save Copy</button>
+          <button class="btn-primary" id="newWheelBtn" type="button">New Wheel</button>
+        </div>
       </div>
 
-      <div class="toolbar-actions">
-        <button class="btn-outline" id="soundBtn" type="button">Sound: ON</button>
-        <button class="btn-secondary" id="saveBtn" type="button">Save Wheel</button>
-        <button class="btn-outline" id="resetEliminatedBtn" type="button">Reset Eliminated</button>
-        <button class="btn-danger" id="clearAllBtn" type="button">Clear List</button>
-        <button class="btn-primary" id="newWheelBtn" type="button">New Wheel</button>
+      <div class="wheel-meta-bar">
+        <div class="wheel-name-group">
+          <label for="wheelNameInput">Wheel Name:</label>
+          <input type="text" id="wheelNameInput" class="wheel-name-input" placeholder="Untitled Wheel" value="Sample Wheel" />
+          <span class="wheel-status-badge" id="wheelSaveStatus">Saved</span>
+        </div>
+
+        <div class="inline-row">
+          <button class="btn-outline mini-btn" id="resetEliminatedBtn" type="button">Reset Eliminated</button>
+          <button class="btn-danger mini-btn" id="clearAllBtn" type="button">Clear Words</button>
+        </div>
       </div>
     </header>
 
@@ -800,8 +956,8 @@
   </div>
 
   <!-- Large Selected Result Modal -->
-  <div class="winner-modal-overlay" id="winnerModalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalWinnerWord">
-    <div class="winner-modal-card">
+  <div class="modal-overlay" id="winnerModalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalWinnerWord">
+    <div class="modal-card winner-modal-card">
       <button class="modal-close-x" id="modalCloseXBtn" type="button" aria-label="Close popup">&times;</button>
       <span class="modal-badge">Selected Result</span>
 
@@ -818,11 +974,33 @@
     </div>
   </div>
 
+  <!-- Saved Wheels Library Modal -->
+  <div class="modal-overlay" id="libraryModalOverlay" role="dialog" aria-modal="true" aria-labelledby="libraryModalTitle">
+    <div class="modal-card library-modal-card">
+      <button class="modal-close-x" id="libraryCloseXBtn" type="button" aria-label="Close library">&times;</button>
+      <div class="panel-header" style="margin-bottom: 4px; padding-right: 36px;">
+        <h2 id="libraryModalTitle">Saved Wheels Library</h2>
+        <button class="btn-primary mini-btn" id="libraryNewWheelBtn" type="button">+ New Wheel</button>
+      </div>
+
+      <p style="font-size: 0.85rem; color: var(--royal-violet);">
+        Switch between your saved wheels, start a blank one, or delete wheels you no longer need.
+      </p>
+
+      <div class="saved-wheels-list" id="savedWheelsList"></div>
+
+      <div class="inline-row" style="justify-content: flex-end; margin-top: 6px;">
+        <button class="btn-outline" id="libraryCloseBtn" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
     (() => {
-      const STORAGE_KEY = "spin_the_wheel_studio_img_v1";
+      const STORAGE_KEY = "spin_the_wheel_studio_multi_v2";
+      const LEGACY_STORAGE_KEY = "spin_the_wheel_studio_img_v1";
 
       const SAMPLE_WORDS = [
         { text: "Velvet", image: null },
@@ -844,10 +1022,30 @@
         { bg: "#EBD6F2", fg: "#1A1A1A" }
       ];
 
+      function generateId() {
+        return "wheel_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
+      }
+
+      function cloneItems(list) {
+        return (list || []).map((item) => ({
+          text: item.text,
+          image: item.image || null
+        }));
+      }
+
+      // Library holds saved wheels; state holds currently open wheel
+      let library = {
+        currentWheelId: null,
+        soundEnabled: true,
+        wheels: [] // [{ id, name, activeWords, eliminatedWords, lastWinner, autoEliminate, updatedAt }]
+      };
+
       let state = {
-        activeWords: SAMPLE_WORDS.map((item) => ({ ...item })),
+        id: generateId(),
+        name: "Sample Wheel",
+        activeWords: cloneItems(SAMPLE_WORDS),
         eliminatedWords: [],
-        lastWinner: null, // { text, image }
+        lastWinner: null,
         autoEliminate: true,
         soundEnabled: true,
         rotation: 0
@@ -856,7 +1054,7 @@
       let pendingImageDataUrl = null;
       let isSpinning = false;
       let audioCtx = null;
-      const imageCache = new Map(); // dataUrl -> HTMLImageElement
+      const imageCache = new Map();
 
       const els = {
         wheelCanvas: document.getElementById("wheelCanvas"),
@@ -866,6 +1064,13 @@
         winnerText: document.getElementById("winnerText"),
         activeCountLabel: document.getElementById("activeCountLabel"),
         autoEliminateToggle: document.getElementById("autoEliminateToggle"),
+        wheelNameInput: document.getElementById("wheelNameInput"),
+        wheelSaveStatus: document.getElementById("wheelSaveStatus"),
+        savedWheelsCount: document.getElementById("savedWheelsCount"),
+        openLibraryBtn: document.getElementById("openLibraryBtn"),
+        saveBtn: document.getElementById("saveBtn"),
+        saveAsNewBtn: document.getElementById("saveAsNewBtn"),
+        newWheelBtn: document.getElementById("newWheelBtn"),
         singleWordInput: document.getElementById("singleWordInput"),
         imageFileInput: document.getElementById("imageFileInput"),
         chooseImageBtn: document.getElementById("chooseImageBtn"),
@@ -881,10 +1086,8 @@
         activePoolCount: document.getElementById("activePoolCount"),
         eliminatedPoolCount: document.getElementById("eliminatedPoolCount"),
         soundBtn: document.getElementById("soundBtn"),
-        saveBtn: document.getElementById("saveBtn"),
         resetEliminatedBtn: document.getElementById("resetEliminatedBtn"),
         clearAllBtn: document.getElementById("clearAllBtn"),
-        newWheelBtn: document.getElementById("newWheelBtn"),
         winnerModalOverlay: document.getElementById("winnerModalOverlay"),
         modalCloseXBtn: document.getElementById("modalCloseXBtn"),
         modalImageFrame: document.getElementById("modalImageFrame"),
@@ -892,6 +1095,11 @@
         modalWinnerWord: document.getElementById("modalWinnerWord"),
         modalCloseBtn: document.getElementById("modalCloseBtn"),
         modalSpinAgainBtn: document.getElementById("modalSpinAgainBtn"),
+        libraryModalOverlay: document.getElementById("libraryModalOverlay"),
+        libraryCloseXBtn: document.getElementById("libraryCloseXBtn"),
+        libraryCloseBtn: document.getElementById("libraryCloseBtn"),
+        libraryNewWheelBtn: document.getElementById("libraryNewWheelBtn"),
+        savedWheelsList: document.getElementById("savedWheelsList"),
         toast: document.getElementById("toast")
       };
 
@@ -904,7 +1112,7 @@
         }, 2500);
       }
 
-      // Modal Controls
+      // Winner Modal Controls
       function openWinnerModal(item) {
         if (!item) return;
         els.modalWinnerWord.textContent = item.text;
@@ -924,6 +1132,284 @@
 
       function closeWinnerModal() {
         els.winnerModalOverlay.classList.remove("open");
+      }
+
+      // Library Modal Controls
+      function openLibraryModal() {
+        if (isSpinning) return;
+        renderLibraryList();
+        els.libraryModalOverlay.classList.add("open");
+      }
+
+      function closeLibraryModal() {
+        els.libraryModalOverlay.classList.remove("open");
+      }
+
+      // Multi-Wheel Persistence & Management
+      function persistLibrary() {
+        try {
+          library.currentWheelId = state.id;
+          library.soundEnabled = state.soundEnabled;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(library));
+          updateHeaderBadges();
+          return true;
+        } catch (e) {
+          showToast("Storage full: try removing large images or old wheels.");
+          return false;
+        }
+      }
+
+      function isCurrentWheelSaved() {
+        return library.wheels.some((w) => w.id === state.id);
+      }
+
+      function updateHeaderBadges() {
+        els.savedWheelsCount.textContent = library.wheels.length;
+        const saved = isCurrentWheelSaved();
+        els.wheelSaveStatus.textContent = saved ? "Saved in Library" : "Unsaved Draft";
+      }
+
+      // Sync changes automatically if the current wheel is already saved in the library
+      function syncIfSaved() {
+        const idx = library.wheels.findIndex((w) => w.id === state.id);
+        if (idx !== -1) {
+          library.wheels[idx] = buildWheelSnapshot();
+          persistLibrary();
+        } else {
+          updateHeaderBadges();
+        }
+      }
+
+      function buildWheelSnapshot(overrideId = null, overrideName = null) {
+        const cleanName = (overrideName !== null ? overrideName : state.name).trim() || "Untitled Wheel";
+        return {
+          id: overrideId || state.id,
+          name: cleanName,
+          activeWords: cloneItems(state.activeWords),
+          eliminatedWords: cloneItems(state.eliminatedWords),
+          lastWinner: state.lastWinner ? { ...state.lastWinner } : null,
+          autoEliminate: state.autoEliminate,
+          updatedAt: Date.now()
+        };
+      }
+
+      function saveCurrentWheel(asCopy = false) {
+        const cleanName = els.wheelNameInput.value.trim() || "Untitled Wheel";
+        state.name = cleanName;
+        els.wheelNameInput.value = cleanName;
+
+        if (asCopy) {
+          const newId = generateId();
+          const copyName = `${cleanName} (Copy)`;
+          state.id = newId;
+          state.name = copyName;
+          els.wheelNameInput.value = copyName;
+          library.wheels.unshift(buildWheelSnapshot(newId, copyName));
+          if (persistLibrary()) {
+            showToast(`Saved copy "${copyName}".`);
+          }
+          return;
+        }
+
+        const existingIndex = library.wheels.findIndex((w) => w.id === state.id);
+        const snapshot = buildWheelSnapshot();
+
+        if (existingIndex !== -1) {
+          library.wheels[existingIndex] = snapshot;
+        } else {
+          library.wheels.unshift(snapshot);
+        }
+
+        if (persistLibrary()) {
+          showToast(`Saved "${snapshot.name}".`);
+        }
+      }
+
+      function openSavedWheel(wheelId) {
+        if (isSpinning) return;
+        const target = library.wheels.find((w) => w.id === wheelId);
+        if (!target) return;
+
+        closeWinnerModal();
+        clearPendingUpload();
+
+        state.id = target.id;
+        state.name = target.name;
+        state.activeWords = cloneItems(target.activeWords);
+        state.eliminatedWords = cloneItems(target.eliminatedWords);
+        state.lastWinner = target.lastWinner ? { ...target.lastWinner } : null;
+        state.autoEliminate = typeof target.autoEliminate === "boolean" ? target.autoEliminate : true;
+        state.rotation = 0;
+
+        els.wheelNameInput.value = state.name;
+        renderWinnerCard(state.lastWinner, Boolean(state.lastWinner));
+        persistLibrary();
+        renderAll();
+        closeLibraryModal();
+        showToast(`Opened "${state.name}".`);
+      }
+
+      function deleteSavedWheel(wheelId) {
+        const idx = library.wheels.findIndex((w) => w.id === wheelId);
+        if (idx === -1) return;
+
+        const [deleted] = library.wheels.splice(idx, 1);
+
+        // If user deleted the currently open wheel, keep it on screen as an unsaved draft or switch
+        if (deleted.id === state.id) {
+          state.id = generateId();
+        }
+
+        persistLibrary();
+        renderLibraryList();
+        showToast(`Deleted "${deleted.name}".`);
+      }
+
+      function startNewWheel(closeModal = false) {
+        if (isSpinning) return;
+        closeWinnerModal();
+        if (closeModal) closeLibraryModal();
+        clearPendingUpload();
+
+        const nextNumber = library.wheels.length + 1;
+        state.id = generateId();
+        state.name = `Wheel #${nextNumber}`;
+        state.activeWords = [];
+        state.eliminatedWords = [];
+        state.lastWinner = null;
+        state.rotation = 0;
+
+        els.wheelNameInput.value = state.name;
+        renderWinnerCard(null, false);
+        els.winnerText.textContent = "New Wheel Ready — Add Words";
+        updateHeaderBadges();
+        renderAll();
+        els.singleWordInput.focus();
+        showToast(`Created "${state.name}". Previous wheels remain saved.`);
+      }
+
+      function renderLibraryList() {
+        els.savedWheelsList.innerHTML = "";
+
+        if (!library.wheels.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty-library-state";
+          empty.textContent = "No saved wheels yet. Click 'Save Wheel' on the top bar to save your current wheel.";
+          els.savedWheelsList.appendChild(empty);
+          return;
+        }
+
+        library.wheels.forEach((wheel) => {
+          const isCurrent = wheel.id === state.id;
+          const card = document.createElement("div");
+          card.className = "saved-wheel-item" + (isCurrent ? " is-current" : "");
+
+          const info = document.createElement("div");
+          info.className = "saved-wheel-info";
+
+          const titleRow = document.createElement("div");
+          titleRow.className = "saved-wheel-title-row";
+
+          const nameSpan = document.createElement("span");
+          nameSpan.className = "saved-wheel-name";
+          nameSpan.textContent = wheel.name;
+          titleRow.appendChild(nameSpan);
+
+          if (isCurrent) {
+            const badge = document.createElement("span");
+            badge.className = "current-tag";
+            badge.textContent = "Active";
+            titleRow.appendChild(badge);
+          }
+
+          const dateStr = new Date(wheel.updatedAt || Date.now()).toLocaleDateString(undefined, {
+            month: "short",
+            day: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+          });
+
+          const meta = document.createElement("div");
+          meta.className = "saved-wheel-meta";
+          meta.textContent = `${wheel.activeWords.length} active • ${wheel.eliminatedWords.length} eliminated • Updated ${dateStr}`;
+
+          info.appendChild(titleRow);
+          info.appendChild(meta);
+
+          const actions = document.createElement("div");
+          actions.className = "saved-wheel-actions";
+
+          const openBtn = document.createElement("button");
+          openBtn.type = "button";
+          openBtn.className = isCurrent ? "btn-secondary mini-btn" : "btn-primary mini-btn";
+          openBtn.textContent = isCurrent ? "Reload" : "Open";
+          openBtn.addEventListener("click", () => openSavedWheel(wheel.id));
+
+          const deleteBtn = document.createElement("button");
+          deleteBtn.type = "button";
+          deleteBtn.className = "btn-danger mini-btn";
+          deleteBtn.textContent = "Delete";
+          deleteBtn.addEventListener("click", () => deleteSavedWheel(wheel.id));
+
+          actions.appendChild(openBtn);
+          actions.appendChild(deleteBtn);
+
+          card.appendChild(info);
+          card.appendChild(actions);
+          els.savedWheelsList.appendChild(card);
+        });
+      }
+
+      function initFromStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            library.wheels = Array.isArray(parsed.wheels) ? parsed.wheels : [];
+            library.soundEnabled = typeof parsed.soundEnabled === "boolean" ? parsed.soundEnabled : true;
+            state.soundEnabled = library.soundEnabled;
+
+            const activeWheel =
+              library.wheels.find((w) => w.id === parsed.currentWheelId) || library.wheels[0];
+
+            if (activeWheel) {
+              state.id = activeWheel.id;
+              state.name = activeWheel.name;
+              state.activeWords = cloneItems(activeWheel.activeWords);
+              state.eliminatedWords = cloneItems(activeWheel.eliminatedWords);
+              state.lastWinner = activeWheel.lastWinner ? { ...activeWheel.lastWinner } : null;
+              state.autoEliminate = typeof activeWheel.autoEliminate === "boolean" ? activeWheel.autoEliminate : true;
+              els.wheelNameInput.value = state.name;
+              if (state.lastWinner) renderWinnerCard(state.lastWinner, true);
+              updateHeaderBadges();
+              return;
+            }
+          }
+
+          // Migrate single wheel from v1 if present
+          const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+          if (legacyRaw) {
+            const legacy = JSON.parse(legacyRaw);
+            state.id = generateId();
+            state.name = "My Saved Wheel";
+            state.activeWords = cloneItems(legacy.activeWords || SAMPLE_WORDS);
+            state.eliminatedWords = cloneItems(legacy.eliminatedWords || []);
+            state.lastWinner = legacy.lastWinner || null;
+            state.autoEliminate = typeof legacy.autoEliminate === "boolean" ? legacy.autoEliminate : true;
+            state.soundEnabled = typeof legacy.soundEnabled === "boolean" ? legacy.soundEnabled : true;
+            els.wheelNameInput.value = state.name;
+            library.wheels = [buildWheelSnapshot()];
+            persistLibrary();
+            if (state.lastWinner) renderWinnerCard(state.lastWinner, true);
+            return;
+          }
+
+          // Default initial save so user starts with Sample Wheel in library
+          library.wheels = [buildWheelSnapshot()];
+          persistLibrary();
+        } catch (e) {
+          updateHeaderBadges();
+        }
       }
 
       // True random helpers using Web Crypto API
@@ -1043,7 +1529,7 @@
         frame();
       }
 
-      // Compress uploaded image via canvas for crisp modal display & localStorage safety
+      // Compress uploaded image via canvas for crisp display & localStorage safety
       function compressUploadedImage(file, maxSize = 480, quality = 0.85) {
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
@@ -1144,7 +1630,6 @@
           ctx.strokeStyle = "#FFFFFF";
           ctx.stroke();
 
-          // Draw image & text aligned along slice bisector
           ctx.save();
           ctx.translate(cx, cy);
           ctx.rotate(startAngle + arc / 2);
@@ -1274,7 +1759,7 @@
 
         playSound("win");
         fireConfetti();
-        autoSave();
+        syncIfSaved();
         renderAll();
         openWinnerModal(chosenItem);
       }
@@ -1313,7 +1798,7 @@
         els.singleWordInput.value = "";
         clearPendingUpload();
         playSound("add");
-        autoSave();
+        syncIfSaved();
         renderAll();
         showToast(`Added "${val}".`);
       }
@@ -1333,7 +1818,7 @@
         state.activeWords.push(...items);
         els.bulkWordsInput.value = "";
         playSound("add");
-        autoSave();
+        syncIfSaved();
         renderAll();
         showToast(`Added ${items.length} word(s) to the wheel.`);
       }
@@ -1343,7 +1828,7 @@
         const [removed] = state.activeWords.splice(idx, 1);
         if (removed) {
           state.eliminatedWords.unshift(removed);
-          autoSave();
+          syncIfSaved();
           renderAll();
           showToast(`Eliminated "${removed.text}".`);
         }
@@ -1354,7 +1839,7 @@
         const [restored] = state.eliminatedWords.splice(idx, 1);
         if (restored) {
           state.activeWords.push(restored);
-          autoSave();
+          syncIfSaved();
           renderAll();
           showToast(`Restored "${restored.text}" to wheel.`);
         }
@@ -1368,7 +1853,7 @@
         }
         state.activeWords.push(...state.eliminatedWords);
         state.eliminatedWords = [];
-        autoSave();
+        syncIfSaved();
         renderAll();
         showToast("All eliminated words restored!");
       }
@@ -1381,25 +1866,9 @@
         state.lastWinner = null;
         renderWinnerCard(null, false);
         els.winnerText.textContent = "List Cleared";
-        autoSave();
+        syncIfSaved();
         renderAll();
-        showToast("All words cleared.");
-      }
-
-      function newWheel() {
-        if (isSpinning) return;
-        closeWinnerModal();
-        state.activeWords = [];
-        state.eliminatedWords = [];
-        state.lastWinner = null;
-        state.rotation = 0;
-        clearPendingUpload();
-        renderWinnerCard(null, false);
-        els.winnerText.textContent = "New Wheel Ready — Add Words";
-        els.singleWordInput.focus();
-        autoSave();
-        renderAll();
-        showToast("Started a fresh wheel.");
+        showToast("Words cleared from current wheel.");
       }
 
       // Render Lists
@@ -1464,32 +1933,27 @@
         drawWheel();
       }
 
-      // Persistence (localStorage)
-      function autoSave(showSuccessToast = false) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          if (showSuccessToast) showToast("Wheel saved in browser!");
-        } catch (e) {
-          showToast("Storage full: try removing some large images before saving.");
-        }
-      }
-
-      function loadSaved() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return false;
-          const parsed = JSON.parse(raw);
-          state = { ...state, ...parsed };
-          if (state.lastWinner) {
-            renderWinnerCard(state.lastWinner, true);
-          }
-          return true;
-        } catch (e) {
-          return false;
-        }
-      }
-
       // Event Listeners
+      els.wheelNameInput.addEventListener("input", () => {
+        state.name = els.wheelNameInput.value;
+        syncIfSaved();
+      });
+
+      els.openLibraryBtn.addEventListener("click", openLibraryModal);
+      els.libraryCloseXBtn.addEventListener("click", closeLibraryModal);
+      els.libraryCloseBtn.addEventListener("click", closeLibraryModal);
+      els.libraryNewWheelBtn.addEventListener("click", () => startNewWheel(true));
+
+      els.libraryModalOverlay.addEventListener("click", (e) => {
+        if (e.target === els.libraryModalOverlay) {
+          closeLibraryModal();
+        }
+      });
+
+      els.saveBtn.addEventListener("click", () => saveCurrentWheel(false));
+      els.saveAsNewBtn.addEventListener("click", () => saveCurrentWheel(true));
+      els.newWheelBtn.addEventListener("click", () => startNewWheel(false));
+
       els.chooseImageBtn.addEventListener("click", () => {
         els.imageFileInput.click();
       });
@@ -1511,7 +1975,6 @@
       });
 
       els.removeImageBtn.addEventListener("click", clearPendingUpload);
-
       els.spinBtn.addEventListener("click", spinWheel);
 
       els.winnerCard.addEventListener("click", () => {
@@ -1534,14 +1997,15 @@
       });
 
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && els.winnerModalOverlay.classList.contains("open")) {
-          closeWinnerModal();
+        if (e.key === "Escape") {
+          if (els.winnerModalOverlay.classList.contains("open")) closeWinnerModal();
+          if (els.libraryModalOverlay.classList.contains("open")) closeLibraryModal();
         }
       });
 
       els.autoEliminateToggle.addEventListener("change", (e) => {
         state.autoEliminate = e.target.checked;
-        autoSave();
+        syncIfSaved();
       });
 
       els.addSingleBtn.addEventListener("click", addSingleWord);
@@ -1554,30 +2018,28 @@
       els.sampleWordsBtn.addEventListener("click", () => {
         if (isSpinning) return;
         closeWinnerModal();
-        state.activeWords = SAMPLE_WORDS.map((item) => ({ ...item }));
+        state.activeWords = cloneItems(SAMPLE_WORDS);
         state.eliminatedWords = [];
         state.lastWinner = null;
         renderWinnerCard(null, false);
         els.winnerText.textContent = "Sample Set Loaded";
-        autoSave();
+        syncIfSaved();
         renderAll();
         showToast("Sample words loaded.");
       });
 
       els.soundBtn.addEventListener("click", () => {
         state.soundEnabled = !state.soundEnabled;
-        autoSave();
+        persistLibrary();
         renderLists();
         if (state.soundEnabled) playSound("add");
       });
 
-      els.saveBtn.addEventListener("click", () => autoSave(true));
       els.resetEliminatedBtn.addEventListener("click", resetEliminated);
       els.clearAllBtn.addEventListener("click", clearAll);
-      els.newWheelBtn.addEventListener("click", newWheel);
 
       // Init
-      loadSaved();
+      initFromStorage();
       renderAll();
     })();
   </script>
