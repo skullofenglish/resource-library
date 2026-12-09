@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Skull of English — Quiz Studio</title>
+  <title>Quiz Studio</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💀</text></svg>">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -83,10 +84,8 @@
       border: 1.5px solid var(--accent-pink);
       display: grid;
       place-items: center;
-      font-family: var(--font-title);
-      font-weight: 800;
-      color: var(--accent-pink);
-      font-size: 1.1rem;
+      font-size: 1.2rem;
+      line-height: 1;
     }
 
     .brand h1 {
@@ -345,6 +344,61 @@
       color: var(--accent-pink);
       padding: 0 0.4rem;
       font-weight: 700;
+    }
+
+    /* Glitch Spotting Styling */
+    .glitch-sentence-box {
+      max-width: 720px;
+      margin: 0.5rem auto 1.35rem auto;
+      padding: 1.2rem 1.4rem;
+      border-radius: 14px;
+      background: rgba(107, 15, 26, 0.34);
+      border: 1.5px dashed var(--accent-pink);
+      color: var(--text-light);
+      font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+      line-height: 1.45;
+    }
+
+    .glitch-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-family: var(--font-title);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-pink);
+      margin-bottom: 0.45rem;
+      display: block;
+    }
+
+    .glitch-answer-reveal-box {
+      max-width: 720px;
+      margin: 1.1rem auto 0 auto;
+      padding: 1.15rem 1.35rem;
+      border-radius: 14px;
+      background: rgba(46, 125, 91, 0.32);
+      border: 1.5px solid #8cf5c7;
+      color: #ffffff;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    .glitch-answer-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #a9f0d1;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .glitch-answer-text {
+      font-size: clamp(1.15rem, 2vw, 1.5rem);
+      font-weight: 700;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .question-media {
@@ -911,7 +965,7 @@
 
   <header>
     <div class="brand" id="brandHome" title="Voltar para a lista de projetos">
-      <div class="brand-badge">S</div>
+      <div class="brand-badge">💀</div>
       <div>
         <h1>Skull of English</h1>
         <span>Interactive Classroom Quiz Studio</span>
@@ -997,7 +1051,7 @@
             </select>
           </div>
           <div class="form-group">
-            <label>Ordem das Opções (MCQ)</label>
+            <label>Ordem das Opções (MCQ / Glitch)</label>
             <select id="edShuffleOptions" class="form-control">
               <option value="no">Manter ordem fixa do editor</option>
               <option value="yes">Embaralhar opções automaticamente</option>
@@ -1129,6 +1183,36 @@
         theme: { ...DEFAULT_THEME },
         updatedAt: Date.now(),
         questions: [
+          {
+            id: 'q-glitch-opts',
+            type: 'glitch',
+            prompt: 'Spot the glitch and pick the corrected sentence:',
+            glitchSentence: 'She have been working here since three years.',
+            hasOptions: true,
+            hiddenAnswer: '',
+            mediaUrl: '',
+            timer: 0,
+            points: 1000,
+            explanation: 'Use <b>has been</b> with singular <i>She</i> and <b>for</b> three years (duration).',
+            options: [
+              { id: 'g1', text: 'She has been working here for three years.', correct: true },
+              { id: 'g2', text: 'She have been working here for three years.', correct: false },
+              { id: 'g3', text: 'She is working here since three years.', correct: false }
+            ]
+          },
+          {
+            id: 'q-glitch-hidden',
+            type: 'glitch',
+            prompt: 'Spot the glitch! Fix this sentence aloud before revealing:',
+            glitchSentence: 'I am agree with you about that movie.',
+            hasOptions: false,
+            hiddenAnswer: 'I agree with you about that movie.',
+            mediaUrl: '',
+            timer: 0,
+            points: 1000,
+            explanation: '<b>Agree</b> is a stative verb here — no auxiliary <i>am</i> needed.',
+            options: []
+          },
           {
             id: 'q-mcq',
             type: 'mcq',
@@ -1399,7 +1483,6 @@
     async function saveProjectToCloud(project) {
       const cleanProject = JSON.parse(JSON.stringify(project));
       cleanProject.updatedAt = Date.now();
-      // Nunca salva URL blob: temporária de sessão no banco ou JSON
       cleanProject.questions.forEach(q => {
         if (typeof q.mediaUrl === 'string' && q.mediaUrl.startsWith('blob:')) {
           q.mediaUrl = '';
@@ -1610,7 +1693,6 @@
         if (row < 0 || col < 0) return false;
         if (row + dr * (len - 1) >= size || col + dc * (len - 1) >= size) return false;
 
-        // Evita colar antes ou depois
         const prevR = row - dr, prevC = col - dc;
         if (prevR >= 0 && prevC >= 0 && board[prevR][prevC]) return false;
         const nextR = row + dr * len, nextC = col + dc * len;
@@ -1625,7 +1707,6 @@
             if (cell.letter !== word[i]) return false;
             intersections++;
           } else {
-            // Evita células adjacentes paralelas que formariam palavras acidentais
             const s1r = horiz ? r - 1 : r;
             const s1c = horiz ? c : c - 1;
             const s2r = horiz ? r + 1 : r;
@@ -1851,6 +1932,7 @@
       document.getElementById('playProgress').textContent = `${playState.qIndex + 1} / ${total}`;
 
       const badgeLabels = {
+        glitch: 'Glitch Spotting',
         mcq: q.multiSelect ? 'Múltipla Escolha (Várias)' : 'Múltipla Escolha',
         tf: 'True or False',
         type: 'Completar / Resposta Curta',
@@ -1871,7 +1953,57 @@
         ${q.mediaUrl ? `<img src="${escapeAttr(q.mediaUrl)}" class="question-media" alt="Mídia" />` : ''}
       `;
 
-      if (q.type === 'mcq' || q.type === 'tf' || q.type === 'poll') {
+      if (q.type === 'glitch') {
+        bodyHtml += `
+          <div class="glitch-sentence-box">
+            <span class="glitch-tag">💀 Glitch Sentence</span>
+            <div>${q.glitchSentence || ''}</div>
+          </div>
+        `;
+
+        if (q.hasOptions) {
+          if (!playState.shuffledOptionsCache) {
+            let opts = [...(q.options || [])];
+            if (currentProject.shuffleOptions === 'yes') {
+              opts = opts.sort(() => Math.random() - 0.5);
+            }
+            playState.shuffledOptionsCache = opts;
+          }
+          const shapes = ['▲', '◆', '●', '■', '★', '✦'];
+          bodyHtml += `<div class="options-grid">`;
+          playState.shuffledOptionsCache.forEach((opt, i) => {
+            const isSel = playState.selectedIds.includes(opt.id);
+            let cls = 'option-btn';
+            if (isSel) cls += ' selected';
+            if (playState.revealed) {
+              if (opt.correct) cls += ' correct-reveal';
+              else if (isSel) cls += ' wrong-reveal';
+            }
+            bodyHtml += `
+              <button class="${cls}" onclick="handleSelectOption('${opt.id}')">
+                <span class="option-shape">${shapes[i % shapes.length]}</span>
+                <span>${escapeHtml(opt.text)}</span>
+              </button>
+            `;
+          });
+          bodyHtml += `</div>`;
+        } else {
+          if (!playState.revealed) {
+            bodyHtml += `
+              <div style="color: var(--text-lilac); font-size: 0.92rem; opacity: 0.9;">
+                Resposta oculta — clique em <strong>Revelar / Validar</strong> para exibir a versão corrigida.
+              </div>
+            `;
+          } else {
+            bodyHtml += `
+              <div class="glitch-answer-reveal-box">
+                <span class="glitch-answer-label">✅ Corrected Version</span>
+                <div class="glitch-answer-text">${escapeHtml(q.hiddenAnswer || 'Sem resposta cadastrada.')}</div>
+              </div>
+            `;
+          }
+        }
+      } else if (q.type === 'mcq' || q.type === 'tf' || q.type === 'poll') {
         if (!playState.shuffledOptionsCache) {
           let opts = [...(q.options || [])];
           if (currentProject.shuffleOptions === 'yes' && q.type === 'mcq') {
@@ -2208,7 +2340,6 @@
       playState.cwUserGrid[playState.cwActiveKey] = letter;
       AudioEngine.click();
 
-      // Avança para próxima célula da palavra ativa
       const activeEntry = playState.cwData.placements.find(p => p.cells.includes(playState.cwActiveKey));
       if (activeEntry) {
         const idx = activeEntry.cells.indexOf(playState.cwActiveKey);
@@ -2284,7 +2415,22 @@
       const q = currentProject.questions[playState.qIndex];
       let gotItRight = false;
 
-      if (q.type === 'mcq' || q.type === 'tf') {
+      if (q.type === 'glitch') {
+        if (q.hasOptions) {
+          const correctIds = (q.options || []).filter(o => o.correct).map(o => o.id);
+          gotItRight = correctIds.length > 0 &&
+            correctIds.length === playState.selectedIds.length &&
+            correctIds.every(id => playState.selectedIds.includes(id));
+          if (gotItRight) {
+            AudioEngine.correct();
+            if (currentProject.scoringMode === 'quiz') playState.quizScore += Number(q.points || 1000);
+          } else {
+            AudioEngine.wrong();
+          }
+        } else {
+          AudioEngine.correct();
+        }
+      } else if (q.type === 'mcq' || q.type === 'tf') {
         const correctIds = (q.options || []).filter(o => o.correct).map(o => o.id);
         gotItRight = correctIds.length > 0 &&
           correctIds.length === playState.selectedIds.length &&
@@ -2304,7 +2450,7 @@
         gotItRight = true;
       }
 
-      if (!['poll', 'slide', 'cardflip', 'studycards', 'crossword'].includes(q.type)) {
+      if (!['glitch', 'poll', 'slide', 'cardflip', 'studycards', 'crossword'].includes(q.type)) {
         if (gotItRight) {
           AudioEngine.correct();
           if (currentProject.scoringMode === 'quiz') {
@@ -2313,7 +2459,7 @@
         } else {
           AudioEngine.wrong();
         }
-      } else {
+      } else if (q.type !== 'glitch') {
         AudioEngine.click();
       }
 
@@ -2405,7 +2551,7 @@
       currentProject.questions.forEach((q, idx) => {
         const div = document.createElement('div');
         div.className = `q-thumb ${idx === activeQuestionIndex ? 'active' : ''}`;
-        const plainText = stripHtml(q.prompt) || `Atividade ${idx + 1}`;
+        const plainText = stripHtml(q.prompt) || stripHtml(q.glitchSentence) || `Atividade ${idx + 1}`;
         div.innerHTML = `
           <div class="q-thumb-title"><strong>${idx + 1}.</strong> ${escapeHtml(plainText)}</div>
           <div style="display:flex; gap:0.25rem;">
@@ -2451,6 +2597,7 @@
           <div class="form-group">
             <label>Tipo de Pergunta / Atividade</label>
             <select id="qTypeSelect" class="form-control">
+              <option value="glitch" ${q.type === 'glitch' ? 'selected' : ''}>Glitch Spotting (Correção de Frase)</option>
               <option value="mcq" ${q.type === 'mcq' ? 'selected' : ''}>Múltipla Escolha</option>
               <option value="tf" ${q.type === 'tf' ? 'selected' : ''}>True or False</option>
               <option value="type" ${q.type === 'type' ? 'selected' : ''}>Completar / Resposta Curta</option>
@@ -2501,7 +2648,44 @@
         </div>
       `;
 
-      if (q.type === 'mcq' || q.type === 'tf' || q.type === 'poll') {
+      if (q.type === 'glitch') {
+        const hasOpts = Boolean(q.hasOptions);
+        html += `
+          <div class="form-group">
+            <label>Frase Incorreta (com Glitch)</label>
+            <input type="text" id="qGlitchSentenceInput" class="form-control" value="${escapeAttr(q.glitchSentence || '')}" placeholder="Ex: He don't like coffee in the morning." />
+          </div>
+
+          <div class="form-group">
+            <label>Como o aluno responderá?</label>
+            <select id="qGlitchModeSelect" class="form-control">
+              <option value="options" ${hasOpts ? 'selected' : ''}>Com opções para o aluno escolher a versão correta</option>
+              <option value="hidden" ${!hasOpts ? 'selected' : ''}>Sem opções — resposta oculta até pressionar Reveal</option>
+            </select>
+          </div>
+        `;
+
+        if (hasOpts) {
+          html += `<div class="form-group"><label>Opções de Correção (marque a versão correta)</label>`;
+          (q.options || []).forEach((opt, i) => {
+            html += `
+              <div class="option-editor-row">
+                <input type="radio" name="correctGlitchOpt" ${opt.correct ? 'checked' : ''} onchange="toggleOptionCorrect(${i}, this.checked)" />
+                <input type="text" class="form-control" value="${escapeAttr(opt.text)}" oninput="updateOptionText(${i}, this.value)" placeholder="Versão ${i + 1}" />
+                <button type="button" class="btn btn-sm btn-crimson" onclick="removeOption(${i})">✕</button>
+              </div>
+            `;
+          });
+          html += `<button type="button" class="btn btn-sm" onclick="addOption()">+ Adicionar Opção</button></div>`;
+        } else {
+          html += `
+            <div class="form-group">
+              <label>Resposta Correta Oculta (aparece ao clicar em Reveal)</label>
+              <input type="text" id="qGlitchHiddenAnswerInput" class="form-control" value="${escapeAttr(q.hiddenAnswer || '')}" placeholder="Ex: He doesn't like coffee in the morning." />
+            </div>
+          `;
+        }
+      } else if (q.type === 'mcq' || q.type === 'tf' || q.type === 'poll') {
         if (q.type === 'mcq') {
           html += `
             <div class="form-group">
@@ -2612,7 +2796,14 @@
       document.getElementById('qTypeSelect').onchange = (e) => {
         const t = e.target.value;
         q.type = t;
-        if (t === 'tf') {
+        if (t === 'glitch') {
+          q.glitchSentence = q.glitchSentence || '';
+          q.hasOptions = typeof q.hasOptions === 'boolean' ? q.hasOptions : true;
+          q.hiddenAnswer = q.hiddenAnswer || '';
+          if (!q.options || q.options.length < 2) {
+            q.options = [{ id: 'g1', text: 'Versão corrigida 1', correct: true }, { id: 'g2', text: 'Versão incorreta 2', correct: false }];
+          }
+        } else if (t === 'tf') {
           q.options = [{ id: 'tf1', text: 'True', correct: true }, { id: 'tf2', text: 'False', correct: false }];
         } else if (['mcq', 'poll'].includes(t) && (!q.options || q.options.length < 2)) {
           q.options = [{ id: 'o1', text: 'Opção 1', correct: true }, { id: 'o2', text: 'Opção 2', correct: false }];
@@ -2641,6 +2832,29 @@
         q.prompt = promptBox.innerHTML;
         renderEditorSidebar();
       };
+
+      if (document.getElementById('qGlitchSentenceInput')) {
+        document.getElementById('qGlitchSentenceInput').oninput = (e) => {
+          q.glitchSentence = e.target.value;
+          renderEditorSidebar();
+        };
+      }
+
+      if (document.getElementById('qGlitchModeSelect')) {
+        document.getElementById('qGlitchModeSelect').onchange = (e) => {
+          q.hasOptions = e.target.value === 'options';
+          if (q.hasOptions && (!q.options || q.options.length < 2)) {
+            q.options = [{ id: 'g1', text: 'Versão corrigida', correct: true }, { id: 'g2', text: 'Opção incorreta', correct: false }];
+          }
+          renderQuestionEditor();
+        };
+      }
+
+      if (document.getElementById('qGlitchHiddenAnswerInput')) {
+        document.getElementById('qGlitchHiddenAnswerInput').oninput = (e) => {
+          q.hiddenAnswer = e.target.value;
+        };
+      }
 
       document.getElementById('qMediaUrlInput').oninput = (e) => {
         q.mediaUrl = e.target.value.trim();
@@ -2703,7 +2917,7 @@
 
     window.toggleOptionCorrect = function(idx, checked) {
       const q = currentProject.questions[activeQuestionIndex];
-      if (!q.multiSelect) q.options.forEach((o, i) => { o.correct = (i === idx); });
+      if (!q.multiSelect || q.type === 'glitch') q.options.forEach((o, i) => { o.correct = (i === idx); });
       else q.options[idx].correct = checked;
     };
     window.updateOptionText = function(idx, val) { currentProject.questions[activeQuestionIndex].options[idx].text = val; };
