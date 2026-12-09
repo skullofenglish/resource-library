@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Skull of English — Quiz Studio</title>
 
-  <!-- Google Fonts: Cinzel para títulos + Questrial como fallback geométrico próximo ao Century Gothic -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Questrial&display=swap" rel="stylesheet">
@@ -73,6 +72,7 @@
       display: flex;
       align-items: center;
       gap: 0.75rem;
+      cursor: pointer;
     }
 
     .brand-badge {
@@ -98,13 +98,12 @@
       display: block;
       font-size: 0.75rem;
       color: var(--accent-pink);
-      font-family: var(--font-body);
     }
 
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.55rem;
       flex-wrap: wrap;
     }
 
@@ -174,7 +173,7 @@
     main {
       flex: 1;
       width: 100%;
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
       padding: 1.5rem;
     }
@@ -191,7 +190,7 @@
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
 
-    /* ================= LOBBY / PROJECT LIST ================= */
+    /* ================= LOBBY ================= */
     .lobby-header {
       display: flex;
       justify-content: space-between;
@@ -203,7 +202,7 @@
 
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
       gap: 1.1rem;
     }
 
@@ -233,18 +232,18 @@
     .project-meta {
       font-size: 0.82rem;
       color: var(--text-lilac);
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
     .project-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
+      gap: 0.4rem;
       border-top: 1px solid var(--border-subtle);
       padding-top: 0.85rem;
     }
 
-    /* ================= PLAY / PRESENTATION MODE ================= */
+    /* ================= PLAY / STAGE ================= */
     .play-topbar {
       display: flex;
       justify-content: space-between;
@@ -333,7 +332,7 @@
     }
 
     .question-prompt {
-      font-size: clamp(1.35rem, 2.5vw, 2rem);
+      font-size: clamp(1.3rem, 2.4vw, 1.9rem);
       color: var(--text-light);
       margin-bottom: 1.25rem;
       line-height: 1.4;
@@ -350,7 +349,7 @@
 
     .question-media {
       max-width: 520px;
-      max-height: 290px;
+      max-height: 280px;
       border-radius: 12px;
       border: 1px solid var(--border-subtle);
       margin: 0 auto 1.4rem auto;
@@ -419,7 +418,7 @@
       flex-shrink: 0;
     }
 
-    /* Type Answer Box */
+    /* Type Answer */
     .type-answer-wrap {
       max-width: 520px;
       margin: 1rem auto;
@@ -439,7 +438,7 @@
       text-align: center;
     }
 
-    /* Puzzle / Ordering */
+    /* Puzzle */
     .puzzle-list {
       max-width: 560px;
       margin: 1rem auto;
@@ -470,13 +469,19 @@
       margin-left: 0.25rem;
     }
 
-    /* Matching Pairs */
+    /* Two-Column Matching */
     .matching-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      max-width: 760px;
+      gap: 1.25rem;
+      max-width: 820px;
       margin: 1rem auto;
+    }
+
+    @media (max-width: 650px) {
+      .matching-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .match-col {
@@ -485,25 +490,252 @@
       gap: 0.65rem;
     }
 
+    .match-col-title {
+      font-family: var(--font-title);
+      color: var(--accent-pink);
+      font-size: 0.9rem;
+      margin-bottom: 0.2rem;
+    }
+
     .match-card {
-      padding: 0.85rem 1rem;
+      padding: 0.9rem 1rem;
       border-radius: 10px;
       border: 1.5px solid var(--border-subtle);
       background: rgba(80, 32, 100, 0.5);
       cursor: pointer;
-      font-size: 1rem;
+      font-size: 1.02rem;
       transition: 0.18s;
+      text-align: center;
+    }
+
+    .match-card:hover {
+      border-color: var(--accent-pink);
     }
 
     .match-card.active {
       border-color: var(--accent-pink);
-      background: rgba(244, 143, 177, 0.25);
+      background: rgba(244, 143, 177, 0.28);
+      box-shadow: 0 0 0 2px var(--accent-pink);
     }
 
     .match-card.matched {
       border-color: #7ee8ba;
-      background: rgba(46, 125, 91, 0.6);
+      background: rgba(46, 125, 91, 0.65);
       cursor: default;
+    }
+
+    /* Wordsearch */
+    .wordsearch-layout {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.5rem;
+      justify-content: center;
+      align-items: start;
+      margin: 1rem auto;
+      max-width: 860px;
+      text-align: left;
+    }
+
+    @media (max-width: 760px) {
+      .wordsearch-layout {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+    }
+
+    .ws-grid {
+      display: grid;
+      gap: 3px;
+      background: rgba(26, 26, 26, 0.9);
+      padding: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--accent-pink);
+      user-select: none;
+    }
+
+    .ws-cell {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-radius: 6px;
+      background: rgba(107, 58, 126, 0.35);
+      color: var(--text-light);
+      cursor: pointer;
+      transition: 0.12s;
+    }
+
+    .ws-cell:hover {
+      background: rgba(244, 143, 177, 0.25);
+    }
+
+    .ws-cell.selecting {
+      background: var(--accent-pink);
+      color: var(--text-dark);
+    }
+
+    .ws-cell.found {
+      background: rgba(46, 125, 91, 0.85);
+      color: #fff;
+    }
+
+    .ws-words-box {
+      background: rgba(26, 26, 26, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1rem;
+      min-width: 220px;
+    }
+
+    .ws-word-pill {
+      display: inline-block;
+      padding: 0.3rem 0.65rem;
+      margin: 0.25rem;
+      border-radius: 999px;
+      border: 1px solid var(--accent-pink);
+      background: rgba(80, 32, 100, 0.55);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .ws-word-pill.found {
+      text-decoration: line-through;
+      background: rgba(46, 125, 91, 0.65);
+      border-color: #8cf5c7;
+    }
+
+    /* Crossword */
+    .cw-layout {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.5rem;
+      justify-content: center;
+      align-items: start;
+      max-width: 900px;
+      margin: 1rem auto;
+      text-align: left;
+    }
+
+    @media (max-width: 780px) {
+      .cw-layout {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+    }
+
+    .cw-grid {
+      display: grid;
+      gap: 2px;
+      background: rgba(20, 16, 22, 0.95);
+      padding: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--accent-pink);
+    }
+
+    .cw-cell {
+      width: 38px;
+      height: 38px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      border-radius: 4px;
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .cw-cell.block {
+      background: transparent;
+    }
+
+    .cw-cell.active-slot {
+      background: #F7EFF8;
+      color: #1A1A1A;
+      cursor: pointer;
+      border: 1.5px solid var(--accent-pink);
+    }
+
+    .cw-cell.active-slot.highlighted {
+      background: #ffd8e8;
+    }
+
+    .cw-cell.active-slot.revealed-letter {
+      background: #a9f0d1;
+      color: #1A1A1A;
+    }
+
+    .cw-num {
+      position: absolute;
+      top: 2px;
+      left: 3px;
+      font-size: 0.62rem;
+      font-family: var(--font-body);
+      color: var(--bg-deep);
+      line-height: 1;
+    }
+
+    .cw-clues {
+      background: rgba(26, 26, 26, 0.75);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .cw-clue-item {
+      padding: 0.45rem 0.6rem;
+      border-radius: 8px;
+      margin-bottom: 0.4rem;
+      cursor: pointer;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+    }
+
+    .cw-clue-item:hover, .cw-clue-item.active {
+      border-color: var(--accent-pink);
+      background: rgba(107, 58, 126, 0.45);
+    }
+
+    /* Card Flip & Study Cards */
+    .flashcard-scene {
+      perspective: 1000px;
+      max-width: 600px;
+      min-height: 250px;
+      margin: 1rem auto;
+      cursor: pointer;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 250px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flashcard-scene.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      border: 1.5px solid var(--accent-pink);
+      background: linear-gradient(155deg, rgba(107, 58, 126, 0.55), rgba(26, 26, 26, 0.96));
+    }
+
+    .flashcard-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(155deg, rgba(107, 15, 26, 0.65), rgba(26, 26, 26, 0.97));
     }
 
     .explanation-box {
@@ -524,10 +756,10 @@
       gap: 0.75rem;
     }
 
-    /* ================= PROFESSOR / EDITOR MODE ================= */
+    /* ================= EDITOR / PROFESSOR ================= */
     .editor-grid {
       display: grid;
-      grid-template-columns: 280px 1fr;
+      grid-template-columns: 285px 1fr;
       gap: 1.25rem;
       align-items: start;
     }
@@ -620,7 +852,7 @@
     }
 
     .rich-editor-box {
-      min-height: 84px;
+      min-height: 80px;
       padding: 0.7rem 0.85rem;
       border-radius: 8px;
       border: 1px solid var(--border-subtle);
@@ -678,7 +910,7 @@
 <body>
 
   <header>
-    <div class="brand">
+    <div class="brand" id="brandHome" title="Voltar para a lista de projetos">
       <div class="brand-badge">S</div>
       <div>
         <h1>Skull of English</h1>
@@ -696,12 +928,12 @@
   </header>
 
   <main>
-    <!-- ================= VIEW 1: LOBBY / PROJETOS ================= -->
+    <!-- ================= VIEW 1: LOBBY ================= -->
     <section id="viewLobby" class="card">
       <div class="lobby-header">
         <div>
           <h2 style="color: var(--accent-pink); font-size: 1.6rem;">Seus Projetos de Aula</h2>
-          <p style="color: var(--text-lilac); font-size: 0.92rem;">Escolha um quiz para apresentar compartilhando a tela ou crie um novo no Modo Professor.</p>
+          <p style="color: var(--text-lilac); font-size: 0.92rem;">Abra um jogo na tela compartilhada, copie o link direto da aula ou crie/edite no Modo Professor.</p>
         </div>
         <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
           <button id="btnNewProjectLobby" class="btn btn-pink">+ Novo Projeto</button>
@@ -715,7 +947,7 @@
       <div id="projectsGrid" class="projects-grid"></div>
     </section>
 
-    <!-- ================= VIEW 2: APRESENTAÇÃO / AULA ================= -->
+    <!-- ================= VIEW 2: APRESENTAÇÃO ================= -->
     <section id="viewPlay" class="hidden">
       <div id="playTopBar" class="play-topbar">
         <div>
@@ -729,30 +961,28 @@
             <span id="timerDisplay">30s</span>
             <button id="btnToggleTimer" class="btn btn-sm" style="padding: 0.15rem 0.45rem;">⏸️</button>
           </div>
+          <button id="btnCopyPlayLink" class="btn btn-sm">🔗 Copiar Link</button>
           <button id="btnEditCurrent" class="btn btn-sm">✏️ Editar este jogo</button>
         </div>
       </div>
 
-      <!-- Placar Flexível (Quiz ou Alunos/Equipes) -->
       <div id="scoreboardBar" class="scoreboard-bar hidden"></div>
-
-      <!-- Palco da Pergunta -->
       <div id="stageCard" class="stage-card"></div>
     </section>
 
-    <!-- ================= VIEW 3: MODO PROFESSOR (EDITOR) ================= -->
+    <!-- ================= VIEW 3: MODO PROFESSOR ================= -->
     <section id="viewEditor" class="hidden">
       <div class="card" style="margin-bottom: 1.25rem;">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1rem;">
           <h2 style="color: var(--accent-pink);">Modo Professor — Editor de Projeto</h2>
           <div style="display: flex; gap: 0.55rem; flex-wrap: wrap;">
             <button id="btnSaveCloud" class="btn btn-pink">☁️ Salvar no Firebase</button>
+            <button id="btnCopyEditorLink" class="btn">🔗 Copiar Link Direto</button>
             <button id="btnDownloadJson" class="btn">⬇️ Baixar .JSON</button>
             <button id="btnPlayFromEditor" class="btn btn-primary">▶️ Apresentar Aula</button>
           </div>
         </div>
 
-        <!-- Configurações Gerais do Projeto -->
         <div class="form-row">
           <div class="form-group">
             <label>Nome do Projeto / Aula</label>
@@ -767,7 +997,7 @@
             </select>
           </div>
           <div class="form-group">
-            <label>Ordem das Opções na Tela</label>
+            <label>Ordem das Opções (MCQ)</label>
             <select id="edShuffleOptions" class="form-control">
               <option value="no">Manter ordem fixa do editor</option>
               <option value="yes">Embaralhar opções automaticamente</option>
@@ -775,13 +1005,11 @@
           </div>
         </div>
 
-        <!-- Configuração de Equipes/Alunos (aparece quando modo = teams) -->
         <div id="teamsConfigBox" class="form-group hidden" style="background: rgba(80,32,100,0.3); padding: 0.85rem; border-radius: 10px; border: 1px solid var(--border-subtle);">
           <label>Alunos ou Equipes (separados por vírgula)</label>
           <input type="text" id="edTeamsList" class="form-control" placeholder="Ex: Ana, Lucas, Equipe Roxa, Equipe Rosa" />
         </div>
 
-        <!-- Customização de Tema / Cores -->
         <details style="margin-top: 0.5rem;">
           <summary style="cursor: pointer; color: var(--accent-pink); font-weight: 600; font-size: 0.9rem;">🎨 Customizar Cores do Tema (Clássica Gótica padrão)</summary>
           <div class="color-swatches" style="margin-top: 0.8rem;">
@@ -796,11 +1024,10 @@
         </details>
       </div>
 
-      <!-- Grade: Lista de Perguntas + Formulário da Pergunta Selecionada -->
       <div class="editor-grid">
         <div class="card">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem;">
-            <h3 style="font-size: 1rem; color: var(--text-lilac);">Perguntas</h3>
+            <h3 style="font-size: 1rem; color: var(--text-lilac);">Atividades</h3>
             <button id="btnAddQuestion" class="btn btn-sm btn-pink">+ Adicionar</button>
           </div>
           <div id="questionSidebar" class="question-sidebar"></div>
@@ -813,13 +1040,12 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <!-- Firebase SDK (Compat CDN para rodar direto no GitHub Pages sem bundler) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
   <script>
     /* =====================================================================
-       1. CONFIGURAÇÃO DO FIREBASE (Projeto: resources-61cf9)
+       1. FIREBASE (Projeto: resources-61cf9)
     ===================================================================== */
     const firebaseConfig = {
       apiKey: "AIzaSyCYMnzZ33RMTsa14SwZWcOE2Ls-WoFK8kA",
@@ -842,7 +1068,7 @@
     }
 
     /* =====================================================================
-       2. MOTOR DE ÁUDIO (Web Audio API — zero arquivos externos necessários)
+       2. ÁUDIO (Web Audio API)
     ===================================================================== */
     let isMuted = false;
     const AudioEngine = {
@@ -882,7 +1108,7 @@
     };
 
     /* =====================================================================
-       3. MODELO DE DADOS E PROJETO EXEMPLO
+       3. TEMA E PROJETO EXEMPLO
     ===================================================================== */
     const DEFAULT_THEME = {
       bgMain: '#1A1A1A',
@@ -896,100 +1122,148 @@
     function createSampleProject() {
       return {
         id: 'sample-skull-english',
-        title: 'Demo: English Mix (Todos os Modos)',
+        title: 'Demo: English Studio Complete',
         scoringMode: 'quiz',
         shuffleOptions: 'no',
-        teams: ['Aluno A', 'Aluno B'],
+        teams: ['Student A', 'Student B'],
         theme: { ...DEFAULT_THEME },
         updatedAt: Date.now(),
         questions: [
           {
-            id: 'q1',
+            id: 'q-mcq',
             type: 'mcq',
-            prompt: 'Choose the correct phrasal verb: "We had to <b>___</b> the meeting because of the storm."',
+            prompt: 'Choose the right verb: "She has <b>___</b> there since morning."',
             mediaUrl: '',
             timer: 0,
             points: 1000,
             multiSelect: false,
-            explanation: '<b>Call off</b> means to cancel an event or agreement.',
+            explanation: '<b>Been</b> is the past participle of <i>be</i> when someone is still there or returned.',
             options: [
-              { id: 'o1', text: 'call off', correct: true },
-              { id: 'o2', text: 'put on', correct: false },
-              { id: 'o3', text: 'look after', correct: false },
-              { id: 'o4', text: 'turn up', correct: false }
+              { id: 'o1', text: 'been', correct: true },
+              { id: 'o2', text: 'gone', correct: false },
+              { id: 'o3', text: 'being', correct: false },
+              { id: 'o4', text: 'was', correct: false }
             ]
           },
           {
-            id: 'q2',
+            id: 'q-tf',
             type: 'tf',
-            prompt: 'True or False: In English, <i>"actually"</i> means <i>"atualmente"</i>.',
+            prompt: 'True or False: "Give up" means to stop trying.',
             mediaUrl: '',
             timer: 20,
             points: 1000,
-            explanation: '<b>False!</b> <i>Actually</i> is a false cognate and means <i>"na verdade"</i>. "Atualmente" is <i>currently</i> or <i>nowadays</i>.',
+            explanation: '<b>True!</b> Example: "Don’t give up on your goals."',
             options: [
-              { id: 'tf1', text: 'True', correct: false },
-              { id: 'tf2', text: 'False', correct: true }
+              { id: 'tf1', text: 'True', correct: true },
+              { id: 'tf2', text: 'False', correct: false }
             ]
           },
           {
-            id: 'q3',
+            id: 'q-type',
             type: 'type',
-            prompt: 'Complete with the Past Participle of <b>WRITE</b>: "She has ___ three novels."',
+            prompt: 'Type the past simple of <b>BUY</b>: "They ___ a new car last week."',
             mediaUrl: '',
             timer: 0,
             points: 1000,
-            acceptedAnswers: ['written'],
-            explanation: 'The irregular forms are: <b>write – wrote – written</b>.',
+            acceptedAnswers: ['bought'],
+            explanation: '<b>Buy – bought – bought</b>.',
             options: []
           },
           {
-            id: 'q4',
+            id: 'q-puzzle',
             type: 'puzzle',
-            prompt: 'Put the words in the correct sentence order:',
+            prompt: 'Order the words to form a natural sentence:',
             mediaUrl: '',
             timer: 0,
             points: 1000,
-            explanation: 'Adverbs of frequency like <b>never</b> go before the main verb.',
-            puzzleItems: [
-              'She',
-              'has never been',
-              'to London',
-              'before.'
-            ]
+            explanation: 'Subject + auxiliary/verb + object + time expression.',
+            puzzleItems: ['We', 'usually drink', 'black coffee', 'in the morning.']
           },
           {
-            id: 'q5',
+            id: 'q-matching',
             type: 'matching',
-            prompt: 'Match each idiom with its real meaning:',
+            prompt: 'Match Column A with Column B:',
             mediaUrl: '',
             timer: 0,
             points: 1000,
-            explanation: 'Great warm-up for conversational English!',
-            pairs: [
-              { left: 'Break a leg', right: 'Good luck' },
-              { left: 'Under the weather', right: 'Feeling slightly sick' },
-              { left: 'Piece of cake', right: 'Very easy' }
+            explanation: 'All pairs matched!',
+            matchingPairs: [
+              { left: 'Look for', right: 'Search / Try to find' },
+              { left: 'Put off', right: 'Postpone / Delay' },
+              { left: 'Run into', right: 'Meet by chance' }
             ]
           },
           {
-            id: 'q6',
-            type: 'poll',
-            prompt: 'Warm-up Poll: Which skill do you want to focus on today?',
+            id: 'q-wordsearch',
+            type: 'wordsearch',
+            prompt: 'Find the hidden verbs in the grid:',
+            mediaUrl: '',
+            timer: 0,
+            points: 1000,
+            explanation: 'Great vocabulary scan activity!',
+            wsSize: 10,
+            wsWords: ['SPEAK', 'LISTEN', 'WRITE', 'READ', 'LEARN']
+          },
+          {
+            id: 'q-crossword',
+            type: 'crossword',
+            prompt: 'Complete the crossword clues:',
+            mediaUrl: '',
+            timer: 0,
+            points: 1000,
+            explanation: 'Click any white square or clue to focus.',
+            cwEntries: [
+              { word: 'GRAMMAR', clue: 'Rules of how words are structured in a language' },
+              { word: 'PHRASE', clue: 'A small group of words standing together' },
+              { word: 'VERB', clue: 'Action or state word' },
+              { word: 'NOUN', clue: 'Word for a person, place, thing, or idea' }
+            ]
+          },
+          {
+            id: 'q-cardflip',
+            type: 'cardflip',
+            prompt: 'Card Flip — Click the card to flip between front and back:',
             mediaUrl: '',
             timer: 0,
             points: 0,
-            explanation: 'No right or wrong answer — use this to start a discussion!',
-            options: [
-              { id: 'p1', text: 'Speaking & Pronunciation', correct: true },
-              { id: 'p2', text: 'Grammar & Structure', correct: true },
-              { id: 'p3', text: 'Vocabulary & Idioms', correct: true }
+            explanation: '',
+            cards: [
+              { front: '<b>Bite the bullet</b>', back: 'To face a difficult or unpleasant situation with courage.' },
+              { front: '<b>Once in a blue moon</b>', back: 'Very rarely; not happening often.' }
             ]
           },
           {
-            id: 'q7',
+            id: 'q-studycards',
+            type: 'studycards',
+            prompt: 'Study Cards — Review deck with progress tracking:',
+            mediaUrl: '',
+            timer: 0,
+            points: 0,
+            explanation: '',
+            cards: [
+              { front: '<b>Although</b>', back: 'Used to introduce a contrast (followed by subject + verb).' },
+              { front: '<b>Despite</b>', back: 'Used to introduce a contrast (followed by noun/gerund).' },
+              { front: '<b>Unless</b>', back: 'Means "except if" / "if not".' }
+            ]
+          },
+          {
+            id: 'q-poll',
+            type: 'poll',
+            prompt: 'Quick Check-in: How confident do you feel with today’s topic?',
+            mediaUrl: '',
+            timer: 0,
+            points: 0,
+            explanation: 'Open discussion question.',
+            options: [
+              { id: 'p1', text: 'Very confident', correct: true },
+              { id: 'p2', text: 'Getting there', correct: true },
+              { id: 'p3', text: 'Need more practice', correct: true }
+            ]
+          },
+          {
+            id: 'q-slide',
             type: 'slide',
-            prompt: 'Quick Grammar Tip: Present Perfect<br><br><span style="font-size:1.15rem; color:#D8B4D9;">Use <b>have/has + past participle</b> for life experiences without a specific time in the past.</span>',
+            prompt: '<b>Key Takeaway</b><br><br><span style="font-size:1.15rem; color:#D8B4D9;">Keep sentences clear, check verb tenses, and practice out loud during class.</span>',
             mediaUrl: '',
             timer: 0,
             points: 0,
@@ -1000,13 +1274,13 @@
     }
 
     /* =====================================================================
-       4. ESTADO GLOBAL DO APLICATIVO
+       4. ESTADO GLOBAL
     ===================================================================== */
     let projects = [];
     let currentProject = null;
     let activeQuestionIndex = 0;
+    let sessionBlobUrl = '';
 
-    // Estado durante apresentação
     let playState = {
       qIndex: 0,
       revealed: false,
@@ -1015,6 +1289,19 @@
       puzzleOrder: [],
       matchedLeftIndices: [],
       selectedLeft: null,
+      shuffledRight: [],
+      wsData: null,
+      wsSelecting: false,
+      wsStartCell: null,
+      wsPreviewCells: [],
+      cwData: null,
+      cwUserGrid: {},
+      cwActiveKey: null,
+      cwRevealedAll: false,
+      cardIndex: 0,
+      cardFlipped: false,
+      studyStatuses: {},
+      studyFinished: false,
       quizScore: 0,
       teamScores: {},
       timerRemaining: 0,
@@ -1025,7 +1312,7 @@
     };
 
     /* =====================================================================
-       5. UTILITÁRIOS E PERSISTÊNCIA (FIRESTORE + LOCALSTORAGE)
+       5. UTILITÁRIOS, LINKS DIRETOS E PERSISTÊNCIA
     ===================================================================== */
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -1046,9 +1333,30 @@
       r.setProperty('--accent-pink', t.pink);
     }
 
+    function getDirectProjectId() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get('project');
+    }
+
+    function getProjectDirectUrl(projectId) {
+      return `${window.location.origin}${window.location.pathname}?project=${encodeURIComponent(projectId)}`;
+    }
+
+    window.copyProjectLink = function(projectId) {
+      const existsInList = projects.some(p => p.id === projectId);
+      const url = getProjectDirectUrl(projectId);
+      navigator.clipboard.writeText(url).then(() => {
+        showToast(existsInList
+          ? '🔗 Link direto copiado!'
+          : '🔗 Link copiado! Lembre-se de clicar em "Salvar no Firebase" antes.');
+      }).catch(() => {
+        prompt('Copie o link direto do projeto:', url);
+      });
+    };
+
     function saveLocalBackup() {
       try {
-        localStorage.setItem('skull_quiz_projects_v1', JSON.stringify(projects));
+        localStorage.setItem('skull_quiz_projects_v2', JSON.stringify(projects));
       } catch (e) {
         console.warn('LocalStorage cheio:', e);
       }
@@ -1069,14 +1377,14 @@
           statusEl.classList.add('ok');
         } catch (err) {
           console.warn('Erro ao ler Firestore:', err);
-          statusEl.textContent = '⚠️ Modo Local (verifique regras Firestore)';
+          statusEl.textContent = '⚠️ Modo Local (verifique Firestore)';
         }
       } else {
         statusEl.textContent = '💾 Modo Local';
       }
 
       if (!loadedFromCloud) {
-        const local = localStorage.getItem('skull_quiz_projects_v1');
+        const local = localStorage.getItem('skull_quiz_projects_v2');
         if (local) {
           projects = JSON.parse(local);
         } else {
@@ -1089,21 +1397,29 @@
     }
 
     async function saveProjectToCloud(project) {
-      project.updatedAt = Date.now();
-      const idx = projects.findIndex(p => p.id === project.id);
-      if (idx >= 0) projects[idx] = project;
-      else projects.unshift(project);
+      const cleanProject = JSON.parse(JSON.stringify(project));
+      cleanProject.updatedAt = Date.now();
+      // Nunca salva URL blob: temporária de sessão no banco ou JSON
+      cleanProject.questions.forEach(q => {
+        if (typeof q.mediaUrl === 'string' && q.mediaUrl.startsWith('blob:')) {
+          q.mediaUrl = '';
+        }
+      });
 
+      const idx = projects.findIndex(p => p.id === cleanProject.id);
+      if (idx >= 0) projects[idx] = cleanProject;
+      else projects.unshift(cleanProject);
+
+      currentProject = JSON.parse(JSON.stringify(cleanProject));
       saveLocalBackup();
 
       if (firebaseReady && db) {
         try {
-          const payload = JSON.parse(JSON.stringify(project));
-          await db.collection('quiz_projects').doc(project.id).set(payload);
-          showToast('☁️ Projeto salvo no Firebase com sucesso!');
+          await db.collection('quiz_projects').doc(cleanProject.id).set(cleanProject);
+          showToast('☁️ Projeto salvo no Firebase!');
         } catch (err) {
           console.error(err);
-          showToast('💾 Salvo localmente (erro de permissão/tamanho no Firebase).');
+          showToast('💾 Salvo localmente (verifique regras/limite do Firebase).');
         }
       } else {
         showToast('💾 Projeto salvo no navegador!');
@@ -1127,12 +1443,11 @@
       const copy = JSON.parse(JSON.stringify(proj));
       copy.id = 'proj-' + Date.now();
       copy.title = proj.title + ' (Cópia)';
-      copy.updatedAt = Date.now();
       saveProjectToCloud(copy).then(() => renderLobby());
     }
 
     /* =====================================================================
-       6. NAVEGAÇÃO ENTRE TELAS
+       6. NAVEGAÇÃO
     ===================================================================== */
     function switchView(viewName) {
       clearInterval(playState.timerInterval);
@@ -1154,14 +1469,14 @@
     }
 
     /* =====================================================================
-       7. RENDERIZAÇÃO DO LOBBY
+       7. LOBBY
     ===================================================================== */
     function renderLobby() {
       const grid = document.getElementById('projectsGrid');
       grid.innerHTML = '';
 
       if (!projects.length) {
-        grid.innerHTML = '<p style="color: var(--text-lilac);">Nenhum projeto encontrado. Clique em "+ Novo Projeto" para começar.</p>';
+        grid.innerHTML = '<p style="color: var(--text-lilac);">Nenhum projeto encontrado. Clique em "+ Novo Projeto".</p>';
         return;
       }
 
@@ -1169,24 +1484,26 @@
         const card = document.createElement('div');
         card.className = 'project-card';
         const qCount = (proj.questions || []).length;
-        const modeLabel = proj.scoringMode === 'quiz' ? 'Pontuação Quiz' : proj.scoringMode === 'teams' ? 'Placar Alunos/Equipes' : 'Sem pontuação';
+        const modeLabel = proj.scoringMode === 'quiz' ? 'Pontuação Quiz' : proj.scoringMode === 'teams' ? 'Placar Equipes/Alunos' : 'Sem pontuação';
 
         card.innerHTML = `
           <div>
             <h3>${escapeHtml(proj.title || 'Sem título')}</h3>
-            <div class="project-meta">${qCount} ${qCount === 1 ? 'pergunta' : 'perguntas'} • ${modeLabel}</div>
+            <div class="project-meta">${qCount} ${qCount === 1 ? 'atividade' : 'atividades'} • ${modeLabel}</div>
           </div>
           <div class="project-actions">
             <button class="btn btn-sm btn-pink" data-act="play">▶️ Apresentar</button>
             <button class="btn btn-sm btn-primary" data-act="edit">🛠️ Editar</button>
-            <button class="btn btn-sm" data-act="dup">📑 Duplicar</button>
-            <button class="btn btn-sm" data-act="dl">⬇️</button>
-            <button class="btn btn-sm btn-crimson" data-act="del">🗑️</button>
+            <button class="btn btn-sm" data-act="link" title="Copiar link direto">🔗 Link</button>
+            <button class="btn btn-sm" data-act="dup" title="Duplicar">📑</button>
+            <button class="btn btn-sm" data-act="dl" title="Baixar .JSON">⬇️</button>
+            <button class="btn btn-sm btn-crimson" data-act="del" title="Excluir">🗑️</button>
           </div>
         `;
 
         card.querySelector('[data-act="play"]').onclick = () => startPresentation(proj);
         card.querySelector('[data-act="edit"]').onclick = () => openEditor(proj);
+        card.querySelector('[data-act="link"]').onclick = () => copyProjectLink(proj.id);
         card.querySelector('[data-act="dup"]').onclick = () => duplicateProject(proj);
         card.querySelector('[data-act="dl"]').onclick = () => downloadJson(proj);
         card.querySelector('[data-act="del"]').onclick = () => deleteProjectById(proj.id);
@@ -1196,22 +1513,195 @@
     }
 
     function downloadJson(proj) {
-      const blob = new Blob([JSON.stringify(proj, null, 2)], { type: 'application/json' });
+      const clean = JSON.parse(JSON.stringify(proj));
+      clean.questions.forEach(q => {
+        if (typeof q.mediaUrl === 'string' && q.mediaUrl.startsWith('blob:')) q.mediaUrl = '';
+      });
+      const blob = new Blob([JSON.stringify(clean, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `${(proj.title || 'quiz').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.json`;
+      a.download = `${(clean.title || 'quiz').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.json`;
       a.click();
     }
 
     /* =====================================================================
-       8. MODO APRESENTAÇÃO / AULA (COM COMPARTILHAMENTO DE TELA)
+       8. GERADORES DE WORDSEARCH E CROSSWORD
+    ===================================================================== */
+    function buildWordsearch(rawWords, size = 10) {
+      const gridSize = Math.max(8, Math.min(15, Number(size) || 10));
+      const words = (rawWords || [])
+        .map(w => w.toUpperCase().replace(/[^A-Z]/g, ''))
+        .filter(w => w.length >= 2 && w.length <= gridSize);
+
+      const grid = Array.from({ length: gridSize }, () => Array(gridSize).fill(''));
+      const dirs = [
+        [0, 1], [1, 0], [1, 1], [-1, 1],
+        [0, -1], [-1, 0], [-1, -1], [1, -1]
+      ];
+      const placedWords = [];
+
+      words.forEach(word => {
+        let placed = false;
+        for (let attempt = 0; attempt < 150 && !placed; attempt++) {
+          const [dr, dc] = dirs[Math.floor(Math.random() * dirs.length)];
+          const r0 = Math.floor(Math.random() * gridSize);
+          const c0 = Math.floor(Math.random() * gridSize);
+          const rEnd = r0 + dr * (word.length - 1);
+          const cEnd = c0 + dc * (word.length - 1);
+          if (rEnd < 0 || rEnd >= gridSize || cEnd < 0 || cEnd >= gridSize) continue;
+
+          let canPlace = true;
+          const coords = [];
+          for (let i = 0; i < word.length; i++) {
+            const r = r0 + dr * i;
+            const c = c0 + dc * i;
+            const existing = grid[r][c];
+            if (existing && existing !== word[i]) {
+              canPlace = false;
+              break;
+            }
+            coords.push(`${r},${c}`);
+          }
+
+          if (canPlace) {
+            for (let i = 0; i < word.length; i++) {
+              grid[r0 + dr * i][c0 + dc * i] = word[i];
+            }
+            placedWords.push({ word, coords, found: false });
+            placed = true;
+          }
+        }
+      });
+
+      const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      for (let r = 0; r < gridSize; r++) {
+        for (let c = 0; c < gridSize; c++) {
+          if (!grid[r][c]) {
+            grid[r][c] = letters[Math.floor(Math.random() * letters.length)];
+          }
+        }
+      }
+
+      return { gridSize, grid, placedWords };
+    }
+
+    function buildCrossword(entries) {
+      const cleanEntries = (entries || [])
+        .map((e, idx) => ({
+          id: idx,
+          word: (e.word || '').toUpperCase().replace(/[^A-Z]/g, ''),
+          clue: e.clue || `Clue ${idx + 1}`
+        }))
+        .filter(e => e.word.length >= 2)
+        .sort((a, b) => b.word.length - a.word.length);
+
+      const size = 13;
+      const board = Array.from({ length: size }, () => Array(size).fill(null));
+      const placements = [];
+
+      if (!cleanEntries.length) {
+        return { size, board, placements: [] };
+      }
+
+      function canPlaceWord(word, row, col, horiz) {
+        const dr = horiz ? 0 : 1;
+        const dc = horiz ? 1 : 0;
+        const len = word.length;
+        if (row < 0 || col < 0) return false;
+        if (row + dr * (len - 1) >= size || col + dc * (len - 1) >= size) return false;
+
+        // Evita colar antes ou depois
+        const prevR = row - dr, prevC = col - dc;
+        if (prevR >= 0 && prevC >= 0 && board[prevR][prevC]) return false;
+        const nextR = row + dr * len, nextC = col + dc * len;
+        if (nextR < size && nextC < size && board[nextR][nextC]) return false;
+
+        let intersections = 0;
+        for (let i = 0; i < len; i++) {
+          const r = row + dr * i;
+          const c = col + dc * i;
+          const cell = board[r][c];
+          if (cell) {
+            if (cell.letter !== word[i]) return false;
+            intersections++;
+          } else {
+            // Evita células adjacentes paralelas que formariam palavras acidentais
+            const s1r = horiz ? r - 1 : r;
+            const s1c = horiz ? c : c - 1;
+            const s2r = horiz ? r + 1 : r;
+            const s2c = horiz ? c : c + 1;
+            if (s1r >= 0 && s1c >= 0 && board[s1r][s1c]) return false;
+            if (s2r < size && s2c < size && board[s2r][s2c]) return false;
+          }
+        }
+        return placements.length === 0 ? true : intersections > 0;
+      }
+
+      function placeWord(entry, row, col, horiz, num) {
+        const dr = horiz ? 0 : 1;
+        const dc = horiz ? 1 : 0;
+        const cells = [];
+        for (let i = 0; i < entry.word.length; i++) {
+          const r = row + dr * i;
+          const c = col + dc * i;
+          if (!board[r][c]) {
+            board[r][c] = { letter: entry.word[i], num: i === 0 ? num : null, entries: [] };
+          } else if (i === 0 && !board[r][c].num) {
+            board[r][c].num = num;
+          }
+          const key = `${r},${c}`;
+          cells.push(key);
+        }
+        const p = { ...entry, row, col, horiz, num, cells };
+        placements.push(p);
+        cells.forEach(k => {
+          const [r, c] = k.split(',').map(Number);
+          board[r][c].entries.push(p.id);
+        });
+      }
+
+      let clueNum = 1;
+      const first = cleanEntries[0];
+      const startR = Math.floor(size / 2);
+      const startC = Math.max(0, Math.floor((size - first.word.length) / 2));
+      placeWord(first, startR, startC, true, clueNum++);
+
+      for (let idx = 1; idx < cleanEntries.length; idx++) {
+        const entry = cleanEntries[idx];
+        let placed = false;
+
+        for (let i = 0; i < entry.word.length && !placed; i++) {
+          const ch = entry.word[i];
+          for (let r = 0; r < size && !placed; r++) {
+            for (let c = 0; c < size && !placed; c++) {
+              if (board[r][c] && board[r][c].letter === ch) {
+                for (const horiz of [false, true]) {
+                  const pr = horiz ? r : r - i;
+                  const pc = horiz ? c - i : c;
+                  if (canPlaceWord(entry.word, pr, pc, horiz)) {
+                    placeWord(entry, pr, pc, horiz, clueNum++);
+                    placed = true;
+                    break;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      return { size, board, placements };
+    }
+
+    /* =====================================================================
+       9. MODO APRESENTAÇÃO
     ===================================================================== */
     function startPresentation(proj) {
       currentProject = JSON.parse(JSON.stringify(proj));
       applyTheme(currentProject.theme);
 
       const teamScores = {};
-      (currentProject.teams || ['Aluno A', 'Aluno B']).forEach(t => {
+      (currentProject.teams || ['Student A', 'Student B']).forEach(t => {
         if (t.trim()) teamScores[t.trim()] = 0;
       });
 
@@ -1223,6 +1713,19 @@
         puzzleOrder: [],
         matchedLeftIndices: [],
         selectedLeft: null,
+        shuffledRight: [],
+        wsData: null,
+        wsSelecting: false,
+        wsStartCell: null,
+        wsPreviewCells: [],
+        cwData: null,
+        cwUserGrid: {},
+        cwActiveKey: null,
+        cwRevealedAll: false,
+        cardIndex: 0,
+        cardFlipped: false,
+        studyStatuses: {},
+        studyFinished: false,
         quizScore: 0,
         teamScores,
         timerRemaining: 0,
@@ -1244,6 +1747,16 @@
       playState.typedValue = '';
       playState.matchedLeftIndices = [];
       playState.selectedLeft = null;
+      playState.wsData = null;
+      playState.wsPreviewCells = [];
+      playState.cwData = null;
+      playState.cwUserGrid = {};
+      playState.cwActiveKey = null;
+      playState.cwRevealedAll = false;
+      playState.cardIndex = 0;
+      playState.cardFlipped = false;
+      playState.studyStatuses = {};
+      playState.studyFinished = false;
       playState.shuffledOptionsCache = null;
 
       const q = currentProject.questions[index];
@@ -1253,16 +1766,21 @@
       }
 
       if (q.type === 'puzzle') {
-        const items = [...(q.puzzleItems || [])];
-        playState.puzzleOrder = items.sort(() => Math.random() - 0.5);
+        playState.puzzleOrder = [...(q.puzzleItems || [])].sort(() => Math.random() - 0.5);
+      } else if (q.type === 'matching') {
+        const pairs = q.matchingPairs || [];
+        playState.shuffledRight = pairs
+          .map((p, idx) => ({ text: p.right, origIdx: idx }))
+          .sort(() => Math.random() - 0.5);
+      } else if (q.type === 'wordsearch') {
+        playState.wsData = buildWordsearch(q.wsWords || [], q.wsSize || 10);
+      } else if (q.type === 'crossword') {
+        playState.cwData = buildCrossword(q.cwEntries || []);
+        if (playState.cwData.placements.length) {
+          playState.cwActiveKey = playState.cwData.placements[0].cells[0];
+        }
       }
 
-      if (q.type === 'matching') {
-        const pairs = q.pairs || [];
-        playState.shuffledRight = pairs.map((p, idx) => ({ text: p.right, origIdx: idx })).sort(() => Math.random() - 0.5);
-      }
-
-      // Timer opcional por pergunta
       const timerBox = document.getElementById('timerBox');
       if (q.timer && Number(q.timer) > 0) {
         playState.timerRemaining = Number(q.timer);
@@ -1332,24 +1850,27 @@
       document.getElementById('playProjectTitle').textContent = currentProject.title;
       document.getElementById('playProgress').textContent = `${playState.qIndex + 1} / ${total}`;
 
-      const typeNames = {
-        mcq: q.multiSelect ? 'Múltipla Escolha (Várias Corretas)' : 'Múltipla Escolha',
+      const badgeLabels = {
+        mcq: q.multiSelect ? 'Múltipla Escolha (Várias)' : 'Múltipla Escolha',
         tf: 'True or False',
         type: 'Completar / Resposta Curta',
-        puzzle: 'Ordenação / Puzzle',
-        matching: 'Associação de Pares',
-        poll: 'Enquete / Opinião',
-        slide: 'Slide Explicativo'
+        puzzle: 'Ordenação',
+        matching: 'Matching (2 Colunas)',
+        wordsearch: 'Wordsearch',
+        crossword: 'Crossword',
+        cardflip: 'Card Flip',
+        studycards: 'Study Cards',
+        poll: 'Enquete',
+        slide: 'Slide'
       };
 
       const stage = document.getElementById('stageCard');
       let bodyHtml = `
-        <div class="question-type-badge">${typeNames[q.type] || 'Pergunta'}</div>
+        <div class="question-type-badge">${badgeLabels[q.type] || 'Atividade'}</div>
         <div class="question-prompt">${formatPromptHtml(q.prompt)}</div>
-        ${q.mediaUrl ? `<img src="${escapeAttr(q.mediaUrl)}" class="question-media" alt="Mídia da pergunta" />` : ''}
+        ${q.mediaUrl ? `<img src="${escapeAttr(q.mediaUrl)}" class="question-media" alt="Mídia" />` : ''}
       `;
 
-      // Renderização específica por tipo de pergunta
       if (q.type === 'mcq' || q.type === 'tf' || q.type === 'poll') {
         if (!playState.shuffledOptionsCache) {
           let opts = [...(q.options || [])];
@@ -1371,7 +1892,7 @@
           bodyHtml += `
             <button class="${cls}" onclick="handleSelectOption('${opt.id}')">
               <span class="option-shape">${shapes[i % shapes.length]}</span>
-              <span>${opt.text}</span>
+              <span>${escapeHtml(opt.text)}</span>
             </button>
           `;
         });
@@ -1380,8 +1901,8 @@
         const accepted = (q.acceptedAnswers || []).join(' / ');
         bodyHtml += `
           <div class="type-answer-wrap">
-            <input type="text" id="playTypeInput" class="type-answer-input" placeholder="Digite a resposta aqui..." value="${escapeAttr(playState.typedValue)}" oninput="playState.typedValue = this.value" ${playState.revealed ? 'disabled' : ''} />
-            ${playState.revealed ? `<div style="color:#8cf5c7; font-size:1.1rem; font-weight:700;">Resposta(s) aceita(s): ${escapeHtml(accepted)}</div>` : ''}
+            <input type="text" id="playTypeInput" class="type-answer-input" placeholder="Digite a resposta..." value="${escapeAttr(playState.typedValue)}" oninput="playState.typedValue = this.value" ${playState.revealed ? 'disabled' : ''} />
+            ${playState.revealed ? `<div style="color:#8cf5c7; font-size:1.1rem; font-weight:700;">Aceita(s): ${escapeHtml(accepted)}</div>` : ''}
           </div>
         `;
       } else if (q.type === 'puzzle') {
@@ -1393,8 +1914,8 @@
               <span><strong>${idx + 1}.</strong> ${escapeHtml(item)}</span>
               ${!playState.revealed ? `
                 <div class="puzzle-controls">
-                  <button onclick="movePuzzleItem(${idx}, -1)" title="Subir">↑</button>
-                  <button onclick="movePuzzleItem(${idx}, 1)" title="Descer">↓</button>
+                  <button onclick="movePuzzleItem(${idx}, -1)">↑</button>
+                  <button onclick="movePuzzleItem(${idx}, 1)">↓</button>
                 </div>
               ` : ''}
             </div>
@@ -1402,36 +1923,163 @@
         });
         bodyHtml += `</div>`;
       } else if (q.type === 'matching') {
-        const pairs = q.pairs || [];
-        bodyHtml += `<div class="matching-grid">
-          <div class="match-col">
-            ${pairs.map((p, idx) => {
-              const matched = playState.matchedLeftIndices.includes(idx);
-              const active = playState.selectedLeft === idx;
-              return `<div class="match-card ${matched ? 'matched' : ''} ${active ? 'active' : ''}" onclick="selectMatchLeft(${idx})">${escapeHtml(p.left)}</div>`;
-            }).join('')}
+        const pairs = q.matchingPairs || [];
+        bodyHtml += `
+          <div class="matching-grid">
+            <div class="match-col">
+              <div class="match-col-title">Coluna A</div>
+              ${pairs.map((p, idx) => {
+                const matched = playState.matchedLeftIndices.includes(idx);
+                const active = playState.selectedLeft === idx;
+                return `<div class="match-card ${matched ? 'matched' : ''} ${active ? 'active' : ''}" onclick="selectMatchLeft(${idx})">${escapeHtml(p.left)}</div>`;
+              }).join('')}
+            </div>
+            <div class="match-col">
+              <div class="match-col-title">Coluna B</div>
+              ${(playState.shuffledRight || []).map(item => {
+                const matched = playState.matchedLeftIndices.includes(item.origIdx);
+                return `<div class="match-card ${matched ? 'matched' : ''}" onclick="selectMatchRight(${item.origIdx})">${escapeHtml(item.text)}</div>`;
+              }).join('')}
+            </div>
           </div>
-          <div class="match-col">
-            ${(playState.shuffledRight || []).map(item => {
-              const matched = playState.matchedLeftIndices.includes(item.origIdx);
-              return `<div class="match-card ${matched ? 'matched' : ''}" onclick="selectMatchRight(${item.origIdx})">${escapeHtml(item.text)}</div>`;
-            }).join('')}
+        `;
+      } else if (q.type === 'wordsearch') {
+        const ws = playState.wsData;
+        const foundCoordsSet = new Set();
+        ws.placedWords.forEach(pw => {
+          if (pw.found || playState.revealed) pw.coords.forEach(k => foundCoordsSet.add(k));
+        });
+        const previewSet = new Set(playState.wsPreviewCells);
+
+        bodyHtml += `
+          <div class="wordsearch-layout">
+            <div class="ws-grid" style="grid-template-columns: repeat(${ws.gridSize}, 36px);" onmouseleave="wsEndSelection()">
+              ${ws.grid.map((row, r) => row.map((ch, c) => {
+                const key = `${r},${c}`;
+                let cls = 'ws-cell';
+                if (foundCoordsSet.has(key)) cls += ' found';
+                else if (previewSet.has(key)) cls += ' selecting';
+                return `<div class="${cls}" onmousedown="wsStartSelection(${r}, ${c})" onmouseenter="wsMoveSelection(${r}, ${c})" onmouseup="wsEndSelection()">${ch}</div>`;
+              }).join('')).join('')}
+            </div>
+            <div class="ws-words-box">
+              <div class="font-title" style="color:var(--accent-pink); margin-bottom:0.5rem;">Palavras (${ws.placedWords.filter(w => w.found).length}/${ws.placedWords.length})</div>
+              <div>
+                ${ws.placedWords.map(pw => `<span class="ws-word-pill ${pw.found || playState.revealed ? 'found' : ''}">${pw.word}</span>`).join('')}
+              </div>
+            </div>
           </div>
-        </div>`;
+        `;
+      } else if (q.type === 'crossword') {
+        const cw = playState.cwData;
+        const activeEntry = cw.placements.find(p => p.cells.includes(playState.cwActiveKey));
+        const activeCellsSet = new Set(activeEntry ? activeEntry.cells : []);
+
+        bodyHtml += `
+          <div class="cw-layout">
+            <div>
+              <div class="cw-grid" style="grid-template-columns: repeat(${cw.size}, 38px);">
+                ${cw.board.map((row, r) => row.map((cell, c) => {
+                  if (!cell) return `<div class="cw-cell block"></div>`;
+                  const key = `${r},${c}`;
+                  const userVal = playState.cwRevealedAll ? cell.letter : (playState.cwUserGrid[key] || '');
+                  const isCorrect = userVal.toUpperCase() === cell.letter;
+                  let cls = 'cw-cell active-slot';
+                  if (activeCellsSet.has(key)) cls += ' highlighted';
+                  if (playState.cwRevealedAll || (userVal && isCorrect)) cls += ' revealed-letter';
+                  return `
+                    <div class="${cls}" onclick="cwSelectCell('${key}')">
+                      ${cell.num ? `<span class="cw-num">${cell.num}</span>` : ''}
+                      <span>${escapeHtml(userVal)}</span>
+                    </div>
+                  `;
+                }).join('')).join('')}
+              </div>
+              <div style="margin-top:0.65rem; display:flex; gap:0.45rem; justify-content:center; flex-wrap:wrap;">
+                <input type="text" id="cwLetterInput" maxlength="1" style="width:48px; text-align:center; padding:0.35rem; border-radius:6px; border:1px solid var(--accent-pink); background:#141016; color:#fff; font-weight:700;" placeholder="A-Z" oninput="cwTypeLetter(this.value); this.value='';" />
+                <button class="btn btn-sm" onclick="cwRevealActiveWord()">💡 Revelar Palavra</button>
+                <button class="btn btn-sm" onclick="cwRevealBoard()">✅ Revelar Todas</button>
+              </div>
+            </div>
+            <div class="cw-clues">
+              <div class="font-title" style="color:var(--accent-pink); margin-bottom:0.5rem;">Clues</div>
+              ${cw.placements.map(p => `
+                <div class="cw-clue-item ${activeEntry && activeEntry.id === p.id ? 'active' : ''}" onclick="cwSelectCell('${p.cells[0]}')">
+                  <strong>${p.num}. (${p.horiz ? 'Across' : 'Down'})</strong> ${escapeHtml(p.clue)}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (q.type === 'cardflip') {
+        const cards = q.cards || [];
+        const card = cards[playState.cardIndex] || { front: 'Front', back: 'Back' };
+        bodyHtml += `
+          <div style="color:var(--text-lilac); font-size:0.88rem; margin-bottom:0.35rem;">Card ${playState.cardIndex + 1} de ${cards.length} (clique para virar)</div>
+          <div class="flashcard-scene ${playState.cardFlipped ? 'flipped' : ''}" onclick="toggleCardFlip()">
+            <div class="flashcard-inner">
+              <div class="flashcard-face">
+                <div style="font-size:1.35rem;">${card.front}</div>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <div style="font-size:1.25rem; color:var(--text-lilac);">${card.back}</div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:center; gap:0.6rem; margin-top:0.75rem;">
+            <button class="btn btn-sm" onclick="stepCard(-1)">⬅️ Card Anterior</button>
+            <button class="btn btn-sm" onclick="toggleCardFlip()">🔄 Virar Card</button>
+            <button class="btn btn-sm" onclick="stepCard(1)">Próximo Card ➡️</button>
+          </div>
+        `;
+      } else if (q.type === 'studycards') {
+        const cards = q.cards || [];
+        if (playState.studyFinished || !cards.length) {
+          const mastered = Object.values(playState.studyStatuses).filter(s => s === 'known').length;
+          const review = Object.values(playState.studyStatuses).filter(s => s === 'review').length;
+          bodyHtml += `
+            <div style="max-width:480px; margin:1rem auto; padding:1.25rem; border-radius:12px; background:rgba(26,26,26,0.85); border:1px solid var(--accent-pink);">
+              <h3 style="color:var(--accent-pink); margin-bottom:0.5rem;">Resumo do Study Deck</h3>
+              <p>✅ Dominados: <strong>${mastered}</strong> • 🔄 Revisar: <strong>${review}</strong></p>
+              <button class="btn btn-sm btn-pink" style="margin-top:0.85rem;" onclick="restartStudyDeck()">🔄 Recomeçar Baralho</button>
+            </div>
+          `;
+        } else {
+          const card = cards[playState.cardIndex];
+          const status = playState.studyStatuses[playState.cardIndex];
+          bodyHtml += `
+            <div style="color:var(--text-lilac); font-size:0.9rem; margin-bottom:0.35rem;">
+              Estudando ${playState.cardIndex + 1} / ${cards.length} ${status ? `• Status: <strong>${status === 'known' ? '✅ Dominado' : '🔄 Revisar'}</strong>` : ''}
+            </div>
+            <div class="flashcard-scene ${playState.cardFlipped ? 'flipped' : ''}" onclick="toggleCardFlip()">
+              <div class="flashcard-inner">
+                <div class="flashcard-face">
+                  <div style="font-size:1.35rem;">${card.front}</div>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <div style="font-size:1.25rem; color:var(--text-lilac);">${card.back}</div>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:center; gap:0.55rem; flex-wrap:wrap; margin-top:0.75rem;">
+              <button class="btn btn-sm" onclick="toggleCardFlip()">🔄 Virar</button>
+              <button class="btn btn-sm" style="border-color:#7ee8ba;" onclick="markStudyCard('known')">✅ Dominado</button>
+              <button class="btn btn-sm btn-crimson" onclick="markStudyCard('review')">🔄 Revisar Depois</button>
+            </div>
+          `;
+        }
       }
 
-      // Explicação pós-revelação
       if (playState.revealed && q.explanation) {
         bodyHtml += `<div class="explanation-box">💡 ${q.explanation}</div>`;
       }
 
-      // Botões de controle da professora
       bodyHtml += `<div class="stage-footer">`;
       if (playState.qIndex > 0) {
         bodyHtml += `<button class="btn" onclick="prepareQuestion(${playState.qIndex - 1})">⬅️ Anterior</button>`;
       }
-      if (!playState.revealed && q.type !== 'slide') {
-        bodyHtml += `<button class="btn btn-pink" onclick="revealAnswer()">✨ Revelar Resposta</button>`;
+      if (!playState.revealed && !['slide', 'cardflip', 'studycards'].includes(q.type)) {
+        bodyHtml += `<button class="btn btn-pink" onclick="revealAnswer()">✨ Revelar / Validar</button>`;
       }
       bodyHtml += `<button class="btn btn-primary" onclick="prepareQuestion(${playState.qIndex + 1})">${playState.qIndex + 1 < total ? 'Próxima ➡️' : 'Finalizar Aula 🏁'}</button>`;
       bodyHtml += `</div>`;
@@ -1439,6 +2087,7 @@
       stage.innerHTML = bodyHtml;
     }
 
+    /* Interações da apresentação */
     window.handleSelectOption = function(optId) {
       if (playState.revealed) return;
       const q = currentProject.questions[playState.qIndex];
@@ -1477,7 +2126,7 @@
         playState.matchedLeftIndices.push(origIdx);
         playState.selectedLeft = null;
         AudioEngine.correct();
-        if (playState.matchedLeftIndices.length === (currentProject.questions[playState.qIndex].pairs || []).length) {
+        if (playState.matchedLeftIndices.length === (currentProject.questions[playState.qIndex].matchingPairs || []).length) {
           revealAnswer();
           return;
         }
@@ -1485,6 +2134,145 @@
         AudioEngine.wrong();
         playState.selectedLeft = null;
       }
+      renderStage();
+    };
+
+    function computeLineCells(r0, c0, r1, c1) {
+      const dr = r1 - r0;
+      const dc = c1 - c0;
+      if (dr !== 0 && dc !== 0 && Math.abs(dr) !== Math.abs(dc)) return [];
+      const steps = Math.max(Math.abs(dr), Math.abs(dc));
+      const sr = steps === 0 ? 0 : dr / steps;
+      const sc = steps === 0 ? 0 : dc / steps;
+      const cells = [];
+      for (let i = 0; i <= steps; i++) {
+        cells.push(`${r0 + sr * i},${c0 + sc * i}`);
+      }
+      return cells;
+    }
+
+    window.wsStartSelection = function(r, c) {
+      playState.wsSelecting = true;
+      playState.wsStartCell = [r, c];
+      playState.wsPreviewCells = [`${r},${c}`];
+      renderStage();
+    };
+
+    window.wsMoveSelection = function(r, c) {
+      if (!playState.wsSelecting || !playState.wsStartCell) return;
+      playState.wsPreviewCells = computeLineCells(playState.wsStartCell[0], playState.wsStartCell[1], r, c);
+      renderStage();
+    };
+
+    window.wsEndSelection = function() {
+      if (!playState.wsSelecting) return;
+      playState.wsSelecting = false;
+      const selectedCoords = playState.wsPreviewCells;
+      playState.wsPreviewCells = [];
+      playState.wsStartCell = null;
+
+      if (selectedCoords.length >= 2 && playState.wsData) {
+        const ws = playState.wsData;
+        const pickedWord = selectedCoords.map(k => {
+          const [r, c] = k.split(',').map(Number);
+          return ws.grid[r][c];
+        }).join('');
+
+        const match = ws.placedWords.find(pw => !pw.found && (pw.word === pickedWord || pw.word === pickedWord.split('').reverse().join('')));
+        if (match) {
+          match.found = true;
+          AudioEngine.correct();
+          if (currentProject.scoringMode === 'quiz') {
+            playState.quizScore += 200;
+          }
+          if (ws.placedWords.every(w => w.found)) {
+            playState.revealed = true;
+          }
+        }
+      }
+      renderStage();
+    };
+
+    window.cwSelectCell = function(key) {
+      playState.cwActiveKey = key;
+      AudioEngine.click();
+      renderStage();
+      const inp = document.getElementById('cwLetterInput');
+      if (inp) inp.focus();
+    };
+
+    window.cwTypeLetter = function(val) {
+      if (!playState.cwActiveKey || !val) return;
+      const letter = val.trim().slice(-1).toUpperCase();
+      if (!/[A-Z]/.test(letter)) return;
+      playState.cwUserGrid[playState.cwActiveKey] = letter;
+      AudioEngine.click();
+
+      // Avança para próxima célula da palavra ativa
+      const activeEntry = playState.cwData.placements.find(p => p.cells.includes(playState.cwActiveKey));
+      if (activeEntry) {
+        const idx = activeEntry.cells.indexOf(playState.cwActiveKey);
+        if (idx >= 0 && idx + 1 < activeEntry.cells.length) {
+          playState.cwActiveKey = activeEntry.cells[idx + 1];
+        }
+      }
+      renderStage();
+      const inp = document.getElementById('cwLetterInput');
+      if (inp) inp.focus();
+    };
+
+    window.cwRevealActiveWord = function() {
+      if (!playState.cwActiveKey || !playState.cwData) return;
+      const activeEntry = playState.cwData.placements.find(p => p.cells.includes(playState.cwActiveKey));
+      if (!activeEntry) return;
+      activeEntry.cells.forEach(k => {
+        const [r, c] = k.split(',').map(Number);
+        playState.cwUserGrid[k] = playState.cwData.board[r][c].letter;
+      });
+      AudioEngine.click();
+      renderStage();
+    };
+
+    window.cwRevealBoard = function() {
+      playState.cwRevealedAll = true;
+      playState.revealed = true;
+      AudioEngine.correct();
+      renderStage();
+    };
+
+    window.toggleCardFlip = function() {
+      playState.cardFlipped = !playState.cardFlipped;
+      AudioEngine.click();
+      renderStage();
+    };
+
+    window.stepCard = function(delta) {
+      const cards = currentProject.questions[playState.qIndex].cards || [];
+      if (!cards.length) return;
+      playState.cardIndex = (playState.cardIndex + delta + cards.length) % cards.length;
+      playState.cardFlipped = false;
+      AudioEngine.click();
+      renderStage();
+    };
+
+    window.markStudyCard = function(status) {
+      const cards = currentProject.questions[playState.qIndex].cards || [];
+      playState.studyStatuses[playState.cardIndex] = status;
+      playState.cardFlipped = false;
+      AudioEngine.click();
+      if (playState.cardIndex + 1 < cards.length) {
+        playState.cardIndex++;
+      } else {
+        playState.studyFinished = true;
+      }
+      renderStage();
+    };
+
+    window.restartStudyDeck = function() {
+      playState.cardIndex = 0;
+      playState.cardFlipped = false;
+      playState.studyStatuses = {};
+      playState.studyFinished = false;
       renderStage();
     };
 
@@ -1507,12 +2295,16 @@
       } else if (q.type === 'puzzle') {
         gotItRight = JSON.stringify(playState.puzzleOrder) === JSON.stringify(q.puzzleItems || []);
       } else if (q.type === 'matching') {
-        gotItRight = playState.matchedLeftIndices.length === (q.pairs || []).length;
+        gotItRight = playState.matchedLeftIndices.length === (q.matchingPairs || []).length;
+      } else if (q.type === 'wordsearch') {
+        gotItRight = (playState.wsData?.placedWords || []).some(w => w.found);
+      } else if (q.type === 'crossword') {
+        gotItRight = true;
       } else if (q.type === 'poll') {
         gotItRight = true;
       }
 
-      if (q.type !== 'poll' && q.type !== 'slide') {
+      if (!['poll', 'slide', 'cardflip', 'studycards', 'crossword'].includes(q.type)) {
         if (gotItRight) {
           AudioEngine.correct();
           if (currentProject.scoringMode === 'quiz') {
@@ -1555,7 +2347,7 @@
     }
 
     /* =====================================================================
-       9. MODO PROFESSOR (EDITOR VISUAL COMPLETO)
+       10. MODO PROFESSOR (EDITOR)
     ===================================================================== */
     function openEditor(proj) {
       currentProject = JSON.parse(JSON.stringify(proj));
@@ -1613,7 +2405,7 @@
       currentProject.questions.forEach((q, idx) => {
         const div = document.createElement('div');
         div.className = `q-thumb ${idx === activeQuestionIndex ? 'active' : ''}`;
-        const plainText = stripHtml(q.prompt) || `Pergunta ${idx + 1}`;
+        const plainText = stripHtml(q.prompt) || `Atividade ${idx + 1}`;
         div.innerHTML = `
           <div class="q-thumb-title"><strong>${idx + 1}.</strong> ${escapeHtml(plainText)}</div>
           <div style="display:flex; gap:0.25rem;">
@@ -1637,7 +2429,7 @@
         };
         div.querySelector('[data-qact="del"]').onclick = () => {
           if (currentProject.questions.length <= 1) {
-            showToast('O projeto precisa ter pelo menos 1 pergunta.');
+            showToast('O projeto precisa ter pelo menos 1 atividade.');
             return;
           }
           currentProject.questions.splice(idx, 1);
@@ -1657,14 +2449,18 @@
       let html = `
         <div class="form-row">
           <div class="form-group">
-            <label>Estilo da Pergunta</label>
+            <label>Tipo de Pergunta / Atividade</label>
             <select id="qTypeSelect" class="form-control">
               <option value="mcq" ${q.type === 'mcq' ? 'selected' : ''}>Múltipla Escolha</option>
               <option value="tf" ${q.type === 'tf' ? 'selected' : ''}>True or False</option>
               <option value="type" ${q.type === 'type' ? 'selected' : ''}>Completar / Resposta Curta</option>
               <option value="puzzle" ${q.type === 'puzzle' ? 'selected' : ''}>Ordenação / Puzzle</option>
-              <option value="matching" ${q.type === 'matching' ? 'selected' : ''}>Associação de Pares</option>
-              <option value="poll" ${q.type === 'poll' ? 'selected' : ''}>Enquete (sem certo/errado)</option>
+              <option value="matching" ${q.type === 'matching' ? 'selected' : ''}>Matching (2 Colunas)</option>
+              <option value="wordsearch" ${q.type === 'wordsearch' ? 'selected' : ''}>Wordsearch (Caça-palavras)</option>
+              <option value="crossword" ${q.type === 'crossword' ? 'selected' : ''}>Crossword (Palavras Cruzadas)</option>
+              <option value="cardflip" ${q.type === 'cardflip' ? 'selected' : ''}>Card Flip</option>
+              <option value="studycards" ${q.type === 'studycards' ? 'selected' : ''}>Study Cards</option>
+              <option value="poll" ${q.type === 'poll' ? 'selected' : ''}>Enquete</option>
               <option value="slide" ${q.type === 'slide' ? 'selected' : ''}>Slide Explicativo</option>
             </select>
           </div>
@@ -1679,12 +2475,12 @@
         </div>
 
         <div class="form-group">
-          <label>Enunciado / Texto (use ___ para criar lacuna visual)</label>
+          <label>Enunciado / Instrução (use ___ para criar lacuna visual)</label>
           <div class="rich-toolbar">
             <button type="button" onclick="execRich('bold')"><b>B</b></button>
             <button type="button" onclick="execRich('italic')"><i>I</i></button>
             <button type="button" onclick="execRich('underline')"><u>U</u></button>
-            <button type="button" onclick="execRich('foreColor', '#F48FB1')">Rosa Destaque</button>
+            <button type="button" onclick="execRich('foreColor', '#F48FB1')">Rosa</button>
             <button type="button" onclick="execRich('foreColor', '#D8B4D9')">Lilás</button>
             <button type="button" onclick="insertBlank()">+ Lacuna (___)</button>
           </div>
@@ -1692,20 +2488,19 @@
         </div>
 
         <div class="form-group">
-          <label>Imagem ou GIF Opcional (cole o link URL ou envie um arquivo leve do computador)</label>
+          <label>Imagem ou GIF Opcional (URL ou upload temporário apenas nesta aba/aula)</label>
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-            <input type="text" id="qMediaUrlInput" class="form-control" style="flex:1;" placeholder="https://... (link de imagem ou GIF)" value="${escapeAttr(q.mediaUrl || '')}" />
+            <input type="text" id="qMediaUrlInput" class="form-control" style="flex:1;" placeholder="https://... (link de imagem ou GIF)" value="${escapeAttr((q.mediaUrl || '').startsWith('blob:') ? '' : (q.mediaUrl || ''))}" />
             <label class="btn btn-sm" style="cursor:pointer;">
-              📎 Upload Imagem/GIF
-              <input type="file" id="qMediaFileInput" accept="image/*" class="hidden" />
+              ⚡ Upload Temporário (Sessão)
+              <input type="file" id="qMediaTempInput" accept="image/*" class="hidden" />
             </label>
             ${q.mediaUrl ? `<button type="button" id="btnRemoveMedia" class="btn btn-sm btn-crimson">Remover mídia</button>` : ''}
           </div>
-          ${q.mediaUrl ? `<img src="${escapeAttr(q.mediaUrl)}" style="max-height:140px; margin-top:0.6rem; border-radius:8px; border:1px solid var(--border-subtle);" />` : ''}
+          ${q.mediaUrl ? `<img src="${escapeAttr(q.mediaUrl)}" style="max-height:130px; margin-top:0.6rem; border-radius:8px; border:1px solid var(--border-subtle);" />` : ''}
         </div>
       `;
 
-      // Campos dinâmicos por tipo de pergunta
       if (q.type === 'mcq' || q.type === 'tf' || q.type === 'poll') {
         if (q.type === 'mcq') {
           html += `
@@ -1717,19 +2512,18 @@
             </div>
           `;
         }
-        html += `<div class="form-group"><label>Alternativas ${q.type !== 'poll' ? '(marque qual é a correta)' : ''}</label><div id="optionsEditorList">`;
+        html += `<div class="form-group"><label>Opções ${q.type !== 'poll' ? '(marque a correta)' : ''}</label>`;
         (q.options || []).forEach((opt, i) => {
           html += `
             <div class="option-editor-row">
               ${q.type !== 'poll'
-                ? `<input type="${q.multiSelect ? 'checkbox' : 'radio'}" name="correctOpt" ${opt.correct ? 'checked' : ''} onchange="toggleOptionCorrect(${i}, this.checked)" title="Marcar como correta" />`
+                ? `<input type="${q.multiSelect ? 'checkbox' : 'radio'}" name="correctOpt" ${opt.correct ? 'checked' : ''} onchange="toggleOptionCorrect(${i}, this.checked)" />`
                 : `<span>•</span>`}
-              <input type="text" class="form-control" value="${escapeAttr(opt.text)}" oninput="updateOptionText(${i}, this.value)" placeholder="Texto da opção ${i + 1}" />
+              <input type="text" class="form-control" value="${escapeAttr(opt.text)}" oninput="updateOptionText(${i}, this.value)" placeholder="Opção ${i + 1}" />
               ${q.type !== 'tf' ? `<button type="button" class="btn btn-sm btn-crimson" onclick="removeOption(${i})">✕</button>` : '<span></span>'}
             </div>
           `;
         });
-        html += `</div>`;
         if (q.type !== 'tf') {
           html += `<button type="button" class="btn btn-sm" onclick="addOption()">+ Adicionar Opção</button>`;
         }
@@ -1737,12 +2531,12 @@
       } else if (q.type === 'type') {
         html += `
           <div class="form-group">
-            <label>Respostas Aceitas (separe variações por vírgula — ex: <i>written, has written</i>)</label>
+            <label>Respostas Aceitas (separadas por vírgula)</label>
             <input type="text" id="qAcceptedInput" class="form-control" value="${escapeAttr((q.acceptedAnswers || []).join(', '))}" />
           </div>
         `;
       } else if (q.type === 'puzzle') {
-        html += `<div class="form-group"><label>Itens na Ordem Correta (de cima para baixo)</label>`;
+        html += `<div class="form-group"><label>Itens na Ordem Correta</label>`;
         (q.puzzleItems || []).forEach((item, i) => {
           html += `
             <div class="option-editor-row">
@@ -1754,50 +2548,87 @@
         });
         html += `<button type="button" class="btn btn-sm" onclick="addPuzzleItem()">+ Adicionar Item</button></div>`;
       } else if (q.type === 'matching') {
-        html += `<div class="form-group"><label>Pares Correspondentes (Esquerda ↔ Direita)</label>`;
-        (q.pairs || []).forEach((pair, i) => {
+        html += `<div class="form-group"><label>Pares (Coluna A ↔ Coluna B)</label>`;
+        (q.matchingPairs || []).forEach((pair, i) => {
           html += `
             <div class="option-editor-row" style="grid-template-columns: 1fr 1fr auto;">
-              <input type="text" class="form-control" value="${escapeAttr(pair.left)}" placeholder="Termo / Pergunta" oninput="updatePair(${i}, 'left', this.value)" />
-              <input type="text" class="form-control" value="${escapeAttr(pair.right)}" placeholder="Significado / Par" oninput="updatePair(${i}, 'right', this.value)" />
-              <button type="button" class="btn btn-sm btn-crimson" onclick="removePair(${i})">✕</button>
+              <input type="text" class="form-control" value="${escapeAttr(pair.left)}" placeholder="Coluna A" oninput="updateMatchPair(${i}, 'left', this.value)" />
+              <input type="text" class="form-control" value="${escapeAttr(pair.right)}" placeholder="Coluna B" oninput="updateMatchPair(${i}, 'right', this.value)" />
+              <button type="button" class="btn btn-sm btn-crimson" onclick="removeMatchPair(${i})">✕</button>
             </div>
           `;
         });
-        html += `<button type="button" class="btn btn-sm" onclick="addPair()">+ Adicionar Par</button></div>`;
+        html += `<button type="button" class="btn btn-sm" onclick="addMatchPair()">+ Adicionar Par</button></div>`;
+      } else if (q.type === 'wordsearch') {
+        html += `
+          <div class="form-row">
+            <div class="form-group">
+              <label>Tamanho da Grade (8 a 14)</label>
+              <input type="number" id="wsSizeInput" class="form-control" min="8" max="14" value="${q.wsSize || 10}" />
+            </div>
+            <div class="form-group">
+              <label>Palavras Escondidas (separadas por vírgula)</label>
+              <input type="text" id="wsWordsInput" class="form-control" value="${escapeAttr((q.wsWords || []).join(', '))}" placeholder="SPEAK, LISTEN, WRITE" />
+            </div>
+          </div>
+        `;
+      } else if (q.type === 'crossword') {
+        html += `<div class="form-group"><label>Palavras e Clues da Crossword</label>`;
+        (q.cwEntries || []).forEach((ent, i) => {
+          html += `
+            <div class="option-editor-row" style="grid-template-columns: 1fr 2fr auto;">
+              <input type="text" class="form-control" value="${escapeAttr(ent.word)}" placeholder="WORD" oninput="updateCwEntry(${i}, 'word', this.value)" />
+              <input type="text" class="form-control" value="${escapeAttr(ent.clue)}" placeholder="Clue / Hint" oninput="updateCwEntry(${i}, 'clue', this.value)" />
+              <button type="button" class="btn btn-sm btn-crimson" onclick="removeCwEntry(${i})">✕</button>
+            </div>
+          `;
+        });
+        html += `<button type="button" class="btn btn-sm" onclick="addCwEntry()">+ Adicionar Palavra</button></div>`;
+      } else if (q.type === 'cardflip' || q.type === 'studycards') {
+        html += `<div class="form-group"><label>Cards (Frente ↔ Verso)</label>`;
+        (q.cards || []).forEach((c, i) => {
+          html += `
+            <div class="option-editor-row" style="grid-template-columns: 1fr 1fr auto;">
+              <input type="text" class="form-control" value="${escapeAttr(c.front)}" placeholder="Frente do card" oninput="updateCardItem(${i}, 'front', this.value)" />
+              <input type="text" class="form-control" value="${escapeAttr(c.back)}" placeholder="Verso do card" oninput="updateCardItem(${i}, 'back', this.value)" />
+              <button type="button" class="btn btn-sm btn-crimson" onclick="removeCardItem(${i})">✕</button>
+            </div>
+          `;
+        });
+        html += `<button type="button" class="btn btn-sm" onclick="addCardItem()">+ Adicionar Card</button></div>`;
       }
 
-      if (q.type !== 'slide') {
+      if (!['slide', 'cardflip', 'studycards'].includes(q.type)) {
         html += `
           <div class="form-group">
-            <label>Explicação / Dica Pós-Resposta (aparece ao revelar a resposta na aula)</label>
-            <input type="text" id="qExplanationInput" class="form-control" value="${escapeAttr(q.explanation || '')}" placeholder="Ex: Explicação gramatical ou exemplo extra..." />
+            <label>Explicação / Nota Extra (opcional)</label>
+            <input type="text" id="qExplanationInput" class="form-control" value="${escapeAttr(q.explanation || '')}" />
           </div>
         `;
       }
 
       pane.innerHTML = html;
 
-      // Eventos dos inputs do editor da pergunta
       document.getElementById('qTypeSelect').onchange = (e) => {
-        const newType = e.target.value;
-        q.type = newType;
-        if (newType === 'tf') {
-          q.options = [
-            { id: 'tf1', text: 'True', correct: true },
-            { id: 'tf2', text: 'False', correct: false }
-          ];
-        } else if ((newType === 'mcq' || newType === 'poll') && (!q.options || q.options.length < 2)) {
-          q.options = [
-            { id: 'o1', text: 'Opção 1', correct: true },
-            { id: 'o2', text: 'Opção 2', correct: false }
-          ];
-        } else if (newType === 'type' && !q.acceptedAnswers) {
+        const t = e.target.value;
+        q.type = t;
+        if (t === 'tf') {
+          q.options = [{ id: 'tf1', text: 'True', correct: true }, { id: 'tf2', text: 'False', correct: false }];
+        } else if (['mcq', 'poll'].includes(t) && (!q.options || q.options.length < 2)) {
+          q.options = [{ id: 'o1', text: 'Opção 1', correct: true }, { id: 'o2', text: 'Opção 2', correct: false }];
+        } else if (t === 'type' && !q.acceptedAnswers) {
           q.acceptedAnswers = [''];
-        } else if (newType === 'puzzle' && !q.puzzleItems) {
-          q.puzzleItems = ['Primeiro item', 'Segundo item', 'Terceiro item'];
-        } else if (newType === 'matching' && !q.pairs) {
-          q.pairs = [{ left: 'Item A', right: 'Par A' }, { left: 'Item B', right: 'Par B' }];
+        } else if (t === 'puzzle' && !q.puzzleItems) {
+          q.puzzleItems = ['Item 1', 'Item 2', 'Item 3'];
+        } else if (t === 'matching' && !q.matchingPairs) {
+          q.matchingPairs = [{ left: 'Item A', right: 'Match A' }, { left: 'Item B', right: 'Match B' }];
+        } else if (t === 'wordsearch') {
+          q.wsSize = q.wsSize || 10;
+          q.wsWords = q.wsWords && q.wsWords.length ? q.wsWords : ['WORD', 'CLASS', 'STUDY'];
+        } else if (t === 'crossword' && (!q.cwEntries || !q.cwEntries.length)) {
+          q.cwEntries = [{ word: 'LESSON', clue: 'Class unit' }, { word: 'NOTE', clue: 'Short message or reminder' }];
+        } else if (['cardflip', 'studycards'].includes(t) && (!q.cards || !q.cards.length)) {
+          q.cards = [{ front: 'Front 1', back: 'Back 1' }, { front: 'Front 2', back: 'Back 2' }];
         }
         renderQuestionEditor();
       };
@@ -1815,14 +2646,14 @@
         q.mediaUrl = e.target.value.trim();
       };
 
-      document.getElementById('qMediaFileInput').onchange = (e) => {
+      document.getElementById('qMediaTempInput').onchange = (e) => {
         const file = e.target.files[0];
         if (!file) return;
-        handleLocalMediaUpload(file, (dataUrl) => {
-          q.mediaUrl = dataUrl;
-          renderQuestionEditor();
-          showToast('🖼️ Mídia anexada à pergunta!');
-        });
+        if (sessionBlobUrl) URL.revokeObjectURL(sessionBlobUrl);
+        sessionBlobUrl = URL.createObjectURL(file);
+        q.mediaUrl = sessionBlobUrl;
+        renderQuestionEditor();
+        showToast('⚡ Mídia carregada apenas para esta sessão!');
       };
 
       const btnRm = document.getElementById('btnRemoveMedia');
@@ -1846,122 +2677,59 @@
         };
       }
 
-      if (document.getElementById('qExplanationInput')) {
-        document.getElementById('qExplanationInput').oninput = (e) => {
-          q.explanation = e.target.value;
+      if (document.getElementById('wsSizeInput')) {
+        document.getElementById('wsSizeInput').oninput = (e) => { q.wsSize = Number(e.target.value) || 10; };
+      }
+
+      if (document.getElementById('wsWordsInput')) {
+        document.getElementById('wsWordsInput').oninput = (e) => {
+          q.wsWords = e.target.value.split(',').map(s => s.trim()).filter(Boolean);
         };
+      }
+
+      if (document.getElementById('qExplanationInput')) {
+        document.getElementById('qExplanationInput').oninput = (e) => { q.explanation = e.target.value; };
       }
     }
 
-    /* Helpers do editor */
+    /* Helpers do Editor */
     window.execRich = function(cmd, val = null) {
       document.getElementById('qPromptEditor').focus();
       document.execCommand(cmd, false, val);
       currentProject.questions[activeQuestionIndex].prompt = document.getElementById('qPromptEditor').innerHTML;
     };
 
-    window.insertBlank = function() {
-      execRich('insertText', ' ___ ');
-    };
+    window.insertBlank = function() { execRich('insertText', ' ___ '); };
 
     window.toggleOptionCorrect = function(idx, checked) {
       const q = currentProject.questions[activeQuestionIndex];
-      if (!q.multiSelect) {
-        q.options.forEach((o, i) => { o.correct = (i === idx); });
-      } else {
-        q.options[idx].correct = checked;
-      }
+      if (!q.multiSelect) q.options.forEach((o, i) => { o.correct = (i === idx); });
+      else q.options[idx].correct = checked;
     };
+    window.updateOptionText = function(idx, val) { currentProject.questions[activeQuestionIndex].options[idx].text = val; };
+    window.addOption = function() { currentProject.questions[activeQuestionIndex].options.push({ id: 'o-' + Date.now(), text: '', correct: false }); renderQuestionEditor(); };
+    window.removeOption = function(idx) { const o = currentProject.questions[activeQuestionIndex].options; if (o.length > 2) { o.splice(idx, 1); renderQuestionEditor(); } };
 
-    window.updateOptionText = function(idx, val) {
-      currentProject.questions[activeQuestionIndex].options[idx].text = val;
-    };
+    window.updatePuzzleText = function(idx, val) { currentProject.questions[activeQuestionIndex].puzzleItems[idx] = val; };
+    window.addPuzzleItem = function() { currentProject.questions[activeQuestionIndex].puzzleItems.push(''); renderQuestionEditor(); };
+    window.removePuzzleItem = function(idx) { const p = currentProject.questions[activeQuestionIndex].puzzleItems; if (p.length > 2) { p.splice(idx, 1); renderQuestionEditor(); } };
 
-    window.addOption = function() {
-      const q = currentProject.questions[activeQuestionIndex];
-      q.options.push({ id: 'opt-' + Date.now(), text: '', correct: false });
-      renderQuestionEditor();
-    };
+    window.updateMatchPair = function(idx, side, val) { currentProject.questions[activeQuestionIndex].matchingPairs[idx][side] = val; };
+    window.addMatchPair = function() { currentProject.questions[activeQuestionIndex].matchingPairs.push({ left: '', right: '' }); renderQuestionEditor(); };
+    window.removeMatchPair = function(idx) { const m = currentProject.questions[activeQuestionIndex].matchingPairs; if (m.length > 2) { m.splice(idx, 1); renderQuestionEditor(); } };
 
-    window.removeOption = function(idx) {
-      const q = currentProject.questions[activeQuestionIndex];
-      if (q.options.length <= 2) return;
-      q.options.splice(idx, 1);
-      renderQuestionEditor();
-    };
+    window.updateCwEntry = function(idx, field, val) { currentProject.questions[activeQuestionIndex].cwEntries[idx][field] = val; };
+    window.addCwEntry = function() { currentProject.questions[activeQuestionIndex].cwEntries.push({ word: '', clue: '' }); renderQuestionEditor(); };
+    window.removeCwEntry = function(idx) { const c = currentProject.questions[activeQuestionIndex].cwEntries; if (c.length > 1) { c.splice(idx, 1); renderQuestionEditor(); } };
 
-    window.updatePuzzleText = function(idx, val) {
-      currentProject.questions[activeQuestionIndex].puzzleItems[idx] = val;
-    };
-
-    window.addPuzzleItem = function() {
-      currentProject.questions[activeQuestionIndex].puzzleItems.push('');
-      renderQuestionEditor();
-    };
-
-    window.removePuzzleItem = function(idx) {
-      const q = currentProject.questions[activeQuestionIndex];
-      if (q.puzzleItems.length <= 2) return;
-      q.puzzleItems.splice(idx, 1);
-      renderQuestionEditor();
-    };
-
-    window.updatePair = function(idx, side, val) {
-      currentProject.questions[activeQuestionIndex].pairs[idx][side] = val;
-    };
-
-    window.addPair = function() {
-      currentProject.questions[activeQuestionIndex].pairs.push({ left: '', right: '' });
-      renderQuestionEditor();
-    };
-
-    window.removePair = function(idx) {
-      const q = currentProject.questions[activeQuestionIndex];
-      if (q.pairs.length <= 2) return;
-      q.pairs.splice(idx, 1);
-      renderQuestionEditor();
-    };
-
-    /* Otimiza imagens estáticas para caber folgado no Firestore (limite 1MB/doc) e preserva GIFs animados */
-    function handleLocalMediaUpload(file, callback) {
-      const reader = new FileReader();
-      if (file.type === 'image/gif') {
-        if (file.size > 750 * 1024) {
-          showToast('⚠️ GIF acima de 750KB: para salvar no Firebase gratuito, prefira colar a URL do GIF.');
-        }
-        reader.onload = () => callback(reader.result);
-        reader.readAsDataURL(file);
-        return;
-      }
-
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const maxW = 900;
-          let w = img.width, h = img.height;
-          if (w > maxW) {
-            h = Math.round((h * maxW) / w);
-            w = maxW;
-          }
-          const canvas = document.createElement('canvas');
-          canvas.width = w;
-          canvas.height = h;
-          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-          callback(canvas.toDataURL('image/webp', 0.82));
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
+    window.updateCardItem = function(idx, side, val) { currentProject.questions[activeQuestionIndex].cards[idx][side] = val; };
+    window.addCardItem = function() { currentProject.questions[activeQuestionIndex].cards.push({ front: '', back: '' }); renderQuestionEditor(); };
+    window.removeCardItem = function(idx) { const c = currentProject.questions[activeQuestionIndex].cards; if (c.length > 1) { c.splice(idx, 1); renderQuestionEditor(); } };
 
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
-
-    function escapeAttr(str) {
-      return escapeHtml(str);
-    }
-
+    function escapeAttr(str) { return escapeHtml(str); }
     function stripHtml(html) {
       const tmp = document.createElement('div');
       tmp.innerHTML = html || '';
@@ -1969,8 +2737,15 @@
     }
 
     /* =====================================================================
-       10. EVENTOS GLOBAIS DA INTERFACE
+       11. EVENTOS GLOBAIS E INICIALIZAÇÃO
     ===================================================================== */
+    document.getElementById('brandHome').onclick = () => switchView('lobby');
+    document.getElementById('btnNavLobby').onclick = () => switchView('lobby');
+    document.getElementById('btnNavEditor').onclick = () => {
+      if (!currentProject) currentProject = projects[0] || createSampleProject();
+      openEditor(currentProject);
+    };
+
     document.getElementById('btnMute').onclick = () => {
       isMuted = !isMuted;
       document.getElementById('btnMute').textContent = isMuted ? '🔇 Som: OFF' : '🔊 Som: ON';
@@ -1982,19 +2757,21 @@
       document.getElementById('btnCleanScreen').textContent = playState.cleanMode ? '👁️ Mostrar Barra' : '👁️ Tela Limpa';
     };
 
-    document.getElementById('btnNavLobby').onclick = () => switchView('lobby');
-    document.getElementById('btnNavEditor').onclick = () => {
-      if (!currentProject) currentProject = projects[0] || createSampleProject();
-      openEditor(currentProject);
+    document.getElementById('btnCopyPlayLink').onclick = () => {
+      if (currentProject) copyProjectLink(currentProject.id);
+    };
+
+    document.getElementById('btnCopyEditorLink').onclick = () => {
+      if (currentProject) copyProjectLink(currentProject.id);
     };
 
     document.getElementById('btnNewProjectLobby').onclick = () => {
       const fresh = {
         id: 'proj-' + Date.now(),
-        title: 'Novo Quiz de Aula',
+        title: 'Novo Projeto de Aula',
         scoringMode: 'none',
         shuffleOptions: 'no',
-        teams: ['Aluno 1', 'Aluno 2'],
+        teams: ['Student 1', 'Student 2'],
         theme: { ...DEFAULT_THEME },
         updatedAt: Date.now(),
         questions: [
@@ -2008,8 +2785,8 @@
             multiSelect: false,
             explanation: '',
             options: [
-              { id: 'o1', text: 'Opção A', correct: true },
-              { id: 'o2', text: 'Opção B', correct: false }
+              { id: 'o1', text: 'Option A', correct: true },
+              { id: 'o2', text: 'Option B', correct: false }
             ]
           }
         ]
@@ -2040,7 +2817,6 @@
 
     document.getElementById('btnEditCurrent').onclick = () => openEditor(currentProject);
 
-    // Eventos do cabeçalho do Modo Professor
     ['edProjectTitle', 'edScoringMode', 'edShuffleOptions', 'edTeamsList', 'colBgMain', 'colBgDeep', 'colBgPanel', 'colCrimson', 'colLilac', 'colPink'].forEach(id => {
       document.getElementById(id).addEventListener('input', () => {
         toggleTeamsInput();
@@ -2062,15 +2838,15 @@
       currentProject.questions.push({
         id: 'q-' + Date.now(),
         type: 'mcq',
-        prompt: 'Nova pergunta...',
+        prompt: 'Nova atividade...',
         mediaUrl: '',
         timer: 0,
         points: 1000,
         multiSelect: false,
         explanation: '',
         options: [
-          { id: 'o1', text: 'Opção A', correct: true },
-          { id: 'o2', text: 'Opção B', correct: false }
+          { id: 'o1', text: 'Option A', correct: true },
+          { id: 'o2', text: 'Option B', correct: false }
         ]
       });
       activeQuestionIndex = currentProject.questions.length - 1;
@@ -2093,9 +2869,21 @@
       startPresentation(currentProject);
     };
 
-    // Inicialização
-    applyTheme(DEFAULT_THEME);
-    loadProjects();
+    async function initApp() {
+      applyTheme(DEFAULT_THEME);
+      await loadProjects();
+      const directId = getDirectProjectId();
+      if (directId) {
+        const found = projects.find(p => p.id === directId);
+        if (found) {
+          startPresentation(found);
+        } else {
+          showToast('Projeto do link não encontrado.');
+        }
+      }
+    }
+
+    initApp();
   </script>
 </body>
 </html>
