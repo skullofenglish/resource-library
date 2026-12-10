@@ -53,6 +53,96 @@
       margin: 0 auto;
     }
 
+    /* Project Bar */
+    .project-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 20px;
+      box-shadow: 0 4px 16px rgba(80, 32, 100, 0.05);
+      margin-bottom: 16px;
+    }
+
+    .project-selector-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .project-label {
+      font-family: var(--font-title);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .project-select {
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--lilac);
+      background: var(--bg-subtle);
+      color: var(--primary);
+      min-width: 220px;
+      max-width: 340px;
+      cursor: pointer;
+    }
+
+    .project-select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .cloud-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+    }
+
+    .cloud-status.online {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: #B7E4CE;
+    }
+
+    .cloud-status.syncing {
+      background: #FFF8E6;
+      color: #8A5A00;
+      border-color: #F3D999;
+    }
+
+    .cloud-status.offline {
+      background: var(--pink-soft);
+      color: var(--crimson);
+      border-color: var(--pink);
+    }
+
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
     /* Header */
     header {
       display: flex;
@@ -113,6 +203,12 @@
 
     button:active {
       transform: translateY(0);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
     }
 
     .btn-primary {
@@ -710,6 +806,36 @@
       outline: none;
     }
 
+    /* Project Manager Cards inside Modal */
+    .project-list-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .project-list-item.current {
+      border-color: var(--primary);
+      background: var(--bg-subtle);
+    }
+
+    .project-meta h4 {
+      color: var(--primary);
+      font-size: 0.98rem;
+      margin-bottom: 2px;
+    }
+
+    .project-meta span {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
     .modal-footer {
       padding: 14px 24px;
       border-top: 1px solid var(--border);
@@ -747,6 +873,20 @@
 </head>
 <body>
   <div class="container">
+    <!-- Firebase Multi-Project Bar -->
+    <div class="project-bar">
+      <div class="project-selector-group">
+        <span class="project-label">📁 Scale Project:</span>
+        <select id="projectSelect" class="project-select" title="Switch saved scale project"></select>
+        <span id="cloudStatusBadge" class="cloud-status syncing">⏳ Connecting...</span>
+      </div>
+      <div class="project-actions">
+        <button id="newProjectBtn" class="btn-outline btn-sm" title="Create a new blank scale project">+ New Scale</button>
+        <button id="duplicateProjectBtn" class="btn-outline btn-sm" title="Duplicate current scale">⧉ Duplicate</button>
+        <button id="saveProjectBtn" class="btn-primary btn-sm" title="Save current scale to Firebase">☁️ Save Project</button>
+      </div>
+    </div>
+
     <!-- Header -->
     <header>
       <div class="brand-block">
@@ -828,11 +968,11 @@
     </main>
   </div>
 
-  <!-- Full Customization Modal -->
+  <!-- Full Customization & Projects Modal -->
   <div class="modal-backdrop" id="editorModal">
     <div class="modal">
       <div class="modal-header">
-        <h2>Customize Exercise &amp; Validation</h2>
+        <h2>Customize Exercise &amp; Saved Projects</h2>
         <button id="closeEditorBtn" class="btn-outline btn-sm">✕ Close</button>
       </div>
 
@@ -840,12 +980,18 @@
         <button class="tab-btn active" data-tab="tab-general">1. Title &amp; Scale</button>
         <button class="tab-btn" data-tab="tab-columns">2. Table Categories</button>
         <button class="tab-btn" data-tab="tab-items">3. Sentences &amp; Answers</button>
-        <button class="tab-btn" data-tab="tab-share">4. Share / Export</button>
+        <button class="tab-btn" data-tab="tab-projects">4. Saved Projects (Cloud)</button>
+        <button class="tab-btn" data-tab="tab-share">5. Share / Export</button>
       </div>
 
       <div class="modal-body">
         <!-- Tab 1: General & Scale -->
         <div class="tab-pane active" id="tab-general">
+          <div class="field">
+            <label>Project Name (How it appears in your Saved Scales list)</label>
+            <input type="text" id="editProjectName" placeholder="e.g., B2 Modals of Deduction - Unit 4" />
+          </div>
+
           <label class="checkbox-row">
             <input type="checkbox" id="editValidateAnswers" checked />
             <div>
@@ -974,7 +1120,19 @@
           <div id="itemsEditorList"></div>
         </div>
 
-        <!-- Tab 4: Share & Export -->
+        <!-- Tab 4: Saved Projects Manager -->
+        <div class="tab-pane" id="tab-projects">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+            <div>
+              <h3 style="font-family:var(--font-title); font-size:1rem; color:var(--primary);">Your Saved Scale Projects</h3>
+              <p style="font-size:0.82rem; color:var(--ink-muted);">Synced with Firebase Cloud Firestore (collection: <code>scale_projects</code>).</p>
+            </div>
+            <button type="button" id="modalNewProjectBtn" class="btn-primary btn-sm">+ New Blank Project</button>
+          </div>
+          <div id="projectsManagerList"></div>
+        </div>
+
+        <!-- Tab 5: Share & Export -->
         <div class="tab-pane" id="tab-share">
           <div class="editor-item-card">
             <h3 style="font-family:var(--font-title); font-size:1rem; color:var(--primary); margin-bottom:6px;">
@@ -1004,16 +1162,44 @@
 
       <div class="modal-footer">
         <span style="font-size:0.82rem; color:var(--ink-muted); align-self:center;">
-          Changes save automatically in your browser.
+          Saves directly to Firebase &amp; local backup.
         </span>
-        <button type="button" id="saveEditorBtn" class="btn-primary">✓ Apply &amp; Close</button>
+        <button type="button" id="saveEditorBtn" class="btn-primary">✓ Save &amp; Apply</button>
       </div>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDocs,
+      setDoc,
+      deleteDoc,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+    /* ==========================================================================
+       0. FIREBASE INITIALIZATION (resources-61cf9)
+       ========================================================================== */
+    const firebaseConfig = {
+      apiKey: "AIzaSyCYMnzZ33RMTSa14SwZWcOE2Ls-WoFK8kA",
+      authDomain: "resources-61cf9.firebaseapp.com",
+      projectId: "resources-61cf9",
+      storageBucket: "resources-61cf9.firebasestorage.app",
+      messagingSenderId: "111271223743",
+      appId: "1:111271223743:web:cef0fa441dbf5cdbe6810a"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const PROJECTS_COLLECTION = "scale_projects";
+
     /* ==========================================================================
        1. DEFAULT DATA (B2/C1 Gen Z Agency Lesson with Answer Ranges)
        ========================================================================== */
@@ -1023,7 +1209,7 @@
       tableTitle: "2. Ranked Certainty Table",
       scaleName: "Certainty Level",
       validateAnswers: true,
-      scaleMode: "numeric", // "numeric" | "steps"
+      scaleMode: "numeric",
       numeric: {
         min: 0,
         max: 100,
@@ -1113,13 +1299,20 @@
     };
 
     /* ==========================================================================
-       2. STATE MANAGEMENT & URL/LOCALSTORAGE PERSISTENCE
+       2. MULTI-PROJECT STATE & CLOUD/LOCAL PERSISTENCE
        ========================================================================== */
-    const STORAGE_KEY = "skull_scale_sorter_v2";
-    let config = loadInitialConfig();
+    const PROJECTS_STORAGE_KEY = "skull_scale_projects_v1";
+    const ACTIVE_ID_STORAGE_KEY = "skull_scale_active_id_v1";
+    const LEGACY_STORAGE_KEY = "skull_scale_sorter_v2";
+
+    let projects = []; // [{ id, name, updatedAt, config }]
+    let currentProjectId = null;
+    let config = deepClone(DEFAULT_CONFIG);
+    let firebaseReady = false;
+
     let currentIndex = 0;
-    let placements = {}; // { itemId: { value: number, attempts: number, revealed: boolean } }
-    let attemptTracker = {}; // { itemId: number }
+    let placements = {};
+    let attemptTracker = {};
     let sortDescending = true;
     let showTeacherKey = false;
     let soundEnabled = true;
@@ -1127,6 +1320,253 @@
 
     function deepClone(obj) {
       return JSON.parse(JSON.stringify(obj));
+    }
+
+    function setCloudStatus(state, text) {
+      const badge = document.getElementById("cloudStatusBadge");
+      badge.className = `cloud-status ${state}`;
+      badge.textContent = text;
+    }
+
+    function saveProjectsToLocalCache() {
+      try {
+        localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(projects));
+        if (currentProjectId) {
+          localStorage.setItem(ACTIVE_ID_STORAGE_KEY, currentProjectId);
+        }
+      } catch (e) {}
+    }
+
+    function loadProjectsFromLocalCache() {
+      try {
+        const raw = localStorage.getItem(PROJECTS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+        // Migrate legacy single-scale storage if present
+        const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (legacy) {
+          const parsedLegacy = JSON.parse(legacy);
+          if (parsedLegacy && Array.isArray(parsedLegacy.items)) {
+            return [{
+              id: "proj-default",
+              name: parsedLegacy.title || "Modals of Opinion & Prediction",
+              updatedAt: Date.now(),
+              config: parsedLegacy
+            }];
+          }
+        }
+      } catch (e) {}
+      return [{
+        id: "proj-default",
+        name: DEFAULT_CONFIG.title,
+        updatedAt: Date.now(),
+        config: deepClone(DEFAULT_CONFIG)
+      }];
+    }
+
+    async function persistProjectToCloud(projectObj) {
+      projectObj.updatedAt = Date.now();
+      saveProjectsToLocalCache();
+      setCloudStatus("syncing", "⏳ Saving...");
+      try {
+        await setDoc(doc(db, PROJECTS_COLLECTION, projectObj.id), {
+          name: projectObj.name,
+          updatedAt: projectObj.updatedAt,
+          config: projectObj.config
+        });
+        firebaseReady = true;
+        setCloudStatus("online", "☁️ Firebase Synced");
+      } catch (err) {
+        console.error("Firebase save error:", err);
+        setCloudStatus("offline", "⚠️ Local Only (Check Firestore Rules)");
+        showToast("Saved locally. Check Firestore permissions if cloud sync failed.");
+      }
+    }
+
+    async function removeProjectFromCloud(projectId) {
+      saveProjectsToLocalCache();
+      setCloudStatus("syncing", "⏳ Deleting...");
+      try {
+        await deleteDoc(doc(db, PROJECTS_COLLECTION, projectId));
+        setCloudStatus("online", "☁️ Firebase Synced");
+      } catch (err) {
+        console.error("Firebase delete error:", err);
+        setCloudStatus("offline", "⚠️ Local Only");
+      }
+    }
+
+    async function initProjectsStore() {
+      // Load local cache first for instant paint
+      projects = loadProjectsFromLocalCache();
+      const savedActiveId = localStorage.getItem(ACTIVE_ID_STORAGE_KEY);
+      const initialProj = projects.find((p) => p.id === savedActiveId) || projects[0];
+      selectProject(initialProj.id, false);
+
+      // Handle shared URL hash as a temporary/importable scale
+      const hash = window.location.hash;
+      if (hash && hash.startsWith("#data=")) {
+        const decoded = decodeConfigFromHash(hash.slice(6));
+        if (decoded && Array.isArray(decoded.items)) {
+          const sharedId = "proj-shared-" + Date.now();
+          const sharedProj = {
+            id: sharedId,
+            name: (decoded.title || "Shared Scale") + " (Shared)",
+            updatedAt: Date.now(),
+            config: decoded
+          };
+          projects.unshift(sharedProj);
+          selectProject(sharedId, false);
+          showToast("Loaded shared scale! Click 'Save Project' to keep it in Firebase.");
+        }
+      }
+
+      // Fetch from Firebase Cloud Firestore
+      setCloudStatus("syncing", "⏳ Syncing Firebase...");
+      try {
+        const q = query(collection(db, PROJECTS_COLLECTION), orderBy("updatedAt", "desc"));
+        const snap = await getDocs(q);
+        firebaseReady = true;
+
+        if (!snap.empty) {
+          const cloudProjects = [];
+          snap.forEach((docSnap) => {
+            const data = docSnap.data();
+            if (data && data.config && Array.isArray(data.config.items)) {
+              cloudProjects.push({
+                id: docSnap.id,
+                name: data.name || data.config.title || "Untitled Scale",
+                updatedAt: data.updatedAt || Date.now(),
+                config: data.config
+              });
+            }
+          });
+
+          if (cloudProjects.length > 0) {
+            projects = cloudProjects;
+            saveProjectsToLocalCache();
+            const stillExists = projects.find((p) => p.id === currentProjectId);
+            if (!hash.startsWith("#data=")) {
+              selectProject(stillExists ? stillExists.id : projects[0].id, false);
+            } else {
+              renderProjectDropdown();
+            }
+          }
+        } else {
+          // Seed initial project to Firestore if collection is empty
+          await persistProjectToCloud(projects[0]);
+        }
+        setCloudStatus("online", "☁️ Firebase Synced");
+      } catch (err) {
+        console.error("Firebase load error:", err);
+        setCloudStatus("offline", "⚠️ Local Mode");
+      }
+    }
+
+    function getCurrentProject() {
+      return projects.find((p) => p.id === currentProjectId) || projects[0];
+    }
+
+    function selectProject(projectId, resetTable = true) {
+      const target = projects.find((p) => p.id === projectId);
+      if (!target) return;
+      currentProjectId = target.id;
+      config = deepClone(target.config);
+      saveProjectsToLocalCache();
+
+      if (resetTable) {
+        placements = {};
+        attemptTracker = {};
+        currentIndex = 0;
+        clearFeedbackBanner();
+      }
+      renderProjectDropdown();
+      renderAll();
+    }
+
+    function renderProjectDropdown() {
+      const sel = document.getElementById("projectSelect");
+      sel.innerHTML = projects
+        .map((p) => `<option value="${p.id}" ${p.id === currentProjectId ? "selected" : ""}>${escapeHtml(p.name)}</option>`)
+        .join("");
+    }
+
+    async function createNewBlankProject() {
+      const name = prompt("Name for the new Scale project:", `Scale #${projects.length + 1}`);
+      if (name === null) return;
+      const cleanName = name.trim() || `Scale #${projects.length + 1}`;
+      const newProj = {
+        id: "proj-" + Date.now(),
+        name: cleanName,
+        updatedAt: Date.now(),
+        config: {
+          title: cleanName,
+          subtitle: "Slide the bar to place each statement on the scale.",
+          tableTitle: "2. Ranked Scale Table",
+          scaleName: "Scale Level",
+          validateAnswers: true,
+          scaleMode: "numeric",
+          numeric: {
+            min: 0,
+            max: 100,
+            step: 5,
+            unit: "%",
+            anchorLow: "0% • Low",
+            anchorMid: "50% • Medium",
+            anchorHigh: "100% • High"
+          },
+          steps: ["Low", "Medium", "High"],
+          scaleColHeader: "Level",
+          statementColHeader: "Statement",
+          extraColumns: ["Notes"],
+          items: [
+            {
+              id: "item-" + Date.now(),
+              text: "Edit this sentence and highlight *target language* with asterisks.",
+              hint: "Adjust the accepted range in Edit Activity.",
+              acceptMin: 40,
+              acceptMax: 60,
+              suggestedValue: 50,
+              teacherNote: "",
+              extraValues: { "Notes": "" }
+            }
+          ]
+        }
+      };
+
+      projects.unshift(newProj);
+      selectProject(newProj.id, true);
+      await persistProjectToCloud(newProj);
+      showToast(`Created "${cleanName}"!`);
+    }
+
+    async function duplicateCurrentProject() {
+      const current = getCurrentProject();
+      if (!current) return;
+      const name = prompt("Name for the duplicated project:", `${current.name} (Copy)`);
+      if (name === null) return;
+      const cleanName = name.trim() || `${current.name} (Copy)`;
+      const copyProj = {
+        id: "proj-" + Date.now(),
+        name: cleanName,
+        updatedAt: Date.now(),
+        config: deepClone(config)
+      };
+      copyProj.config.title = cleanName;
+      projects.unshift(copyProj);
+      selectProject(copyProj.id, true);
+      await persistProjectToCloud(copyProj);
+      showToast(`Duplicated as "${cleanName}"!`);
+    }
+
+    async function saveCurrentProjectQuick() {
+      const current = getCurrentProject();
+      if (!current) return;
+      current.config = deepClone(config);
+      await persistProjectToCloud(current);
+      renderProjectDropdown();
+      showToast(`Saved "${current.name}" to Firebase!`);
     }
 
     function encodeConfigToHash(cfg) {
@@ -1147,28 +1587,6 @@
       } catch (e) {
         return null;
       }
-    }
-
-    function loadInitialConfig() {
-      const hash = window.location.hash;
-      if (hash && hash.startsWith("#data=")) {
-        const decoded = decodeConfigFromHash(hash.slice(6));
-        if (decoded && Array.isArray(decoded.items)) return decoded;
-      }
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (parsed && Array.isArray(parsed.items)) return parsed;
-        }
-      } catch (e) {}
-      return deepClone(DEFAULT_CONFIG);
-    }
-
-    function saveConfig() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
-      } catch (e) {}
     }
 
     /* ==========================================================================
@@ -1240,11 +1658,16 @@
     /* ==========================================================================
        4. RENDERING & SCALE HELPERS
        ========================================================================== */
-    function formatHighlightedText(rawText) {
-      const escaped = rawText
+    function escapeHtml(str) {
+      return String(str || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatHighlightedText(rawText) {
+      const escaped = escapeHtml(rawText);
       return escaped.replace(/\*([^*]+)\*/g, '<span class="highlight-target">$1</span>');
     }
 
@@ -1283,18 +1706,18 @@
         slider.step = 1;
         const midIdx = Math.floor(maxIdx / 2);
         anchors.innerHTML = `
-          <span>${config.steps[0] || ""}</span>
-          <span>${config.steps[midIdx] || ""}</span>
-          <span>${config.steps[maxIdx] || ""}</span>
+          <span>${escapeHtml(config.steps[0] || "")}</span>
+          <span>${escapeHtml(config.steps[midIdx] || "")}</span>
+          <span>${escapeHtml(config.steps[maxIdx] || "")}</span>
         `;
       } else {
         slider.min = config.numeric.min;
         slider.max = config.numeric.max;
         slider.step = config.numeric.step || 1;
         anchors.innerHTML = `
-          <span>${config.numeric.anchorLow}</span>
-          <span>${config.numeric.anchorMid}</span>
-          <span>${config.numeric.anchorHigh}</span>
+          <span>${escapeHtml(config.numeric.anchorLow)}</span>
+          <span>${escapeHtml(config.numeric.anchorMid)}</span>
+          <span>${escapeHtml(config.numeric.anchorHigh)}</span>
         `;
       }
     }
@@ -1385,10 +1808,10 @@
       const emptyState = document.getElementById("emptyState");
 
       let headHtml = `<tr>
-        <th style="width:145px;">${config.scaleColHeader || "Scale"}</th>
-        <th>${config.statementColHeader || "Statement"}</th>`;
+        <th style="width:145px;">${escapeHtml(config.scaleColHeader || "Scale")}</th>
+        <th>${escapeHtml(config.statementColHeader || "Statement")}</th>`;
       (config.extraColumns || []).forEach((col) => {
-        headHtml += `<th>${col}</th>`;
+        headHtml += `<th>${escapeHtml(col)}</th>`;
       });
       headHtml += `<th style="width:88px; text-align:right;">Edit</th></tr>`;
       thead.innerHTML = headHtml;
@@ -1425,17 +1848,17 @@
           let keyHtml = "";
           if (showTeacherKey) {
             const rangeText = `Target Zone: ${formatAcceptedRange(item)}`;
-            const noteText = item.teacherNote || "";
+            const noteText = item.teacherNote ? escapeHtml(item.teacherNote) : "";
             keyHtml = `<span class="key-note"><strong>${rangeText}</strong>${noteText ? " — " + noteText : ""}</span>`;
           }
 
           const extraCells = (config.extraColumns || [])
-            .map((col) => `<td>${(item.extraValues && item.extraValues[col]) || "—"}</td>`)
+            .map((col) => `<td>${escapeHtml((item.extraValues && item.extraValues[col]) || "—")}</td>`)
             .join("");
 
           return `<tr class="${isNew}">
             <td>
-              <span class="${chipClass}">${formatScaleValue(val)}</span>
+              <span class="${chipClass}">${escapeHtml(formatScaleValue(val))}</span>
               ${statusHtml}
             </td>
             <td>${formatHighlightedText(item.text)}${keyHtml}</td>
@@ -1482,7 +1905,7 @@
           attemptTracker[item.id] = (attemptTracker[item.id] || 0) + 1;
           playErrorSound();
           stage.classList.remove("shake");
-          void stage.offsetWidth; // trigger reflow for repeat shake
+          void stage.offsetWidth;
           stage.classList.add("shake");
 
           const directionHint =
@@ -1495,7 +1918,6 @@
         }
       }
 
-      // Validated or open mode -> Place in table!
       placements[item.id] = {
         value: val,
         attempts: attemptTracker[item.id] || 1,
@@ -1516,7 +1938,6 @@
       renderPromptStage();
       renderTable();
 
-      // Advance smoothly to next unplaced item after brief visual confirmation
       setTimeout(() => {
         const nextUnplaced = config.items.findIndex((it, idx) => idx > currentIndex && placements[it.id] === undefined);
         const firstUnplaced = config.items.findIndex((it) => placements[it.id] === undefined);
@@ -1582,17 +2003,21 @@
       toast.textContent = msg;
       toast.classList.add("show");
       clearTimeout(toast._timer);
-      toast._timer = setTimeout(() => toast.classList.remove("show"), 2600);
+      toast._timer = setTimeout(() => toast.classList.remove("show"), 2800);
     }
 
     /* ==========================================================================
-       6. FULL CUSTOMIZATION EDITOR LOGIC
+       6. FULL CUSTOMIZATION & PROJECT MANAGER MODAL LOGIC
        ========================================================================== */
     let draftConfig = null;
+    let draftProjectName = "";
 
-    function openEditor() {
+    function openEditor(defaultTab = "tab-general") {
+      const currentProj = getCurrentProject();
       draftConfig = deepClone(config);
+      draftProjectName = currentProj ? currentProj.name : config.title;
       populateEditorFields();
+      switchModalTab(defaultTab);
       document.getElementById("editorModal").classList.add("open");
     }
 
@@ -1600,7 +2025,20 @@
       document.getElementById("editorModal").classList.remove("open");
     }
 
+    function switchModalTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tabId);
+      });
+      document.querySelectorAll(".tab-pane").forEach((p) => {
+        p.classList.toggle("active", p.id === tabId);
+      });
+      if (tabId === "tab-projects") {
+        renderProjectsManagerList();
+      }
+    }
+
     function populateEditorFields() {
+      document.getElementById("editProjectName").value = draftProjectName;
       document.getElementById("editValidateAnswers").checked = draftConfig.validateAnswers !== false;
       document.getElementById("editTitle").value = draftConfig.title;
       document.getElementById("editTableTitle").value = draftConfig.tableTitle;
@@ -1623,6 +2061,7 @@
       renderEditorSteps();
       renderEditorColumns();
       renderEditorItems();
+      renderProjectsManagerList();
     }
 
     function toggleScaleModePanels() {
@@ -1639,7 +2078,7 @@
           (step, idx) => `
           <div class="editable-chip">
             <span style="font-size:0.75rem; color:var(--secondary); font-weight:700;">${idx + 1}</span>
-            <input type="text" value="${step.replace(/"/g, "&quot;")}" onchange="updateDraftStep(${idx}, this.value)" />
+            <input type="text" value="${escapeHtml(step)}" onchange="updateDraftStep(${idx}, this.value)" />
             <button type="button" class="icon-btn del" onclick="removeDraftStep(${idx})">✕</button>
           </div>`
         )
@@ -1667,7 +2106,7 @@
         .map(
           (col, idx) => `
           <div class="editable-chip">
-            <input type="text" value="${col.replace(/"/g, "&quot;")}" onchange="renameDraftColumn(${idx}, this.value)" />
+            <input type="text" value="${escapeHtml(col)}" onchange="renameDraftColumn(${idx}, this.value)" />
             <button type="button" class="icon-btn del" onclick="removeDraftColumn(${idx})">✕</button>
           </div>`
         )
@@ -1704,8 +2143,8 @@
             .map((col) => {
               const val = (item.extraValues && item.extraValues[col]) || "";
               return `<div class="field" style="margin-bottom:6px;">
-                <label>${col}</label>
-                <input type="text" value="${val.replace(/"/g, "&quot;")}" onchange="updateDraftItemExtra(${idx}, '${col.replace(/'/g, "\\'")}', this.value)" />
+                <label>${escapeHtml(col)}</label>
+                <input type="text" value="${escapeHtml(val)}" onchange="updateDraftItemExtra(${idx}, '${col.replace(/'/g, "\\'")}', this.value)" />
               </div>`;
             })
             .join("");
@@ -1715,13 +2154,13 @@
             const minOpts = draftConfig.steps
               .map(
                 (st, sIdx) =>
-                  `<option value="${sIdx}" ${Number(item.acceptMin ?? 0) === sIdx ? "selected" : ""}>${st}</option>`
+                  `<option value="${sIdx}" ${Number(item.acceptMin ?? 0) === sIdx ? "selected" : ""}>${escapeHtml(st)}</option>`
               )
               .join("");
             const maxOpts = draftConfig.steps
               .map(
                 (st, sIdx) =>
-                  `<option value="${sIdx}" ${Number(item.acceptMax ?? 0) === sIdx ? "selected" : ""}>${st}</option>`
+                  `<option value="${sIdx}" ${Number(item.acceptMax ?? 0) === sIdx ? "selected" : ""}>${escapeHtml(st)}</option>`
               )
               .join("");
             rangeInputsHtml = `
@@ -1736,11 +2175,11 @@
           } else {
             rangeInputsHtml = `
               <div class="field" style="margin-bottom:6px;">
-                <label>Accepted Min (${draftConfig.numeric.unit || ""})</label>
+                <label>Accepted Min (${escapeHtml(draftConfig.numeric.unit || "")})</label>
                 <input type="number" value="${item.acceptMin ?? item.suggestedValue ?? 50}" onchange="updateDraftItemField(${idx}, 'acceptMin', Number(this.value))" />
               </div>
               <div class="field" style="margin-bottom:6px;">
-                <label>Accepted Max (${draftConfig.numeric.unit || ""})</label>
+                <label>Accepted Max (${escapeHtml(draftConfig.numeric.unit || "")})</label>
                 <input type="number" value="${item.acceptMax ?? item.suggestedValue ?? 50}" onchange="updateDraftItemField(${idx}, 'acceptMax', Number(this.value))" />
               </div>`;
           }
@@ -1756,13 +2195,13 @@
             </div>
             <div class="field" style="margin-bottom:8px;">
               <label>Sentence / Prompt (use *asterisks* to highlight)</label>
-              <input type="text" value="${item.text.replace(/"/g, "&quot;")}" onchange="updateDraftItemField(${idx}, 'text', this.value)" />
+              <input type="text" value="${escapeHtml(item.text)}" onchange="updateDraftItemField(${idx}, 'text', this.value)" />
             </div>
             <div class="form-grid" style="margin-bottom:4px;">
               ${rangeInputsHtml}
               <div class="field" style="margin-bottom:6px;">
                 <label>Student Hint (Optional)</label>
-                <input type="text" value="${(item.hint || "").replace(/"/g, "&quot;")}" onchange="updateDraftItemField(${idx}, 'hint', this.value)" />
+                <input type="text" value="${escapeHtml(item.hint || "")}" onchange="updateDraftItemField(${idx}, 'hint', this.value)" />
               </div>
             </div>
             <div class="form-grid" style="margin-bottom:4px;">
@@ -1770,12 +2209,82 @@
             </div>
             <div class="field" style="margin-bottom:0;">
               <label>Teacher CCQ / Grammar Note (Shown when Teacher Key is ON)</label>
-              <input type="text" value="${(item.teacherNote || "").replace(/"/g, "&quot;")}" onchange="updateDraftItemField(${idx}, 'teacherNote', this.value)" />
+              <input type="text" value="${escapeHtml(item.teacherNote || "")}" onchange="updateDraftItemField(${idx}, 'teacherNote', this.value)" />
             </div>
           </div>`;
         })
         .join("");
     }
+
+    function renderProjectsManagerList() {
+      const container = document.getElementById("projectsManagerList");
+      container.innerHTML = projects
+        .map((proj) => {
+          const isCurrent = proj.id === currentProjectId;
+          const dateStr = proj.updatedAt ? new Date(proj.updatedAt).toLocaleString() : "";
+          const count = (proj.config && proj.config.items && proj.config.items.length) || 0;
+          return `
+            <div class="project-list-item ${isCurrent ? "current" : ""}">
+              <div class="project-meta">
+                <h4>${escapeHtml(proj.name)} ${isCurrent ? '<span class="badge" style="margin-left:6px;">Active</span>' : ""}</h4>
+                <span>${count} sentences • Updated: ${dateStr}</span>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                ${!isCurrent ? `<button type="button" class="btn-primary btn-sm" onclick="switchProjectFromModal('${proj.id}')">Open</button>` : ""}
+                <button type="button" class="btn-outline btn-sm" onclick="renameProjectFromModal('${proj.id}')">Rename</button>
+                ${projects.length > 1 ? `<button type="button" class="icon-btn del" onclick="deleteProjectFromModal('${proj.id}')">Delete</button>` : ""}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    window.switchProjectFromModal = function (projId) {
+      selectProject(projId, true);
+      closeEditor();
+      showToast(`Loaded "${getCurrentProject().name}"`);
+    };
+
+    window.renameProjectFromModal = async function (projId) {
+      const proj = projects.find((p) => p.id === projId);
+      if (!proj) return;
+      const newName = prompt("Rename project:", proj.name);
+      if (!newName || !newName.trim()) return;
+      proj.name = newName.trim();
+      if (proj.id === currentProjectId) {
+        draftProjectName = proj.name;
+        document.getElementById("editProjectName").value = proj.name;
+      }
+      renderProjectDropdown();
+      renderProjectsManagerList();
+      await persistProjectToCloud(proj);
+      showToast("Project renamed!");
+    };
+
+    window.deleteProjectFromModal = async function (projId) {
+      if (projects.length <= 1) {
+        showToast("You must keep at least one project.");
+        return;
+      }
+      const proj = projects.find((p) => p.id === projId);
+      if (!proj) return;
+      if (!confirm(`Delete "${proj.name}" permanently from Firebase?`)) return;
+
+      projects = projects.filter((p) => p.id !== projId);
+      await removeProjectFromCloud(projId);
+
+      if (currentProjectId === projId) {
+        selectProject(projects[0].id, true);
+        draftConfig = deepClone(config);
+        draftProjectName = projects[0].name;
+        populateEditorFields();
+      } else {
+        renderProjectDropdown();
+        renderProjectsManagerList();
+      }
+      showToast("Project deleted.");
+    };
 
     window.updateDraftItemField = function (idx, field, val) {
       draftConfig.items[idx][field] = val;
@@ -1806,6 +2315,7 @@
     };
 
     function collectGeneralEditorInputs() {
+      draftProjectName = document.getElementById("editProjectName").value.trim() || "Untitled Scale";
       draftConfig.validateAnswers = document.getElementById("editValidateAnswers").checked;
       draftConfig.title = document.getElementById("editTitle").value.trim() || "Interactive Scale Activity";
       draftConfig.tableTitle = document.getElementById("editTableTitle").value.trim() || "2. Ranked Scale Table";
@@ -1825,22 +2335,45 @@
       draftConfig.statementColHeader = document.getElementById("editStatementColHeader").value.trim() || "Statement";
     }
 
-    function applyEditorChanges() {
+    async function applyEditorChanges() {
       collectGeneralEditorInputs();
       config = deepClone(draftConfig);
+
+      const currentProj = getCurrentProject();
+      if (currentProj) {
+        currentProj.name = draftProjectName;
+        currentProj.config = deepClone(config);
+        await persistProjectToCloud(currentProj);
+      }
+
       placements = {};
       attemptTracker = {};
       currentIndex = 0;
       clearFeedbackBanner();
-      saveConfig();
+      renderProjectDropdown();
       renderAll();
       closeEditor();
-      showToast("Activity updated!");
+      showToast(`Saved "${draftProjectName}" to Firebase!`);
     }
 
     /* ==========================================================================
        7. EVENT LISTENERS
        ========================================================================== */
+    document.getElementById("projectSelect").addEventListener("change", (e) => {
+      selectProject(e.target.value, true);
+      showToast(`Switched to "${getCurrentProject().name}"`);
+    });
+
+    document.getElementById("newProjectBtn").addEventListener("click", createNewBlankProject);
+    document.getElementById("duplicateProjectBtn").addEventListener("click", duplicateCurrentProject);
+    document.getElementById("saveProjectBtn").addEventListener("click", saveCurrentProjectQuick);
+    document.getElementById("modalNewProjectBtn").addEventListener("click", async () => {
+      await createNewBlankProject();
+      draftConfig = deepClone(config);
+      draftProjectName = getCurrentProject().name;
+      populateEditorFields();
+    });
+
     let lastTickStep = null;
     document.getElementById("certaintySlider").addEventListener("input", (e) => {
       updateSliderReadout();
@@ -1897,17 +2430,12 @@
     });
 
     // Modal controls
-    document.getElementById("openEditorBtn").addEventListener("click", openEditor);
+    document.getElementById("openEditorBtn").addEventListener("click", () => openEditor("tab-general"));
     document.getElementById("closeEditorBtn").addEventListener("click", closeEditor);
     document.getElementById("saveEditorBtn").addEventListener("click", applyEditorChanges);
 
     document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.tab).classList.add("active");
-      });
+      btn.addEventListener("click", () => switchModalTab(btn.dataset.tab));
     });
 
     document.getElementById("editScaleMode").addEventListener("change", () => {
@@ -1967,7 +2495,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "scale-activity-preset.json";
+      a.download = `${draftProjectName.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "scale-project"}.json`;
       a.click();
       URL.revokeObjectURL(url);
     });
@@ -1981,6 +2509,7 @@
           const parsed = JSON.parse(ev.target.result);
           if (parsed && Array.isArray(parsed.items)) {
             draftConfig = parsed;
+            if (parsed.title) draftProjectName = parsed.title;
             populateEditorFields();
             showToast("JSON preset loaded!");
           }
@@ -1997,8 +2526,8 @@
       showToast("Restored Gen Z default preset.");
     });
 
-    // Initialize
-    renderAll();
+    // Boot
+    initProjectsStore();
   </script>
 </body>
 </html>
