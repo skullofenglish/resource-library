@@ -136,9 +136,14 @@
       gap: 0.45rem;
     }
 
-    .btn:hover {
+    .btn:hover:not(:disabled) {
       border-color: var(--accent-pink);
       transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
     }
 
     .btn-primary {
@@ -813,7 +818,7 @@
     /* ================= EDITOR / PROFESSOR ================= */
     .editor-grid {
       display: grid;
-      grid-template-columns: 285px 1fr;
+      grid-template-columns: 300px 1fr;
       gap: 1.25rem;
       align-items: start;
     }
@@ -831,15 +836,20 @@
     }
 
     .q-thumb {
-      padding: 0.7rem 0.85rem;
+      padding: 0.65rem 0.75rem;
       border-radius: 10px;
       background: rgba(26, 26, 26, 0.85);
       border: 1px solid var(--border-subtle);
-      cursor: pointer;
+      cursor: grab;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
+      transition: border-color 0.15s, background 0.15s, transform 0.15s;
+    }
+
+    .q-thumb:active {
+      cursor: grabbing;
     }
 
     .q-thumb.active {
@@ -847,12 +857,47 @@
       background: rgba(80, 32, 100, 0.65);
     }
 
+    .q-thumb.dragging {
+      opacity: 0.45;
+      transform: scale(0.98);
+    }
+
+    .q-thumb.drag-over-top {
+      border-top: 3px solid var(--accent-pink);
+    }
+
+    .q-thumb.drag-over-bottom {
+      border-bottom: 3px solid var(--accent-pink);
+    }
+
+    .q-thumb-main {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .drag-grip {
+      color: var(--text-lilac);
+      opacity: 0.75;
+      font-size: 0.85rem;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
     .q-thumb-title {
       font-size: 0.85rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 155px;
+    }
+
+    .q-thumb-actions {
+      display: flex;
+      gap: 0.2rem;
+      align-items: center;
+      flex-shrink: 0;
     }
 
     .form-group {
@@ -1080,10 +1125,13 @@
 
       <div class="editor-grid">
         <div class="card">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem;">
             <h3 style="font-size: 1rem; color: var(--text-lilac);">Atividades</h3>
             <button id="btnAddQuestion" class="btn btn-sm btn-pink">+ Adicionar</button>
           </div>
+          <p style="font-size: 0.76rem; color: var(--text-lilac); opacity: 0.8; margin-bottom: 0.75rem;">
+            Arraste ou use ↑ / ↓ para reordenar livremente.
+          </p>
           <div id="questionSidebar" class="question-sidebar"></div>
         </div>
 
@@ -1363,6 +1411,7 @@
     let projects = [];
     let currentProject = null;
     let activeQuestionIndex = 0;
+    let draggedQuestionIndex = null;
     let sessionBlobUrl = '';
 
     let playState = {
@@ -2493,11 +2542,40 @@
     }
 
     /* =====================================================================
-       10. MODO PROFESSOR (EDITOR)
+       10. MODO PROFESSOR (EDITOR + REORDENAÇÃO LIVRE)
     ===================================================================== */
+    function moveQuestionToIndex(fromIdx, toIdx) {
+      const list = currentProject.questions;
+      if (
+        fromIdx === null ||
+        toIdx === null ||
+        fromIdx < 0 ||
+        toIdx < 0 ||
+        fromIdx >= list.length ||
+        toIdx >= list.length ||
+        fromIdx === toIdx
+      ) return;
+
+      const [moved] = list.splice(fromIdx, 1);
+      list.splice(toIdx, 0, moved);
+
+      if (activeQuestionIndex === fromIdx) {
+        activeQuestionIndex = toIdx;
+      } else if (fromIdx < activeQuestionIndex && toIdx >= activeQuestionIndex) {
+        activeQuestionIndex--;
+      } else if (fromIdx > activeQuestionIndex && toIdx <= activeQuestionIndex) {
+        activeQuestionIndex++;
+      }
+
+      AudioEngine.click();
+      renderEditorSidebar();
+      renderQuestionEditor();
+    }
+
     function openEditor(proj) {
       currentProject = JSON.parse(JSON.stringify(proj));
       activeQuestionIndex = 0;
+      draggedQuestionIndex = null;
       applyTheme(currentProject.theme);
 
       document.getElementById('edProjectTitle').value = currentProject.title || '';
@@ -2544,28 +2622,55 @@
       applyTheme(currentProject.theme);
     }
 
+    function clearDragIndicators() {
+      document.querySelectorAll('#questionSidebar .q-thumb').forEach(el => {
+        el.classList.remove('dragging', 'drag-over-top', 'drag-over-bottom');
+      });
+    }
+
     function renderEditorSidebar() {
       const side = document.getElementById('questionSidebar');
       side.innerHTML = '';
+      const total = currentProject.questions.length;
 
       currentProject.questions.forEach((q, idx) => {
         const div = document.createElement('div');
         div.className = `q-thumb ${idx === activeQuestionIndex ? 'active' : ''}`;
+        div.draggable = true;
         const plainText = stripHtml(q.prompt) || stripHtml(q.glitchSentence) || `Atividade ${idx + 1}`;
+
         div.innerHTML = `
-          <div class="q-thumb-title"><strong>${idx + 1}.</strong> ${escapeHtml(plainText)}</div>
-          <div style="display:flex; gap:0.25rem;">
-            <button class="btn btn-sm" style="padding:0.2rem 0.4rem;" data-qact="dup" title="Duplicar">📑</button>
-            <button class="btn btn-sm btn-crimson" style="padding:0.2rem 0.4rem;" data-qact="del" title="Excluir">✕</button>
+          <div class="q-thumb-main">
+            <span class="drag-grip" title="Arraste para reordenar">⋮⋮</span>
+            <div class="q-thumb-title"><strong>${idx + 1}.</strong> ${escapeHtml(plainText)}</div>
+          </div>
+          <div class="q-thumb-actions">
+            <button type="button" class="btn btn-sm" style="padding:0.15rem 0.35rem;" data-qact="up" title="Mover para cima" ${idx === 0 ? 'disabled' : ''}>↑</button>
+            <button type="button" class="btn btn-sm" style="padding:0.15rem 0.35rem;" data-qact="down" title="Mover para baixo" ${idx === total - 1 ? 'disabled' : ''}>↓</button>
+            <button type="button" class="btn btn-sm" style="padding:0.15rem 0.35rem;" data-qact="dup" title="Duplicar">📑</button>
+            <button type="button" class="btn btn-sm btn-crimson" style="padding:0.15rem 0.35rem;" data-qact="del" title="Excluir">✕</button>
           </div>
         `;
+
         div.onclick = (e) => {
-          if (e.target.dataset.qact) return;
+          if (e.target.closest('[data-qact]')) return;
           activeQuestionIndex = idx;
           renderEditorSidebar();
           renderQuestionEditor();
         };
-        div.querySelector('[data-qact="dup"]').onclick = () => {
+
+        div.querySelector('[data-qact="up"]').onclick = (e) => {
+          e.stopPropagation();
+          moveQuestionToIndex(idx, idx - 1);
+        };
+
+        div.querySelector('[data-qact="down"]').onclick = (e) => {
+          e.stopPropagation();
+          moveQuestionToIndex(idx, idx + 1);
+        };
+
+        div.querySelector('[data-qact="dup"]').onclick = (e) => {
+          e.stopPropagation();
           const copy = JSON.parse(JSON.stringify(q));
           copy.id = 'q-' + Date.now();
           currentProject.questions.splice(idx + 1, 0, copy);
@@ -2573,7 +2678,9 @@
           renderEditorSidebar();
           renderQuestionEditor();
         };
-        div.querySelector('[data-qact="del"]').onclick = () => {
+
+        div.querySelector('[data-qact="del"]').onclick = (e) => {
+          e.stopPropagation();
           if (currentProject.questions.length <= 1) {
             showToast('O projeto precisa ter pelo menos 1 atividade.');
             return;
@@ -2583,6 +2690,49 @@
           renderEditorSidebar();
           renderQuestionEditor();
         };
+
+        div.addEventListener('dragstart', (e) => {
+          draggedQuestionIndex = idx;
+          div.classList.add('dragging');
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', String(idx));
+          }
+        });
+
+        div.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          if (draggedQuestionIndex === null || draggedQuestionIndex === idx) return;
+          const rect = div.getBoundingClientRect();
+          const before = (e.clientY - rect.top) < rect.height / 2;
+          div.classList.toggle('drag-over-top', before);
+          div.classList.toggle('drag-over-bottom', !before);
+        });
+
+        div.addEventListener('dragleave', () => {
+          div.classList.remove('drag-over-top', 'drag-over-bottom');
+        });
+
+        div.addEventListener('drop', (e) => {
+          e.preventDefault();
+          const fromIdx = draggedQuestionIndex !== null
+            ? draggedQuestionIndex
+            : Number(e.dataTransfer?.getData('text/plain'));
+          const rect = div.getBoundingClientRect();
+          const before = (e.clientY - rect.top) < rect.height / 2;
+          let targetIdx = before ? idx : idx + 1;
+          if (fromIdx < targetIdx) targetIdx--;
+
+          clearDragIndicators();
+          draggedQuestionIndex = null;
+          moveQuestionToIndex(fromIdx, targetIdx);
+        });
+
+        div.addEventListener('dragend', () => {
+          draggedQuestionIndex = null;
+          clearDragIndicators();
+        });
+
         side.appendChild(div);
       });
     }
@@ -2821,6 +2971,7 @@
         } else if (['cardflip', 'studycards'].includes(t) && (!q.cards || !q.cards.length)) {
           q.cards = [{ front: 'Front 1', back: 'Back 1' }, { front: 'Front 2', back: 'Back 2' }];
         }
+        renderEditorSidebar();
         renderQuestionEditor();
       };
 
@@ -2911,6 +3062,7 @@
       document.getElementById('qPromptEditor').focus();
       document.execCommand(cmd, false, val);
       currentProject.questions[activeQuestionIndex].prompt = document.getElementById('qPromptEditor').innerHTML;
+      renderEditorSidebar();
     };
 
     window.insertBlank = function() { execRich('insertText', ' ___ '); };
