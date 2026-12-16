@@ -44,7 +44,7 @@
     }
 
     .app-shell {
-      max-width: 1180px;
+      max-width: 1220px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -141,7 +141,7 @@
     }
 
     button:disabled {
-      opacity: 0.42;
+      opacity: 0.45;
       cursor: not-allowed;
     }
 
@@ -195,12 +195,12 @@
     /* Main Grid */
     .main-grid {
       display: grid;
-      grid-template-columns: 1.45fr 0.95fr;
+      grid-template-columns: 1.4fr 1fr;
       gap: 20px;
       align-items: start;
     }
 
-    @media (max-width: 920px) {
+    @media (max-width: 960px) {
       .main-grid {
         grid-template-columns: 1fr;
       }
@@ -226,19 +226,19 @@
     }
 
     .panel-header h2 {
-      font-size: 1.25rem;
+      font-size: 1.22rem;
     }
 
     /* Game Stage */
     .stage-top {
       display: grid;
-      grid-template-columns: 230px 1fr;
+      grid-template-columns: 220px 1fr;
       gap: 20px;
       align-items: center;
       margin-bottom: 20px;
     }
 
-    @media (max-width: 620px) {
+    @media (max-width: 640px) {
       .stage-top {
         grid-template-columns: 1fr;
         justify-items: center;
@@ -294,9 +294,10 @@
     .word-area {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       align-items: center;
       text-align: center;
+      width: 100%;
     }
 
     .hint-badge {
@@ -310,6 +311,29 @@
       border-radius: 999px;
       font-size: 0.88rem;
       font-weight: 700;
+    }
+
+    .word-image-box {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-light);
+      border: 1px solid var(--soft-lilac);
+      border-radius: 12px;
+      padding: 8px;
+      max-width: 240px;
+    }
+
+    .word-image-box.visible {
+      display: flex;
+    }
+
+    .word-image-box img {
+      max-width: 220px;
+      max-height: 135px;
+      object-fit: contain;
+      border-radius: 8px;
     }
 
     .lives-bar {
@@ -338,8 +362,8 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px 8px;
-      margin: 8px 0;
-      min-height: 58px;
+      margin: 6px 0;
+      min-height: 54px;
     }
 
     .word-group {
@@ -349,8 +373,8 @@
     }
 
     .letter-slot {
-      width: 40px;
-      height: 50px;
+      width: 38px;
+      height: 48px;
       border-bottom: 3.5px solid var(--deep-plum);
       background: var(--bg-light);
       border-radius: 8px 8px 2px 2px;
@@ -358,7 +382,7 @@
       align-items: center;
       justify-content: center;
       font-family: "Cinzel", Georgia, serif;
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       font-weight: 800;
       color: var(--ink-black);
       user-select: none;
@@ -388,7 +412,7 @@
       padding: 10px 14px;
       border-radius: 12px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -527,9 +551,10 @@
 
     input[type="text"],
     input[type="number"],
+    input[type="url"],
     textarea {
       font-family: "Century Gothic", CenturyGothic, AppleGothic, sans-serif;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       padding: 9px 12px;
       border-radius: 10px;
       border: 1.5px solid var(--soft-lilac);
@@ -540,6 +565,13 @@
       transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
+    input[type="file"] {
+      font-family: "Century Gothic", CenturyGothic, AppleGothic, sans-serif;
+      font-size: 0.8rem;
+      color: var(--deep-plum);
+      width: 100%;
+    }
+
     input:focus,
     textarea:focus {
       border-color: var(--deep-plum);
@@ -548,7 +580,7 @@
 
     textarea {
       resize: vertical;
-      min-height: 76px;
+      min-height: 70px;
     }
 
     .small-label {
@@ -557,8 +589,34 @@
       color: var(--royal-violet);
     }
 
-    /* Word Bank List */
-    .word-list {
+    .image-input-box {
+      background: var(--bg-light);
+      border: 1px dashed var(--soft-lilac);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .image-preview-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--royal-violet);
+    }
+
+    .image-preview-strip img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--soft-lilac);
+    }
+
+    /* Lists (Saves & Word Bank) */
+    .scroll-list {
       max-height: 220px;
       overflow-y: auto;
       display: flex;
@@ -567,12 +625,12 @@
       padding-right: 4px;
     }
 
-    .word-list.hidden-words .word-text {
+    .scroll-list.hidden-words .word-text {
       filter: blur(6px);
       user-select: none;
     }
 
-    .word-item {
+    .list-card {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -580,44 +638,57 @@
       background: var(--bg-light);
       border: 1px solid var(--soft-lilac);
       border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 0.86rem;
+      padding: 8px 10px;
+      font-size: 0.85rem;
     }
 
-    .word-item.active-word {
+    .list-card.active-item {
       border-color: var(--deep-plum);
       background: var(--card-tint);
     }
 
-    .word-meta {
+    .item-thumb {
+      width: 38px;
+      height: 38px;
+      object-fit: cover;
+      border-radius: 7px;
+      border: 1px solid var(--soft-lilac);
+      flex-shrink: 0;
+    }
+
+    .item-meta {
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      flex: 1;
     }
 
-    .word-text {
+    .item-title {
       font-weight: 700;
       color: var(--ink-black);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .word-hint-sub {
-      font-size: 0.76rem;
+    .item-sub {
+      font-size: 0.75rem;
       color: var(--royal-violet);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .word-item-actions {
+    .item-actions {
       display: flex;
       gap: 5px;
       flex-shrink: 0;
     }
 
     .mini-btn {
-      padding: 4px 8px;
-      font-size: 0.75rem;
+      padding: 5px 8px;
+      font-size: 0.74rem;
       border-radius: 7px;
     }
 
@@ -638,6 +709,7 @@
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.25s ease;
       z-index: 100;
+      max-width: 360px;
     }
 
     .toast.show {
@@ -645,7 +717,6 @@
       transform: translateY(0);
     }
 
-    /* Simple Confetti Canvas */
     #confettiCanvas {
       position: fixed;
       inset: 0;
@@ -662,7 +733,7 @@
     <header class="top-bar">
       <div class="title-group">
         <h1>HANGMAN STUDIO</h1>
-        <p>Interactive Word Challenge &bull; Custom Vocabulary &amp; Timed Modes</p>
+        <p id="cloudStatusText">Firestore Cloud Saves &bull; Custom Words &amp; Word Images</p>
       </div>
 
       <div class="hud-stats">
@@ -686,8 +757,7 @@
 
       <div class="toolbar-actions">
         <button class="btn-outline" id="soundToggleBtn" title="Toggle Sound Effects">Sound: ON</button>
-        <button class="btn-secondary" id="saveGameBtn" title="Save Progress to Browser">Save Game</button>
-        <button class="btn-outline" id="loadGameBtn" title="Restore Saved Game">Load Save</button>
+        <button class="btn-secondary" id="refreshSavesBtn" title="Refresh Saves from Firestore">Refresh Saves</button>
       </div>
     </header>
 
@@ -699,6 +769,7 @@
           <h2>Word Arena</h2>
           <div class="inline-row">
             <button class="btn-outline mini-btn" id="revealHintBtn">Show Hint</button>
+            <button class="btn-outline mini-btn" id="revealImageBtn">Show Image</button>
             <button class="btn-accent mini-btn" id="nextWordBtn">Next Word &rarr;</button>
           </div>
         </div>
@@ -707,14 +778,12 @@
           <!-- SVG Gallows -->
           <div class="gallows-box">
             <svg class="gallows-svg" viewBox="0 0 200 210" aria-label="Hangman figure">
-              <!-- Gallows Structure -->
               <line x1="20" y1="195" x2="120" y2="195" class="gallows-base" />
               <line x1="50" y1="195" x2="50" y2="20" class="gallows-base" />
               <line x1="50" y1="20" x2="135" y2="20" class="gallows-base" />
               <line x1="50" y1="48" x2="78" y2="20" class="gallows-base" />
               <line x1="135" y1="20" x2="135" y2="45" stroke="#6B3A7E" stroke-width="3.5" stroke-linecap="round" />
 
-              <!-- 6 Hangman Parts -->
               <circle id="part-0" class="hangman-part" cx="135" cy="63" r="18" />
               <line id="part-1" class="hangman-part" x1="135" y1="81" x2="135" y2="132" />
               <line id="part-2" class="hangman-part" x1="135" y1="95" x2="110" y2="118" />
@@ -727,6 +796,11 @@
           <!-- Word & Status -->
           <div class="word-area">
             <div class="hint-badge" id="hintDisplay">Hint: Click "Show Hint" or guess a letter</div>
+
+            <div class="word-image-box" id="wordImageBox">
+              <img id="wordImagePreview" src="" alt="Word clue image" />
+              <span class="small-label" id="wordImageCaption">Word visual clue</span>
+            </div>
 
             <div class="lives-bar" id="livesBar" aria-label="Remaining lives"></div>
 
@@ -744,13 +818,33 @@
         <!-- Round Controls -->
         <div class="stage-controls">
           <button class="btn-primary" id="restartRoundBtn">Restart Current Word</button>
-          <button class="btn-secondary" id="pauseClockBtn">Pause Clock</button>
+          <button class="btn-secondary" id="resetTimerBtn">Reset Timer</button>
+          <button class="btn-outline" id="pauseClockBtn">Pause Clock</button>
           <button class="btn-danger" id="resetScoreBtn">Reset Score</button>
         </div>
       </section>
 
-      <!-- Right: Time Settings & Custom Word Manager -->
+      <!-- Right: Firestore Saves, Time Settings & Word Manager -->
       <aside class="sidebar-stack">
+        <!-- Multiple Firestore Saves -->
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Firestore Saved Loads</h2>
+            <span class="small-label" id="savesCountLabel">0 saves</span>
+          </div>
+
+          <div class="control-group">
+            <div class="inline-row">
+              <input type="text" id="saveNameInput" placeholder="Save name (e.g. Biology Set or Session 1)" />
+              <button class="btn-primary" id="createNewSaveBtn" type="button">Save New</button>
+            </div>
+
+            <div class="scroll-list" id="savesList">
+              <div class="item-sub">Loading saves from Firestore...</div>
+            </div>
+          </div>
+        </section>
+
         <!-- Clock Settings -->
         <section class="panel">
           <div class="panel-header">
@@ -780,17 +874,31 @@
 
           <div class="control-group">
             <div>
-              <label class="small-label" for="singleWordInput">Add Single Word + Optional Hint</label>
+              <label class="small-label" for="singleWordInput">Add Word + Hint + Optional Image</label>
               <div class="inline-row" style="margin-top: 5px;">
                 <input type="text" id="singleWordInput" placeholder="Word (e.g. HYPOTHESIS)" />
                 <input type="text" id="singleHintInput" placeholder="Hint / Category (optional)" />
-                <button class="btn-primary" id="addSingleWordBtn" type="button" style="width: 100%;">Add Word</button>
               </div>
+
+              <div class="image-input-box" style="margin-top: 8px;">
+                <span class="small-label">Word Image: Paste URL or Upload File</span>
+                <input type="url" id="singleImageUrlInput" placeholder="https://example.com/image.jpg" />
+                <input type="file" id="singleImageFileInput" accept="image/*" />
+                <div class="image-preview-strip" id="draftImagePreviewRow" style="display: none;">
+                  <img id="draftImageThumb" src="" alt="Preview" />
+                  <span id="draftImageLabel">Image ready</span>
+                  <button class="btn-danger mini-btn" id="clearDraftImageBtn" type="button">Remove</button>
+                </div>
+              </div>
+
+              <button class="btn-primary" id="addSingleWordBtn" type="button" style="width: 100%; margin-top: 8px;">
+                Add Word to Bank
+              </button>
             </div>
 
             <div style="margin-top: 6px;">
-              <label class="small-label" for="bulkWordsInput">Bulk Import (one per line: WORD | Hint)</label>
-              <textarea id="bulkWordsInput" placeholder="ENVIRONMENT | Nature &amp; ecology&#10;SUSTAINABLE | Long-term balance&#10;PHENOMENON | Observable event"></textarea>
+              <label class="small-label" for="bulkWordsInput">Bulk Import (one per line: WORD | Hint | ImageURL)</label>
+              <textarea id="bulkWordsInput" placeholder="ENVIRONMENT | Nature &amp; ecology | https://...&#10;SUSTAINABLE | Long-term balance&#10;PHENOMENON | Observable event"></textarea>
               <div class="inline-row" style="margin-top: 6px;">
                 <button class="btn-secondary" id="bulkAddBtn" type="button">Import List</button>
                 <button class="btn-outline" id="restoreDefaultsBtn" type="button">Load Sample Words</button>
@@ -802,7 +910,7 @@
                 <span class="small-label">Saved Words (<span id="wordCountLabel">0</span>)</span>
                 <button class="btn-danger mini-btn" id="clearWordsBtn" type="button">Clear All</button>
               </div>
-              <div class="word-list" id="wordList"></div>
+              <div class="scroll-list" id="wordList"></div>
             </div>
           </div>
         </section>
@@ -812,707 +920,1033 @@
 
   <div class="toast" id="toast"></div>
 
-  <script>
-    (() => {
-      const STORAGE_KEY = "hangman_studio_save_v1";
-      const MAX_WRONG = 6;
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      getDocs,
+      deleteDoc,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import {
+      getStorage,
+      ref,
+      uploadBytes,
+      getDownloadURL
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
 
-      const DEFAULT_WORDS = [
-        { word: "METAMORPHOSIS", hint: "Biology & transformation" },
-        { word: "INFRASTRUCTURE", hint: "Urban planning & systems" },
-        { word: "CONSEQUENTLY", hint: "Academic linking adverb" },
-        { word: "ARCHIPELAGO", hint: "Geography: group of islands" },
-        { word: "AMBIGUOUS", hint: "Open to multiple interpretations" },
-        { word: "RESILIENCE", hint: "Ability to recover quickly" },
-        { word: "COLLABORATE", hint: "Work jointly on an activity" },
-        { word: "PERSPECTIVE", hint: "Point of view or attitude" }
-      ];
+    // Firebase configuration from your project
+    const firebaseConfig = {
+      apiKey: "AIzaSyCYMnzZ33RMTSa14SwZWcOE2Ls-WoFK8kA",
+      authDomain: "resources-61cf9.firebaseapp.com",
+      projectId: "resources-61cf9",
+      storageBucket: "resources-61cf9.firebasestorage.app",
+      messagingSenderId: "111271223743",
+      appId: "1:111271223743:web:cef0fa441dbf5cdbe6810a"
+    };
 
-      const KEYBOARD_ROWS = [
-        ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
-        ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
-        ["Z", "X", "C", "V", "B", "N", "M"]
-      ];
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const storage = getStorage(app);
+    const SAVES_COLLECTION = "hangman_saves";
 
-      // State
-      let state = {
-        words: [...DEFAULT_WORDS],
-        currentIndex: 0,
-        guessedLetters: [],
-        wrongCount: 0,
-        roundStatus: "playing", // "playing" | "won" | "lost"
-        hintVisible: false,
-        wordsMasked: false,
-        score: 0,
-        bestScore: 0,
-        streak: 0,
-        soundEnabled: true,
-        clockMode: "stopwatch", // "stopwatch" | "timer"
-        timerDuration: 60,
-        elapsedSeconds: 0,
-        remainingSeconds: 60,
-        clockPaused: false
-      };
+    const MAX_WRONG = 6;
 
-      let clockInterval = null;
-      let audioCtx = null;
+    const DEFAULT_WORDS = [
+      { word: "METAMORPHOSIS", hint: "Biology & transformation", imageUrl: "" },
+      { word: "INFRASTRUCTURE", hint: "Urban planning & systems", imageUrl: "" },
+      { word: "CONSEQUENTLY", hint: "Academic linking adverb", imageUrl: "" },
+      { word: "ARCHIPELAGO", hint: "Geography: group of islands", imageUrl: "" },
+      { word: "AMBIGUOUS", hint: "Open to multiple interpretations", imageUrl: "" },
+      { word: "RESILIENCE", hint: "Ability to recover quickly", imageUrl: "" },
+      { word: "COLLABORATE", hint: "Work jointly on an activity", imageUrl: "" },
+      { word: "PERSPECTIVE", hint: "Point of view or attitude", imageUrl: "" }
+    ];
 
-      // DOM Elements
-      const els = {
-        scoreDisplay: document.getElementById("scoreDisplay"),
-        bestScoreDisplay: document.getElementById("bestScoreDisplay"),
-        streakDisplay: document.getElementById("streakDisplay"),
-        clockPill: document.getElementById("clockPill"),
-        clockLabel: document.getElementById("clockLabel"),
-        clockDisplay: document.getElementById("clockDisplay"),
-        soundToggleBtn: document.getElementById("soundToggleBtn"),
-        saveGameBtn: document.getElementById("saveGameBtn"),
-        loadGameBtn: document.getElementById("loadGameBtn"),
-        revealHintBtn: document.getElementById("revealHintBtn"),
-        nextWordBtn: document.getElementById("nextWordBtn"),
-        hintDisplay: document.getElementById("hintDisplay"),
-        livesBar: document.getElementById("livesBar"),
-        wordSlots: document.getElementById("wordSlots"),
-        statusBanner: document.getElementById("statusBanner"),
-        keyboard: document.getElementById("keyboard"),
-        restartRoundBtn: document.getElementById("restartRoundBtn"),
-        pauseClockBtn: document.getElementById("pauseClockBtn"),
-        resetScoreBtn: document.getElementById("resetScoreBtn"),
-        stopwatchModeBtn: document.getElementById("stopwatchModeBtn"),
-        timerModeBtn: document.getElementById("timerModeBtn"),
-        timerSettingsRow: document.getElementById("timerSettingsRow"),
-        timerSecondsInput: document.getElementById("timerSecondsInput"),
-        applyTimerBtn: document.getElementById("applyTimerBtn"),
-        toggleMaskBtn: document.getElementById("toggleMaskBtn"),
-        singleWordInput: document.getElementById("singleWordInput"),
-        singleHintInput: document.getElementById("singleHintInput"),
-        addSingleWordBtn: document.getElementById("addSingleWordBtn"),
-        bulkWordsInput: document.getElementById("bulkWordsInput"),
-        bulkAddBtn: document.getElementById("bulkAddBtn"),
-        restoreDefaultsBtn: document.getElementById("restoreDefaultsBtn"),
-        wordCountLabel: document.getElementById("wordCountLabel"),
-        clearWordsBtn: document.getElementById("clearWordsBtn"),
-        wordList: document.getElementById("wordList"),
-        toast: document.getElementById("toast")
-      };
+    const KEYBOARD_ROWS = [
+      ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
+      ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
+      ["Z", "X", "C", "V", "B", "N", "M"]
+    ];
 
-      // Sound Synthesizer (Web Audio API)
-      function playTone(type) {
-        if (!state.soundEnabled) return;
-        try {
-          if (!audioCtx) {
-            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-          }
-          if (audioCtx.state === "suspended") {
-            audioCtx.resume();
-          }
-          const now = audioCtx.currentTime;
+    let state = {
+      words: DEFAULT_WORDS.map((w) => ({ ...w })),
+      currentIndex: 0,
+      guessedLetters: [],
+      wrongCount: 0,
+      roundStatus: "playing", // "playing" | "won" | "lost"
+      hintVisible: false,
+      imageVisible: false,
+      wordsMasked: false,
+      score: 0,
+      bestScore: 0,
+      streak: 0,
+      soundEnabled: true,
+      clockMode: "stopwatch", // "stopwatch" | "timer"
+      timerDuration: 60,
+      elapsedSeconds: 0,
+      remainingSeconds: 60,
+      clockPaused: false
+    };
 
-          const makeNote = (freq, start, duration, wave = "sine", gainVal = 0.14) => {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = wave;
-            osc.frequency.setValueAtTime(freq, now + start);
-            gain.gain.setValueAtTime(gainVal, now + start);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + start + duration);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(now + start);
-            osc.stop(now + start + duration);
-          };
+    let savedSlots = [];
+    let draftImageUrl = "";
+    let draftImageFile = null;
+    let clockInterval = null;
+    let audioCtx = null;
 
-          if (type === "correct") {
-            makeNote(523.25, 0, 0.12, "triangle", 0.16);
-            makeNote(659.25, 0.08, 0.16, "triangle", 0.16);
-          } else if (type === "wrong") {
-            makeNote(210, 0, 0.18, "sawtooth", 0.12);
-            makeNote(165, 0.12, 0.22, "sawtooth", 0.12);
-          } else if (type === "win") {
-            makeNote(523.25, 0, 0.14, "triangle", 0.18);
-            makeNote(659.25, 0.11, 0.14, "triangle", 0.18);
-            makeNote(783.99, 0.22, 0.16, "triangle", 0.18);
-            makeNote(1046.5, 0.34, 0.35, "triangle", 0.2);
-          } else if (type === "lose") {
-            makeNote(329.63, 0, 0.2, "sawtooth", 0.13);
-            makeNote(277.18, 0.18, 0.22, "sawtooth", 0.13);
-            makeNote(220.0, 0.36, 0.38, "sawtooth", 0.14);
-          } else if (type === "tick") {
-            makeNote(880, 0, 0.05, "sine", 0.07);
-          }
-        } catch (e) {
-          // Audio blocked or unsupported
+    const els = {
+      cloudStatusText: document.getElementById("cloudStatusText"),
+      scoreDisplay: document.getElementById("scoreDisplay"),
+      bestScoreDisplay: document.getElementById("bestScoreDisplay"),
+      streakDisplay: document.getElementById("streakDisplay"),
+      clockPill: document.getElementById("clockPill"),
+      clockLabel: document.getElementById("clockLabel"),
+      clockDisplay: document.getElementById("clockDisplay"),
+      soundToggleBtn: document.getElementById("soundToggleBtn"),
+      refreshSavesBtn: document.getElementById("refreshSavesBtn"),
+      saveNameInput: document.getElementById("saveNameInput"),
+      createNewSaveBtn: document.getElementById("createNewSaveBtn"),
+      savesCountLabel: document.getElementById("savesCountLabel"),
+      savesList: document.getElementById("savesList"),
+      revealHintBtn: document.getElementById("revealHintBtn"),
+      revealImageBtn: document.getElementById("revealImageBtn"),
+      nextWordBtn: document.getElementById("nextWordBtn"),
+      hintDisplay: document.getElementById("hintDisplay"),
+      wordImageBox: document.getElementById("wordImageBox"),
+      wordImagePreview: document.getElementById("wordImagePreview"),
+      wordImageCaption: document.getElementById("wordImageCaption"),
+      livesBar: document.getElementById("livesBar"),
+      wordSlots: document.getElementById("wordSlots"),
+      statusBanner: document.getElementById("statusBanner"),
+      keyboard: document.getElementById("keyboard"),
+      restartRoundBtn: document.getElementById("restartRoundBtn"),
+      resetTimerBtn: document.getElementById("resetTimerBtn"),
+      pauseClockBtn: document.getElementById("pauseClockBtn"),
+      resetScoreBtn: document.getElementById("resetScoreBtn"),
+      stopwatchModeBtn: document.getElementById("stopwatchModeBtn"),
+      timerModeBtn: document.getElementById("timerModeBtn"),
+      timerSettingsRow: document.getElementById("timerSettingsRow"),
+      timerSecondsInput: document.getElementById("timerSecondsInput"),
+      applyTimerBtn: document.getElementById("applyTimerBtn"),
+      toggleMaskBtn: document.getElementById("toggleMaskBtn"),
+      singleWordInput: document.getElementById("singleWordInput"),
+      singleHintInput: document.getElementById("singleHintInput"),
+      singleImageUrlInput: document.getElementById("singleImageUrlInput"),
+      singleImageFileInput: document.getElementById("singleImageFileInput"),
+      draftImagePreviewRow: document.getElementById("draftImagePreviewRow"),
+      draftImageThumb: document.getElementById("draftImageThumb"),
+      draftImageLabel: document.getElementById("draftImageLabel"),
+      clearDraftImageBtn: document.getElementById("clearDraftImageBtn"),
+      addSingleWordBtn: document.getElementById("addSingleWordBtn"),
+      bulkWordsInput: document.getElementById("bulkWordsInput"),
+      bulkAddBtn: document.getElementById("bulkAddBtn"),
+      restoreDefaultsBtn: document.getElementById("restoreDefaultsBtn"),
+      wordCountLabel: document.getElementById("wordCountLabel"),
+      clearWordsBtn: document.getElementById("clearWordsBtn"),
+      wordList: document.getElementById("wordList"),
+      toast: document.getElementById("toast")
+    };
+
+    function playTone(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+
+        const makeNote = (freq, start, duration, wave = "sine", gainVal = 0.14) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq, now + start);
+          gain.gain.setValueAtTime(gainVal, now + start);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + start + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + start);
+          osc.stop(now + start + duration);
+        };
+
+        if (type === "correct") {
+          makeNote(523.25, 0, 0.12, "triangle", 0.16);
+          makeNote(659.25, 0.08, 0.16, "triangle", 0.16);
+        } else if (type === "wrong") {
+          makeNote(210, 0, 0.18, "sawtooth", 0.12);
+          makeNote(165, 0.12, 0.22, "sawtooth", 0.12);
+        } else if (type === "win") {
+          makeNote(523.25, 0, 0.14, "triangle", 0.18);
+          makeNote(659.25, 0.11, 0.14, "triangle", 0.18);
+          makeNote(783.99, 0.22, 0.16, "triangle", 0.18);
+          makeNote(1046.5, 0.34, 0.35, "triangle", 0.2);
+        } else if (type === "lose") {
+          makeNote(329.63, 0, 0.2, "sawtooth", 0.13);
+          makeNote(277.18, 0.18, 0.22, "sawtooth", 0.13);
+          makeNote(220.0, 0.36, 0.38, "sawtooth", 0.14);
+        } else if (type === "tick") {
+          makeNote(880, 0, 0.05, "sine", 0.07);
+        }
+      } catch (e) {
+        // Audio blocked or unsupported
       }
+    }
 
-      // Simple Confetti Burst
-      function launchConfetti() {
-        const canvas = document.getElementById("confettiCanvas");
-        const ctx = canvas.getContext("2d");
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
+    function launchConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
 
-        const colors = ["#502064", "#6B0F1A", "#6B3A7E", "#D8B4D9", "#F48FB1"];
-        const pieces = Array.from({ length: 75 }, () => ({
-          x: Math.random() * canvas.width,
-          y: -20 - Math.random() * 120,
-          w: 7 + Math.random() * 6,
-          h: 10 + Math.random() * 8,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          vy: 2.5 + Math.random() * 3.5,
-          vx: (Math.random() - 0.5) * 2.5,
-          rot: Math.random() * 360,
-          vRot: (Math.random() - 0.5) * 8
-        }));
+      const colors = ["#502064", "#6B0F1A", "#6B3A7E", "#D8B4D9", "#F48FB1"];
+      const pieces = Array.from({ length: 75 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 120,
+        w: 7 + Math.random() * 6,
+        h: 10 + Math.random() * 8,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: 2.5 + Math.random() * 3.5,
+        vx: (Math.random() - 0.5) * 2.5,
+        rot: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 8
+      }));
 
-        let frame = 0;
-        function animate() {
+      let frame = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 110) {
+          requestAnimationFrame(animate);
+        } else {
           ctx.clearRect(0, 0, canvas.width, canvas.height);
-          pieces.forEach((p) => {
-            p.x += p.vx;
-            p.y += p.vy;
-            p.rot += p.vRot;
-            ctx.save();
-            ctx.translate(p.x, p.y);
-            ctx.rotate((p.rot * Math.PI) / 180);
-            ctx.fillStyle = p.color;
-            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-            ctx.restore();
-          });
-          frame++;
-          if (frame < 110) {
-            requestAnimationFrame(animate);
-          } else {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-          }
         }
-        animate();
       }
+      animate();
+    }
 
-      function showToast(msg) {
-        els.toast.textContent = msg;
-        els.toast.classList.add("show");
-        clearTimeout(showToast._timer);
-        showToast._timer = setTimeout(() => {
-          els.toast.classList.remove("show");
-        }, 2300);
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        els.toast.classList.remove("show");
+      }, 2600);
+    }
+
+    function sanitizeWord(raw) {
+      return raw
+        .toUpperCase()
+        .replace(/[^A-Z\s-]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function getCurrentEntry() {
+      if (!state.words.length) {
+        return { word: "HANGMAN", hint: "Add your own words in the Word Bank!", imageUrl: "" };
       }
-
-      function sanitizeWord(raw) {
-        return raw
-          .toUpperCase()
-          .replace(/[^A-Z\s-]/g, "")
-          .replace(/\s+/g, " ")
-          .trim();
+      if (state.currentIndex >= state.words.length) {
+        state.currentIndex = 0;
       }
+      return state.words[state.currentIndex];
+    }
 
-      function getCurrentEntry() {
-        if (!state.words.length) {
-          return { word: "HANGMAN", hint: "Add your own words in the Word Bank!" };
-        }
-        if (state.currentIndex >= state.words.length) {
-          state.currentIndex = 0;
-        }
-        return state.words[state.currentIndex];
-      }
+    function formatTime(totalSeconds) {
+      const mins = Math.floor(Math.max(0, totalSeconds) / 60);
+      const secs = Math.max(0, totalSeconds) % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
 
-      function formatTime(totalSeconds) {
-        const mins = Math.floor(Math.max(0, totalSeconds) / 60);
-        const secs = Math.max(0, totalSeconds) % 60;
-        return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-      }
+    function formatDate(isoStr) {
+      if (!isoStr) return "";
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return "";
+      return d.toLocaleString([], { dateStyle: "short", timeStyle: "short" });
+    }
 
-      // Clock Management
-      function startClock() {
-        clearInterval(clockInterval);
-        clockInterval = setInterval(() => {
-          if (state.clockPaused || state.roundStatus !== "playing") return;
-
-          if (state.clockMode === "stopwatch") {
-            state.elapsedSeconds += 1;
-          } else {
-            state.remainingSeconds -= 1;
-            if (state.remainingSeconds <= 10 && state.remainingSeconds > 0) {
-              playTone("tick");
+    // Image helper: upload to Firebase Storage with compressed Base64 fallback
+    async function fileToCompressedDataUrl(file, maxDim = 640, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
             }
-            if (state.remainingSeconds <= 0) {
-              state.remainingSeconds = 0;
-              handleTimeUp();
-            }
-          }
-          renderClock();
-        }, 1000);
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function resolveWordImage(file, pastedUrl) {
+      if (file) {
+        try {
+          const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+          const storageRef = ref(storage, `hangman_words/${Date.now()}_${safeName}`);
+          const snap = await uploadBytes(storageRef, file);
+          return await getDownloadURL(snap.ref);
+        } catch (err) {
+          // Fallback to compressed data URL if Storage isn't enabled or rules block upload
+          return await fileToCompressedDataUrl(file);
+        }
       }
+      return (pastedUrl || "").trim();
+    }
 
-      function handleTimeUp() {
-        state.roundStatus = "lost";
-        state.wrongCount = MAX_WRONG;
-        state.streak = 0;
-        playTone("lose");
-        autoSave();
-        renderAll();
-        els.statusBanner.className = "status-banner lose";
-        els.statusBanner.textContent = `Time's up! The word was "${getCurrentEntry().word}".`;
+    function updateDraftImagePreview() {
+      const urlVal = els.singleImageUrlInput.value.trim();
+      const previewSrc = draftImageUrl || urlVal;
+      if (previewSrc) {
+        els.draftImageThumb.src = previewSrc;
+        els.draftImageLabel.textContent = draftImageFile
+          ? `File: ${draftImageFile.name}`
+          : "URL image selected";
+        els.draftImagePreviewRow.style.display = "flex";
+      } else {
+        els.draftImagePreviewRow.style.display = "none";
+        els.draftImageThumb.src = "";
       }
+    }
 
-      function renderClock() {
-        const isTimer = state.clockMode === "timer";
-        els.clockLabel.textContent = isTimer ? "Timer" : "Stopwatch";
-        const val = isTimer ? state.remainingSeconds : state.elapsedSeconds;
-        els.clockDisplay.textContent = formatTime(val);
+    function clearDraftImage() {
+      draftImageUrl = "";
+      draftImageFile = null;
+      els.singleImageUrlInput.value = "";
+      els.singleImageFileInput.value = "";
+      updateDraftImagePreview();
+    }
 
-        if (isTimer && val <= 10 && state.roundStatus === "playing") {
-          els.clockPill.classList.add("danger");
+    // Clock Management
+    function startClock() {
+      clearInterval(clockInterval);
+      clockInterval = setInterval(() => {
+        if (state.clockPaused || state.roundStatus !== "playing") return;
+
+        if (state.clockMode === "stopwatch") {
+          state.elapsedSeconds += 1;
         } else {
-          els.clockPill.classList.remove("danger");
+          state.remainingSeconds -= 1;
+          if (state.remainingSeconds <= 10 && state.remainingSeconds > 0) {
+            playTone("tick");
+          }
+          if (state.remainingSeconds <= 0) {
+            state.remainingSeconds = 0;
+            handleTimeUp();
+          }
         }
-
-        els.pauseClockBtn.textContent = state.clockPaused ? "Resume Clock" : "Pause Clock";
-      }
-
-      // Rendering
-      function renderHUD() {
-        els.scoreDisplay.textContent = state.score;
-        els.bestScoreDisplay.textContent = state.bestScore;
-        els.streakDisplay.textContent = state.streak;
-        els.soundToggleBtn.textContent = state.soundEnabled ? "Sound: ON" : "Sound: OFF";
-
-        els.stopwatchModeBtn.classList.toggle("active", state.clockMode === "stopwatch");
-        els.timerModeBtn.classList.toggle("active", state.clockMode === "timer");
-        els.timerSettingsRow.style.display = state.clockMode === "timer" ? "flex" : "none";
-        els.timerSecondsInput.value = state.timerDuration;
         renderClock();
-      }
+      }, 1000);
+    }
 
-      function renderGallows() {
-        for (let i = 0; i < MAX_WRONG; i++) {
-          const part = document.getElementById(`part-${i}`);
-          if (part) {
-            part.classList.toggle("visible", i < state.wrongCount);
-          }
-        }
-
-        els.livesBar.innerHTML = "";
-        for (let i = 0; i < MAX_WRONG; i++) {
-          const dot = document.createElement("span");
-          dot.className = "life-dot" + (i >= MAX_WRONG - state.wrongCount ? " lost" : "");
-          els.livesBar.appendChild(dot);
-        }
-      }
-
-      function renderWordAndHint() {
-        const entry = getCurrentEntry();
-        const word = entry.word;
-
-        if (state.hintVisible || state.roundStatus !== "playing") {
-          els.hintDisplay.textContent = entry.hint ? `Hint: ${entry.hint}` : "Hint: No hint provided for this word";
-          els.revealHintBtn.textContent = "Hint Shown";
-          els.revealHintBtn.disabled = true;
-        } else {
-          els.hintDisplay.textContent = "Hint hidden — click 'Show Hint' if needed";
-          els.revealHintBtn.textContent = "Show Hint";
-          els.revealHintBtn.disabled = false;
-        }
-
-        els.wordSlots.innerHTML = "";
-        const subWords = word.split(" ");
-
-        subWords.forEach((sub) => {
-          const group = document.createElement("div");
-          group.className = "word-group";
-
-          for (const ch of sub) {
-            const slot = document.createElement("div");
-            slot.className = "letter-slot";
-
-            if (ch === "-") {
-              slot.textContent = "-";
-              slot.classList.add("revealed");
-            } else if (state.guessedLetters.includes(ch)) {
-              slot.textContent = ch;
-              slot.classList.add("revealed");
-            } else if (state.roundStatus === "lost") {
-              slot.textContent = ch;
-              slot.classList.add("missed-reveal");
-            } else {
-              slot.textContent = "";
-            }
-            group.appendChild(slot);
-          }
-
-          els.wordSlots.appendChild(group);
-        });
-
-        if (state.roundStatus === "playing") {
-          els.statusBanner.className = "status-banner";
-          els.statusBanner.textContent = `${MAX_WRONG - state.wrongCount} attempts remaining — type or click a letter.`;
-        } else if (state.roundStatus === "won") {
-          els.statusBanner.className = "status-banner win";
-          els.statusBanner.textContent = `Splendid! You solved "${word}"!`;
-        } else if (state.roundStatus === "lost") {
-          els.statusBanner.className = "status-banner lose";
-          els.statusBanner.textContent = `Out of attempts! The word was "${word}".`;
-        }
-      }
-
-      function renderKeyboard() {
-        const targetWord = getCurrentEntry().word;
-        els.keyboard.innerHTML = "";
-
-        KEYBOARD_ROWS.forEach((row) => {
-          const rowDiv = document.createElement("div");
-          rowDiv.className = "kb-row";
-
-          row.forEach((letter) => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "key-btn";
-            btn.textContent = letter;
-
-            const guessed = state.guessedLetters.includes(letter);
-            if (guessed) {
-              btn.disabled = true;
-              btn.classList.add(targetWord.includes(letter) ? "correct" : "wrong");
-            } else if (state.roundStatus !== "playing") {
-              btn.disabled = true;
-            }
-
-            btn.addEventListener("click", () => handleGuess(letter));
-            rowDiv.appendChild(btn);
-          });
-
-          els.keyboard.appendChild(rowDiv);
-        });
-      }
-
-      function renderWordBank() {
-        els.wordCountLabel.textContent = state.words.length;
-        els.wordList.classList.toggle("hidden-words", state.wordsMasked);
-        els.toggleMaskBtn.textContent = state.wordsMasked ? "Show Words" : "Hide Words";
-        els.wordList.innerHTML = "";
-
-        state.words.forEach((item, idx) => {
-          const row = document.createElement("div");
-          row.className = "word-item" + (idx === state.currentIndex ? " active-word" : "");
-
-          const meta = document.createElement("div");
-          meta.className = "word-meta";
-
-          const wText = document.createElement("span");
-          wText.className = "word-text";
-          wText.textContent = item.word;
-
-          const hText = document.createElement("span");
-          hText.className = "word-hint-sub";
-          hText.textContent = item.hint || "No hint";
-
-          meta.appendChild(wText);
-          meta.appendChild(hText);
-
-          const actions = document.createElement("div");
-          actions.className = "word-item-actions";
-
-          const playBtn = document.createElement("button");
-          playBtn.type = "button";
-          playBtn.className = "btn-secondary mini-btn";
-          playBtn.textContent = "Play";
-          playBtn.addEventListener("click", () => {
-            selectWord(idx);
-          });
-
-          const delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.className = "btn-danger mini-btn";
-          delBtn.textContent = "×";
-          delBtn.title = "Remove word";
-          delBtn.addEventListener("click", () => {
-            removeWord(idx);
-          });
-
-          actions.appendChild(playBtn);
-          actions.appendChild(delBtn);
-
-          row.appendChild(meta);
-          row.appendChild(actions);
-          els.wordList.appendChild(row);
-        });
-      }
-
-      function renderAll() {
-        renderHUD();
-        renderGallows();
-        renderWordAndHint();
-        renderKeyboard();
-        renderWordBank();
-      }
-
-      // Game Mechanics
-      function handleGuess(letter) {
-        if (state.roundStatus !== "playing") return;
-        if (state.guessedLetters.includes(letter)) return;
-
-        state.guessedLetters.push(letter);
-        const word = getCurrentEntry().word;
-
-        if (word.includes(letter)) {
-          const occurrences = word.split("").filter((c) => c === letter).length;
-          state.score += 10 * occurrences;
-          playTone("correct");
-
-          const allRevealed = word
-            .split("")
-            .filter((ch) => /[A-Z]/.test(ch))
-            .every((ch) => state.guessedLetters.includes(ch));
-
-          if (allRevealed) {
-            state.roundStatus = "won";
-            state.streak += 1;
-            const timeBonus =
-              state.clockMode === "timer"
-                ? state.remainingSeconds * 2
-                : Math.max(10, 60 - state.elapsedSeconds);
-            const hintPenalty = state.hintVisible ? 15 : 0;
-            state.score = Math.max(0, state.score + 50 + timeBonus - hintPenalty);
-
-            if (state.score > state.bestScore) {
-              state.bestScore = state.score;
-            }
-            playTone("win");
-            launchConfetti();
-          }
-        } else {
-          state.wrongCount += 1;
-          state.score = Math.max(0, state.score - 5);
-          playTone("wrong");
-
-          if (state.wrongCount >= MAX_WRONG) {
-            state.roundStatus = "lost";
-            state.streak = 0;
-            playTone("lose");
-          }
-        }
-
-        if (state.score > state.bestScore) {
-          state.bestScore = state.score;
-        }
-
-        autoSave();
-        renderAll();
-      }
-
-      function startNewRound(index = state.currentIndex) {
-        state.currentIndex = index;
-        state.guessedLetters = [];
-        state.wrongCount = 0;
-        state.roundStatus = "playing";
-        state.hintVisible = false;
+    function resetTimerOnly() {
+      if (state.clockMode === "stopwatch") {
         state.elapsedSeconds = 0;
+      } else {
         state.remainingSeconds = state.timerDuration;
-        state.clockPaused = false;
-        autoSave();
-        renderAll();
+      }
+      state.clockPaused = false;
+      renderClock();
+      showToast("Timer reset.");
+    }
+
+    function handleTimeUp() {
+      state.roundStatus = "lost";
+      state.wrongCount = MAX_WRONG;
+      state.streak = 0;
+      playTone("lose");
+      renderAll();
+      els.statusBanner.className = "status-banner lose";
+      els.statusBanner.textContent = `Time's up! The word was "${getCurrentEntry().word}".`;
+    }
+
+    function renderClock() {
+      const isTimer = state.clockMode === "timer";
+      els.clockLabel.textContent = isTimer ? "Timer" : "Stopwatch";
+      const val = isTimer ? state.remainingSeconds : state.elapsedSeconds;
+      els.clockDisplay.textContent = formatTime(val);
+
+      if (isTimer && val <= 10 && state.roundStatus === "playing") {
+        els.clockPill.classList.add("danger");
+      } else {
+        els.clockPill.classList.remove("danger");
       }
 
-      function selectWord(idx) {
-        startNewRound(idx);
-        showToast("Loaded selected word.");
-      }
+      els.pauseClockBtn.textContent = state.clockPaused ? "Resume Clock" : "Pause Clock";
+    }
 
-      function nextWord() {
-        if (!state.words.length) return;
-        const nextIdx = (state.currentIndex + 1) % state.words.length;
-        startNewRound(nextIdx);
-      }
+    // Rendering
+    function renderHUD() {
+      els.scoreDisplay.textContent = state.score;
+      els.bestScoreDisplay.textContent = state.bestScore;
+      els.streakDisplay.textContent = state.streak;
+      els.soundToggleBtn.textContent = state.soundEnabled ? "Sound: ON" : "Sound: OFF";
 
-      function addSingleWord() {
-        const clean = sanitizeWord(els.singleWordInput.value);
-        const hint = els.singleHintInput.value.trim();
-        if (!clean || !/[A-Z]/.test(clean)) {
-          showToast("Please enter a valid English word (letters A-Z).");
-          return;
+      els.stopwatchModeBtn.classList.toggle("active", state.clockMode === "stopwatch");
+      els.timerModeBtn.classList.toggle("active", state.clockMode === "timer");
+      els.timerSettingsRow.style.display = state.clockMode === "timer" ? "flex" : "none";
+      els.timerSecondsInput.value = state.timerDuration;
+      renderClock();
+    }
+
+    function renderGallows() {
+      for (let i = 0; i < MAX_WRONG; i++) {
+        const part = document.getElementById(`part-${i}`);
+        if (part) {
+          part.classList.toggle("visible", i < state.wrongCount);
         }
-        state.words.push({ word: clean, hint });
+      }
+
+      els.livesBar.innerHTML = "";
+      for (let i = 0; i < MAX_WRONG; i++) {
+        const dot = document.createElement("span");
+        dot.className = "life-dot" + (i >= MAX_WRONG - state.wrongCount ? " lost" : "");
+        els.livesBar.appendChild(dot);
+      }
+    }
+
+    function renderWordAndHint() {
+      const entry = getCurrentEntry();
+      const word = entry.word;
+
+      if (state.hintVisible || state.roundStatus !== "playing") {
+        els.hintDisplay.textContent = entry.hint ? `Hint: ${entry.hint}` : "Hint: No hint provided for this word";
+        els.revealHintBtn.textContent = "Hint Shown";
+        els.revealHintBtn.disabled = true;
+      } else {
+        els.hintDisplay.textContent = "Hint hidden — click 'Show Hint' if needed";
+        els.revealHintBtn.textContent = "Show Hint";
+        els.revealHintBtn.disabled = false;
+      }
+
+      const hasImage = Boolean(entry.imageUrl);
+      const showImg = hasImage && (state.imageVisible || state.roundStatus !== "playing");
+      els.wordImageBox.classList.toggle("visible", showImg);
+      if (showImg) {
+        els.wordImagePreview.src = entry.imageUrl;
+      } else {
+        els.wordImagePreview.src = "";
+      }
+
+      if (!hasImage) {
+        els.revealImageBtn.textContent = "No Image";
+        els.revealImageBtn.disabled = true;
+      } else if (showImg) {
+        els.revealImageBtn.textContent = "Image Shown";
+        els.revealImageBtn.disabled = true;
+      } else {
+        els.revealImageBtn.textContent = "Show Image";
+        els.revealImageBtn.disabled = false;
+      }
+
+      els.wordSlots.innerHTML = "";
+      const subWords = word.split(" ");
+
+      subWords.forEach((sub) => {
+        const group = document.createElement("div");
+        group.className = "word-group";
+
+        for (const ch of sub) {
+          const slot = document.createElement("div");
+          slot.className = "letter-slot";
+
+          if (ch === "-") {
+            slot.textContent = "-";
+            slot.classList.add("revealed");
+          } else if (state.guessedLetters.includes(ch)) {
+            slot.textContent = ch;
+            slot.classList.add("revealed");
+          } else if (state.roundStatus === "lost") {
+            slot.textContent = ch;
+            slot.classList.add("missed-reveal");
+          } else {
+            slot.textContent = "";
+          }
+          group.appendChild(slot);
+        }
+
+        els.wordSlots.appendChild(group);
+      });
+
+      if (state.roundStatus === "playing") {
+        els.statusBanner.className = "status-banner";
+        els.statusBanner.textContent = `${MAX_WRONG - state.wrongCount} attempts remaining — type or click a letter.`;
+      } else if (state.roundStatus === "won") {
+        els.statusBanner.className = "status-banner win";
+        els.statusBanner.textContent = `Splendid! You solved "${word}"!`;
+      } else if (state.roundStatus === "lost") {
+        els.statusBanner.className = "status-banner lose";
+        els.statusBanner.textContent = `Out of attempts! The word was "${word}".`;
+      }
+    }
+
+    function renderKeyboard() {
+      const targetWord = getCurrentEntry().word;
+      els.keyboard.innerHTML = "";
+
+      KEYBOARD_ROWS.forEach((row) => {
+        const rowDiv = document.createElement("div");
+        rowDiv.className = "kb-row";
+
+        row.forEach((letter) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "key-btn";
+          btn.textContent = letter;
+
+          const guessed = state.guessedLetters.includes(letter);
+          if (guessed) {
+            btn.disabled = true;
+            btn.classList.add(targetWord.includes(letter) ? "correct" : "wrong");
+          } else if (state.roundStatus !== "playing") {
+            btn.disabled = true;
+          }
+
+          btn.addEventListener("click", () => handleGuess(letter));
+          rowDiv.appendChild(btn);
+        });
+
+        els.keyboard.appendChild(rowDiv);
+      });
+    }
+
+    function renderWordBank() {
+      els.wordCountLabel.textContent = state.words.length;
+      els.wordList.classList.toggle("hidden-words", state.wordsMasked);
+      els.toggleMaskBtn.textContent = state.wordsMasked ? "Show Words" : "Hide Words";
+      els.wordList.innerHTML = "";
+
+      state.words.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "list-card" + (idx === state.currentIndex ? " active-item" : "");
+
+        if (item.imageUrl) {
+          const thumb = document.createElement("img");
+          thumb.src = item.imageUrl;
+          thumb.alt = item.word;
+          thumb.className = "item-thumb";
+          row.appendChild(thumb);
+        }
+
+        const meta = document.createElement("div");
+        meta.className = "item-meta";
+
+        const wText = document.createElement("span");
+        wText.className = "item-title word-text";
+        wText.textContent = item.word;
+
+        const hText = document.createElement("span");
+        hText.className = "item-sub";
+        hText.textContent = `${item.hint || "No hint"}${item.imageUrl ? " • Has image" : ""}`;
+
+        meta.appendChild(wText);
+        meta.appendChild(hText);
+
+        const actions = document.createElement("div");
+        actions.className = "item-actions";
+
+        const playBtn = document.createElement("button");
+        playBtn.type = "button";
+        playBtn.className = "btn-secondary mini-btn";
+        playBtn.textContent = "Play";
+        playBtn.addEventListener("click", () => {
+          selectWord(idx);
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-danger mini-btn";
+        delBtn.textContent = "×";
+        delBtn.title = "Remove word";
+        delBtn.addEventListener("click", () => {
+          removeWord(idx);
+        });
+
+        actions.appendChild(playBtn);
+        actions.appendChild(delBtn);
+
+        row.appendChild(meta);
+        row.appendChild(actions);
+        els.wordList.appendChild(row);
+      });
+    }
+
+    function renderSavesList() {
+      els.savesCountLabel.textContent = `${savedSlots.length} ${savedSlots.length === 1 ? "save" : "saves"}`;
+      els.savesList.innerHTML = "";
+
+      if (!savedSlots.length) {
+        const empty = document.createElement("div");
+        empty.className = "item-sub";
+        empty.textContent = "No saved loads in Firestore yet. Type a name and click 'Save New'.";
+        els.savesList.appendChild(empty);
+        return;
+      }
+
+      savedSlots.forEach((slot) => {
+        const card = document.createElement("div");
+        card.className = "list-card";
+
+        const meta = document.createElement("div");
+        meta.className = "item-meta";
+
+        const title = document.createElement("span");
+        title.className = "item-title";
+        title.textContent = slot.name || "Untitled Save";
+
+        const sub = document.createElement("span");
+        sub.className = "item-sub";
+        const wordLabel = slot.state?.words?.[slot.state?.currentIndex]?.word || "—";
+        const scoreLabel = slot.state?.score ?? 0;
+        const dateLabel = formatDate(slot.updatedAt);
+        sub.textContent = `Score: ${scoreLabel} • Word: ${wordLabel}${dateLabel ? ` • ${dateLabel}` : ""}`;
+
+        meta.appendChild(title);
+        meta.appendChild(sub);
+
+        const actions = document.createElement("div");
+        actions.className = "item-actions";
+
+        const openBtn = document.createElement("button");
+        openBtn.type = "button";
+        openBtn.className = "btn-secondary mini-btn";
+        openBtn.textContent = "Open";
+        openBtn.title = "Load this save without deleting others";
+        openBtn.addEventListener("click", () => openSavedSlot(slot));
+
+        const overwriteBtn = document.createElement("button");
+        overwriteBtn.type = "button";
+        overwriteBtn.className = "btn-outline mini-btn";
+        overwriteBtn.textContent = "Overwrite";
+        overwriteBtn.title = "Update this specific save slot";
+        overwriteBtn.addEventListener("click", () => overwriteSavedSlot(slot));
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-danger mini-btn";
+        delBtn.textContent = "×";
+        delBtn.title = "Delete this save slot";
+        delBtn.addEventListener("click", () => deleteSavedSlot(slot.id));
+
+        actions.appendChild(openBtn);
+        actions.appendChild(overwriteBtn);
+        actions.appendChild(delBtn);
+
+        card.appendChild(meta);
+        card.appendChild(actions);
+        els.savesList.appendChild(card);
+      });
+    }
+
+    function renderAll() {
+      renderHUD();
+      renderGallows();
+      renderWordAndHint();
+      renderKeyboard();
+      renderWordBank();
+      renderSavesList();
+    }
+
+    // Game Mechanics
+    function handleGuess(letter) {
+      if (state.roundStatus !== "playing") return;
+      if (state.guessedLetters.includes(letter)) return;
+
+      state.guessedLetters.push(letter);
+      const word = getCurrentEntry().word;
+
+      if (word.includes(letter)) {
+        const occurrences = word.split("").filter((c) => c === letter).length;
+        state.score += 10 * occurrences;
+        playTone("correct");
+
+        const allRevealed = word
+          .split("")
+          .filter((ch) => /[A-Z]/.test(ch))
+          .every((ch) => state.guessedLetters.includes(ch));
+
+        if (allRevealed) {
+          state.roundStatus = "won";
+          state.streak += 1;
+          const timeBonus =
+            state.clockMode === "timer"
+              ? state.remainingSeconds * 2
+              : Math.max(10, 60 - state.elapsedSeconds);
+          const hintPenalty = state.hintVisible ? 15 : 0;
+          state.score = Math.max(0, state.score + 50 + timeBonus - hintPenalty);
+
+          if (state.score > state.bestScore) {
+            state.bestScore = state.score;
+          }
+          playTone("win");
+          launchConfetti();
+        }
+      } else {
+        state.wrongCount += 1;
+        state.score = Math.max(0, state.score - 5);
+        playTone("wrong");
+
+        if (state.wrongCount >= MAX_WRONG) {
+          state.roundStatus = "lost";
+          state.streak = 0;
+          playTone("lose");
+        }
+      }
+
+      if (state.score > state.bestScore) {
+        state.bestScore = state.score;
+      }
+
+      renderAll();
+    }
+
+    function startNewRound(index = state.currentIndex) {
+      state.currentIndex = index;
+      state.guessedLetters = [];
+      state.wrongCount = 0;
+      state.roundStatus = "playing";
+      state.hintVisible = false;
+      state.imageVisible = false;
+      state.elapsedSeconds = 0;
+      state.remainingSeconds = state.timerDuration;
+      state.clockPaused = false;
+      renderAll();
+    }
+
+    function selectWord(idx) {
+      startNewRound(idx);
+      showToast("Loaded selected word.");
+    }
+
+    function nextWord() {
+      if (!state.words.length) return;
+      const nextIdx = (state.currentIndex + 1) % state.words.length;
+      startNewRound(nextIdx);
+    }
+
+    async function addSingleWord() {
+      const clean = sanitizeWord(els.singleWordInput.value);
+      const hint = els.singleHintInput.value.trim();
+      const pastedUrl = els.singleImageUrlInput.value.trim();
+
+      if (!clean || !/[A-Z]/.test(clean)) {
+        showToast("Please enter a valid word (letters A-Z).");
+        return;
+      }
+
+      els.addSingleWordBtn.disabled = true;
+      els.addSingleWordBtn.textContent = "Saving word...";
+
+      try {
+        const imageUrl = await resolveWordImage(draftImageFile, pastedUrl);
+        state.words.push({ word: clean, hint, imageUrl });
+
         els.singleWordInput.value = "";
         els.singleHintInput.value = "";
+        clearDraftImage();
+
         if (state.words.length === 1) {
           startNewRound(0);
         } else {
-          autoSave();
           renderWordBank();
+          renderWordAndHint();
         }
         showToast(`Added "${clean}" to Word Bank.`);
+      } catch (err) {
+        showToast("Could not process image for this word.");
+      } finally {
+        els.addSingleWordBtn.disabled = false;
+        els.addSingleWordBtn.textContent = "Add Word to Bank";
       }
+    }
 
-      function bulkAddWords() {
-        const lines = els.bulkWordsInput.value.split("\n");
-        let added = 0;
-        lines.forEach((line) => {
-          if (!line.trim()) return;
-          const [rawWord, ...rest] = line.split("|");
-          const clean = sanitizeWord(rawWord || "");
-          const hint = rest.join("|").trim();
-          if (clean && /[A-Z]/.test(clean)) {
-            state.words.push({ word: clean, hint });
-            added++;
-          }
-        });
-        if (added > 0) {
-          els.bulkWordsInput.value = "";
-          autoSave();
-          renderWordBank();
-          showToast(`Imported ${added} word(s).`);
-        } else {
-          showToast("No valid words found to import.");
-        }
-      }
-
-      function removeWord(idx) {
-        state.words.splice(idx, 1);
-        if (state.currentIndex >= state.words.length) {
-          state.currentIndex = Math.max(0, state.words.length - 1);
-        }
-        startNewRound(state.currentIndex);
-        showToast("Word removed.");
-      }
-
-      // Persistence (localStorage)
-      function autoSave() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {
-          // Storage full or disabled
-        }
-      }
-
-      function loadSavedGame(notify = true) {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) {
-            if (notify) showToast("No saved game found in this browser.");
-            return false;
-          }
-          const parsed = JSON.parse(raw);
-          state = { ...state, ...parsed };
-          renderAll();
-          if (notify) showToast("Saved game restored!");
-          return true;
-        } catch (e) {
-          if (notify) showToast("Could not load saved game.");
-          return false;
-        }
-      }
-
-      // Event Listeners
-      els.soundToggleBtn.addEventListener("click", () => {
-        state.soundEnabled = !state.soundEnabled;
-        autoSave();
-        renderHUD();
-        if (state.soundEnabled) playTone("correct");
-      });
-
-      els.saveGameBtn.addEventListener("click", () => {
-        autoSave();
-        showToast("Game progress saved!");
-      });
-
-      els.loadGameBtn.addEventListener("click", () => {
-        loadSavedGame(true);
-      });
-
-      els.revealHintBtn.addEventListener("click", () => {
-        state.hintVisible = true;
-        autoSave();
-        renderWordAndHint();
-      });
-
-      els.nextWordBtn.addEventListener("click", nextWord);
-
-      els.restartRoundBtn.addEventListener("click", () => {
-        startNewRound(state.currentIndex);
-        showToast("Round restarted.");
-      });
-
-      els.pauseClockBtn.addEventListener("click", () => {
-        state.clockPaused = !state.clockPaused;
-        renderClock();
-      });
-
-      els.resetScoreBtn.addEventListener("click", () => {
-        state.score = 0;
-        state.streak = 0;
-        autoSave();
-        renderHUD();
-        showToast("Current score & streak reset.");
-      });
-
-      els.stopwatchModeBtn.addEventListener("click", () => {
-        state.clockMode = "stopwatch";
-        state.elapsedSeconds = 0;
-        state.clockPaused = false;
-        autoSave();
-        renderHUD();
-      });
-
-      els.timerModeBtn.addEventListener("click", () => {
-        state.clockMode = "timer";
-        state.remainingSeconds = state.timerDuration;
-        state.clockPaused = false;
-        autoSave();
-        renderHUD();
-      });
-
-      els.applyTimerBtn.addEventListener("click", () => {
-        const secs = parseInt(els.timerSecondsInput.value, 10);
-        if (!isNaN(secs) && secs >= 10 && secs <= 600) {
-          state.timerDuration = secs;
-          state.remainingSeconds = secs;
-          state.clockPaused = false;
-          autoSave();
-          renderHUD();
-          showToast(`Countdown set to ${secs} seconds.`);
+    function bulkAddWords() {
+      const lines = els.bulkWordsInput.value.split("\n");
+      let added = 0;
+      lines.forEach((line) => {
+        if (!line.trim()) return;
+        const parts = line.split("|").map((p) => p.trim());
+        const clean = sanitizeWord(parts[0] || "");
+        const hint = parts[1] || "";
+        const imageUrl = parts[2] || "";
+        if (clean && /[A-Z]/.test(clean)) {
+          state.words.push({ word: clean, hint, imageUrl });
+          added++;
         }
       });
-
-      els.toggleMaskBtn.addEventListener("click", () => {
-        state.wordsMasked = !state.wordsMasked;
+      if (added > 0) {
+        els.bulkWordsInput.value = "";
         renderWordBank();
-      });
-
-      els.addSingleWordBtn.addEventListener("click", addSingleWord);
-      els.singleWordInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") addSingleWord();
-      });
-
-      els.bulkAddBtn.addEventListener("click", bulkAddWords);
-
-      els.restoreDefaultsBtn.addEventListener("click", () => {
-        state.words = [...DEFAULT_WORDS];
-        startNewRound(0);
-        showToast("Sample vocabulary restored.");
-      });
-
-      els.clearWordsBtn.addEventListener("click", () => {
-        state.words = [];
-        startNewRound(0);
-        showToast("Word bank cleared.");
-      });
-
-      // Physical Keyboard Support
-      document.addEventListener("keydown", (e) => {
-        const tag = document.activeElement?.tagName;
-        if (tag === "INPUT" || tag === "TEXTAREA") return;
-        const key = e.key.toUpperCase();
-        if (/^[A-Z]$/.test(key)) {
-          handleGuess(key);
-        }
-      });
-
-      // Initialize
-      const restored = loadSavedGame(false);
-      if (!restored) {
-        renderAll();
+        renderWordAndHint();
+        showToast(`Imported ${added} word(s).`);
+      } else {
+        showToast("No valid words found to import.");
       }
-      startClock();
-    })();
+    }
+
+    function removeWord(idx) {
+      state.words.splice(idx, 1);
+      if (state.currentIndex >= state.words.length) {
+        state.currentIndex = Math.max(0, state.words.length - 1);
+      }
+      startNewRound(state.currentIndex);
+      showToast("Word removed.");
+    }
+
+    // Firestore Multiple Saves Operations
+    function cloneCurrentState() {
+      return JSON.parse(JSON.stringify(state));
+    }
+
+    async function fetchAllSaves() {
+      try {
+        const q = query(collection(db, SAVES_COLLECTION), orderBy("updatedAt", "desc"));
+        const snap = await getDocs(q);
+        savedSlots = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        els.cloudStatusText.textContent = `Firestore Connected (${firebaseConfig.projectId}) • ${savedSlots.length} saved load(s)`;
+        renderSavesList();
+      } catch (err) {
+        console.error(err);
+        els.cloudStatusText.textContent = `Firestore check failed — verify Firestore rules & setup`;
+        els.savesList.innerHTML = `<div class="item-sub">Unable to load saves from Firestore. Check your Firestore rules/project.</div>`;
+      }
+    }
+
+    async function createNewSave() {
+      const customName = els.saveNameInput.value.trim();
+      const autoName = `Load #${savedSlots.length + 1} (${getCurrentEntry().word})`;
+      const name = customName || autoName;
+      const nowIso = new Date().toISOString();
+      const docRef = doc(collection(db, SAVES_COLLECTION));
+
+      els.createNewSaveBtn.disabled = true;
+      try {
+        await setDoc(docRef, {
+          name,
+          createdAt: nowIso,
+          updatedAt: nowIso,
+          state: cloneCurrentState()
+        });
+        els.saveNameInput.value = "";
+        await fetchAllSaves();
+        showToast(`Saved "${name}" to Firestore.`);
+      } catch (err) {
+        console.error(err);
+        showToast("Error saving to Firestore.");
+      } finally {
+        els.createNewSaveBtn.disabled = false;
+      }
+    }
+
+    function openSavedSlot(slot) {
+      if (!slot || !slot.state) return;
+      state = {
+        ...state,
+        ...JSON.parse(JSON.stringify(slot.state)),
+        words: Array.isArray(slot.state.words) ? slot.state.words : DEFAULT_WORDS.map((w) => ({ ...w }))
+      };
+      renderAll();
+      showToast(`Opened save "${slot.name || "Untitled Save"}".`);
+    }
+
+    async function overwriteSavedSlot(slot) {
+      if (!slot || !slot.id) return;
+      const nowIso = new Date().toISOString();
+      try {
+        await setDoc(
+          doc(db, SAVES_COLLECTION, slot.id),
+          {
+            updatedAt: nowIso,
+            state: cloneCurrentState()
+          },
+          { merge: true }
+        );
+        await fetchAllSaves();
+        showToast(`Updated save "${slot.name || "Untitled Save"}".`);
+      } catch (err) {
+        console.error(err);
+        showToast("Could not update save.");
+      }
+    }
+
+    async function deleteSavedSlot(slotId) {
+      if (!slotId) return;
+      try {
+        await deleteDoc(doc(db, SAVES_COLLECTION, slotId));
+        savedSlots = savedSlots.filter((s) => s.id !== slotId);
+        renderSavesList();
+        showToast("Save slot deleted.");
+      } catch (err) {
+        console.error(err);
+        showToast("Could not delete save slot.");
+      }
+    }
+
+    // Event Listeners
+    els.soundToggleBtn.addEventListener("click", () => {
+      state.soundEnabled = !state.soundEnabled;
+      renderHUD();
+      if (state.soundEnabled) playTone("correct");
+    });
+
+    els.refreshSavesBtn.addEventListener("click", () => {
+      fetchAllSaves();
+      showToast("Refreshing saves...");
+    });
+
+    els.createNewSaveBtn.addEventListener("click", createNewSave);
+    els.saveNameInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") createNewSave();
+    });
+
+    els.revealHintBtn.addEventListener("click", () => {
+      state.hintVisible = true;
+      renderWordAndHint();
+    });
+
+    els.revealImageBtn.addEventListener("click", () => {
+      state.imageVisible = true;
+      renderWordAndHint();
+    });
+
+    els.nextWordBtn.addEventListener("click", nextWord);
+
+    els.restartRoundBtn.addEventListener("click", () => {
+      startNewRound(state.currentIndex);
+      showToast("Round restarted.");
+    });
+
+    els.resetTimerBtn.addEventListener("click", resetTimerOnly);
+
+    els.pauseClockBtn.addEventListener("click", () => {
+      state.clockPaused = !state.clockPaused;
+      renderClock();
+    });
+
+    els.resetScoreBtn.addEventListener("click", () => {
+      state.score = 0;
+      state.streak = 0;
+      renderHUD();
+      showToast("Current score & streak reset.");
+    });
+
+    els.stopwatchModeBtn.addEventListener("click", () => {
+      state.clockMode = "stopwatch";
+      state.elapsedSeconds = 0;
+      state.clockPaused = false;
+      renderHUD();
+    });
+
+    els.timerModeBtn.addEventListener("click", () => {
+      state.clockMode = "timer";
+      state.remainingSeconds = state.timerDuration;
+      state.clockPaused = false;
+      renderHUD();
+    });
+
+    els.applyTimerBtn.addEventListener("click", () => {
+      const secs = parseInt(els.timerSecondsInput.value, 10);
+      if (!isNaN(secs) && secs >= 10 && secs <= 600) {
+        state.timerDuration = secs;
+        state.remainingSeconds = secs;
+        state.clockPaused = false;
+        renderHUD();
+        showToast(`Countdown set to ${secs} seconds.`);
+      }
+    });
+
+    els.toggleMaskBtn.addEventListener("click", () => {
+      state.wordsMasked = !state.wordsMasked;
+      renderWordBank();
+    });
+
+    els.singleImageUrlInput.addEventListener("input", () => {
+      if (els.singleImageUrlInput.value.trim()) {
+        draftImageFile = null;
+        draftImageUrl = "";
+        els.singleImageFileInput.value = "";
+      }
+      updateDraftImagePreview();
+    });
+
+    els.singleImageFileInput.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      draftImageFile = file;
+      els.singleImageUrlInput.value = "";
+      draftImageUrl = await fileToCompressedDataUrl(file, 300, 0.75);
+      updateDraftImagePreview();
+    });
+
+    els.clearDraftImageBtn.addEventListener("click", clearDraftImage);
+
+    els.addSingleWordBtn.addEventListener("click", addSingleWord);
+    els.singleWordInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") addSingleWord();
+    });
+
+    els.bulkAddBtn.addEventListener("click", bulkAddWords);
+
+    els.restoreDefaultsBtn.addEventListener("click", () => {
+      state.words = DEFAULT_WORDS.map((w) => ({ ...w }));
+      startNewRound(0);
+      showToast("Sample vocabulary restored.");
+    });
+
+    els.clearWordsBtn.addEventListener("click", () => {
+      state.words = [];
+      startNewRound(0);
+      showToast("Word bank cleared.");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      const key = e.key.toUpperCase();
+      if (/^[A-Z]$/.test(key)) {
+        handleGuess(key);
+      }
+    });
+
+    // Initialize
+    renderAll();
+    startClock();
+    fetchAllSaves();
   </script>
 </body>
 </html>
