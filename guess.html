@@ -1,0 +1,2239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guess Who Studio — ESL 1-1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --deep-plum: #502064;
+      --crimson-wine: #6B0F1A;
+      --ink-black: #1A1A1A;
+      --royal-violet: #6B3A7E;
+      --soft-lilac: #D8B4D9;
+      --blush-pink: #F48FB1;
+      --bg-light: #FAF7FC;
+      --card-bg: #FFFFFF;
+      --card-tint: #F4EDF8;
+      --text-main: #1A1A1A;
+      --text-muted: #6B3A7E;
+      --border-subtle: rgba(107, 58, 126, 0.25);
+      --shadow-soft: 0 12px 28px rgba(80, 32, 100, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Century Gothic", CenturyGothic, AppleGothic, sans-serif;
+      background: radial-gradient(circle at top right, var(--card-tint) 0%, var(--bg-light) 58%, var(--card-bg) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.45;
+      padding: 20px;
+    }
+
+    h1, h2, h3, .brand-title {
+      font-family: "Cinzel", Georgia, serif;
+      color: var(--deep-plum);
+      letter-spacing: 0.04em;
+    }
+
+    .app-shell {
+      max-width: 1340px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Header & HUD */
+    .top-bar {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-top: 4px solid var(--deep-plum);
+      border-radius: 16px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .title-group h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .title-group p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stat-pill {
+      background: var(--card-tint);
+      border: 1px solid var(--soft-lilac);
+      border-radius: 12px;
+      padding: 8px 13px;
+      min-width: 96px;
+      text-align: center;
+    }
+
+    .stat-pill .label {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .stat-pill .value {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--deep-plum);
+    }
+
+    .stat-pill.danger .value {
+      color: var(--crimson-wine);
+      animation: pulseWarn 0.8s infinite alternate;
+    }
+
+    @keyframes pulseWarn {
+      from { transform: scale(1); }
+      to { transform: scale(1.07); }
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      font-family: "Century Gothic", CenturyGothic, AppleGothic, sans-serif;
+      font-weight: 700;
+      font-size: 0.84rem;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.18s ease, background-color 0.18s ease, opacity 0.18s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--deep-plum);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(80, 32, 100, 0.2);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--royal-violet);
+    }
+
+    .btn-secondary {
+      background: var(--soft-lilac);
+      color: var(--ink-black);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      filter: brightness(0.95);
+    }
+
+    .btn-accent {
+      background: var(--blush-pink);
+      color: var(--ink-black);
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      filter: brightness(0.95);
+    }
+
+    .btn-danger {
+      background: var(--crimson-wine);
+      color: #FFFFFF;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      filter: brightness(1.12);
+    }
+
+    .btn-outline {
+      background: var(--card-bg);
+      color: var(--deep-plum);
+      border: 1.5px solid var(--royal-violet);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--card-tint);
+    }
+
+    .mini-btn {
+      padding: 5px 9px;
+      font-size: 0.74rem;
+      border-radius: 8px;
+    }
+
+    /* Main Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.42fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 1020px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--soft-lilac);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .panel-header h2 {
+      font-size: 1.2rem;
+    }
+
+    .inline-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* Secret Target Strip */
+    .secret-banner {
+      background: var(--card-tint);
+      border: 1.5px solid var(--soft-lilac);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: all 0.25s ease;
+    }
+
+    .secret-banner.fx-win {
+      background: var(--blush-pink);
+      border-color: var(--deep-plum);
+      animation: popBanner 0.45s ease;
+    }
+
+    .secret-banner.fx-miss {
+      background: #fdecef;
+      border-color: var(--crimson-wine);
+      animation: shakeBanner 0.38s ease;
+    }
+
+    @keyframes popBanner {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.015); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes shakeBanner {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .secret-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .secret-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1.5px solid var(--royal-violet);
+      background: var(--card-bg);
+    }
+
+    .secret-placeholder {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      background: var(--deep-plum);
+      color: var(--blush-pink);
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .secret-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .secret-name {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--deep-plum);
+    }
+
+    /* Cards Grid */
+    .gw-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .gw-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .gw-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .gw-grid.cols-5 { grid-template-columns: repeat(5, 1fr); }
+    .gw-grid.cols-6 { grid-template-columns: repeat(6, 1fr); }
+
+    @media (max-width: 720px) {
+      .gw-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+    }
+
+    .gw-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--soft-lilac);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: transform 0.16s ease, opacity 0.22s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+    }
+
+    .gw-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--royal-violet);
+    }
+
+    .gw-card.suspect {
+      border-color: var(--deep-plum);
+      background: var(--card-tint);
+      box-shadow: 0 0 0 2px var(--blush-pink);
+    }
+
+    .gw-card.eliminated {
+      opacity: 0.34;
+      filter: grayscale(0.65);
+      background: var(--bg-light);
+    }
+
+    .gw-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cat-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--card-tint);
+      color: var(--deep-plum);
+      border: 1px solid var(--soft-lilac);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .gw-img-box {
+      width: 100%;
+      height: 105px;
+      border-radius: 10px;
+      background: var(--bg-light);
+      border: 1px solid var(--soft-lilac);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .gw-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gw-monogram {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--deep-plum);
+    }
+
+    .gw-title {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--deep-plum);
+      text-align: center;
+      word-break: break-word;
+    }
+
+    .gw-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      justify-content: center;
+    }
+
+    .gw-tag {
+      font-size: 0.68rem;
+      background: var(--bg-light);
+      color: var(--text-muted);
+      border: 1px solid var(--soft-lilac);
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-weight: 700;
+    }
+
+    .gw-clue {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-align: center;
+      font-style: italic;
+    }
+
+    .gw-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
+    .gw-actions .full-span {
+      grid-column: 1 / -1;
+    }
+
+    /* Sidebar Tabs & Forms */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: var(--bg-light);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--soft-lilac);
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      padding: 8px 6px;
+      font-size: 0.78rem;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 8px;
+    }
+
+    .tab-btn.active {
+      background: var(--deep-plum);
+      color: #FFFFFF;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    .small-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="url"],
+    select,
+    textarea {
+      font-family: "Century Gothic", CenturyGothic, AppleGothic, sans-serif;
+      font-size: 0.86rem;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--soft-lilac);
+      background: var(--bg-light);
+      color: var(--text-main);
+      width: 100%;
+      outline: none;
+    }
+
+    input[type="file"] {
+      font-family: "Century Gothic", CenturyGothic, AppleGothic, sans-serif;
+      font-size: 0.78rem;
+      color: var(--deep-plum);
+      width: 100%;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--deep-plum);
+      background: var(--card-bg);
+    }
+
+    .sub-box {
+      background: var(--bg-light);
+      border: 1px solid var(--soft-lilac);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .scroll-list {
+      max-height: 230px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-right: 3px;
+    }
+
+    .list-card {
+      background: var(--bg-light);
+      border: 1px solid var(--soft-lilac);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .item-thumb {
+      width: 36px;
+      height: 36px;
+      object-fit: cover;
+      border-radius: 7px;
+      border: 1px solid var(--soft-lilac);
+      flex-shrink: 0;
+    }
+
+    .item-meta {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .item-sub {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .checkbox-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .checkbox-line input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--deep-plum);
+    }
+
+    /* Palette & Color Customizer */
+    .preset-swatches {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+
+    .swatch-btn {
+      height: 34px;
+      border-radius: 9px;
+      border: 2px solid var(--card-bg);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+      padding: 0;
+    }
+
+    .swatch-btn.selected-swatch {
+      outline: 2.5px solid var(--deep-plum);
+      outline-offset: 2px;
+    }
+
+    .color-row {
+      display: grid;
+      grid-template-columns: 1fr 44px 92px;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .color-row input[type="color"] {
+      width: 44px;
+      height: 34px;
+      padding: 2px;
+      border-radius: 8px;
+      border: 1px solid var(--soft-lilac);
+      background: var(--card-bg);
+      cursor: pointer;
+    }
+
+    .color-row input[type="text"] {
+      padding: 6px 8px;
+      font-size: 0.78rem;
+      font-family: monospace;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--deep-plum);
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(26, 26, 26, 0.25);
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 120;
+      max-width: 360px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header & HUD -->
+    <header class="top-bar">
+      <div class="title-group">
+        <h1 id="studioTitleHeading">GUESS WHO STUDIO</h1>
+        <p id="cloudStatusText">Firestore Connected • Universal ESL 1-1 Deduction Game</p>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill">
+          <span class="label">Remaining</span>
+          <span class="value" id="remainingHud">0 / 0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="label">Questions</span>
+          <span class="value" id="questionsHud">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="label">Score</span>
+          <span class="value" id="scoreHud">0</span>
+        </div>
+        <div class="stat-pill" id="timerPill">
+          <span class="label" id="timerModeLabel">Stopwatch</span>
+          <span class="value" id="timerDisplay">00:00</span>
+        </div>
+      </div>
+
+      <div class="toolbar-actions">
+        <button class="btn-outline" id="soundToggleBtn" type="button">Sound: ON</button>
+        <button class="btn-secondary" id="resetTimerTopBtn" type="button">Reset Timer</button>
+        <button class="btn-outline" id="pauseTimerTopBtn" type="button">Pause</button>
+      </div>
+    </header>
+
+    <!-- Main Grid -->
+    <main class="main-grid">
+      <!-- Left: Secret Target & Board -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 id="boardNameDisplay">Mystery Board</h2>
+          <div class="inline-row">
+            <button class="btn-secondary mini-btn" id="pickSecretBtn" type="button">Random Secret</button>
+            <button class="btn-outline mini-btn" id="addQuestionBtn" type="button">+1 Question</button>
+            <button class="btn-outline mini-btn" id="restoreAllBtn" type="button">Restore All</button>
+            <button class="btn-danger mini-btn" id="newRoundBtn" type="button">New Round</button>
+          </div>
+        </div>
+
+        <!-- Secret Target Bar -->
+        <div class="secret-banner" id="secretBanner">
+          <div class="secret-info">
+            <div class="secret-placeholder" id="secretPlaceholder">?</div>
+            <img class="secret-thumb" id="secretThumb" src="" alt="Secret target" style="display: none;" />
+            <div>
+              <div class="secret-label">Secret Target</div>
+              <div class="secret-name" id="secretNameDisplay">Hidden (Click Reveal or Pick Secret)</div>
+            </div>
+          </div>
+
+          <div class="inline-row">
+            <button class="btn-outline mini-btn" id="toggleRevealSecretBtn" type="button">Reveal Secret</button>
+            <button class="btn-accent mini-btn" id="awardRoundBtn" type="button">+25 Win Pts</button>
+          </div>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="gw-grid" id="gwGrid"></div>
+      </section>
+
+      <!-- Right: Editor, Board Settings, Saves & Colors -->
+      <aside class="panel">
+        <div class="tab-bar" role="tablist">
+          <button class="tab-btn active" data-tab="cards" type="button">Cards</button>
+          <button class="tab-btn" data-tab="board" type="button">Board &amp; Timer</button>
+          <button class="tab-btn" data-tab="saves" type="button">Saves</button>
+          <button class="tab-btn" data-tab="colors" type="button">Colors</button>
+        </div>
+
+        <!-- TAB 1: Cards Editor (Any Theme: People, Places, Objects, Tenses, etc.) -->
+        <div class="tab-panel active" id="tab-cards">
+          <div class="sub-box">
+            <label class="small-label" for="boardTitleInput">Board Title</label>
+            <div class="inline-row">
+              <input type="text" id="boardTitleInput" placeholder="e.g. Places, Objects & Verb Tenses" />
+              <button class="btn-secondary mini-btn" id="updateBoardTitleBtn" type="button">Update</button>
+            </div>
+          </div>
+
+          <div class="sub-box">
+            <div class="inline-row" style="justify-content: space-between;">
+              <strong style="font-size: 0.9rem; color: var(--deep-plum);" id="cardFormHeading">Create New Card</strong>
+              <button class="btn-outline mini-btn" id="cancelEditCardBtn" type="button" style="display: none;">Cancel Edit</button>
+            </div>
+
+            <div class="inline-row">
+              <div style="flex: 1;">
+                <label class="small-label" for="cardTitleInput">Name / Item / Tense / Concept</label>
+                <input type="text" id="cardTitleInput" placeholder="e.g. Volcano, Past Continuous, Astronaut, Compass" />
+              </div>
+              <div style="width: 135px;">
+                <label class="small-label" for="cardCategoryInput">Category / Type</label>
+                <input type="text" id="cardCategoryInput" placeholder="Place / Tense / Thing" />
+              </div>
+            </div>
+
+            <div>
+              <label class="small-label" for="cardTagsInput">Traits / Attributes / Clues (separate with , or |)</label>
+              <input type="text" id="cardTagsInput" placeholder="e.g. hot, nature, eruption, mountain" />
+            </div>
+
+            <div>
+              <label class="small-label" for="cardClueInput">Extra Note / Clue (optional)</label>
+              <input type="text" id="cardClueInput" placeholder="e.g. Used for an action in progress in the past" />
+            </div>
+
+            <div>
+              <label class="small-label" for="cardImgUrlInput">Card Image (URL or Upload File)</label>
+              <input type="url" id="cardImgUrlInput" placeholder="https://example.com/item.jpg" />
+              <input type="file" id="cardImgFileInput" accept="image/*" style="margin-top: 5px;" />
+              <div class="inline-row" id="cardDraftImgRow" style="display: none; margin-top: 6px;">
+                <img id="cardDraftImgThumb" class="item-thumb" src="" alt="Preview" />
+                <span class="item-sub" id="cardDraftImgName">Image ready</span>
+                <button class="btn-danger mini-btn" id="clearCardDraftImgBtn" type="button">Clear Img</button>
+              </div>
+            </div>
+
+            <button class="btn-primary" id="saveCardBtn" type="button">Add Card to Board</button>
+          </div>
+
+          <div>
+            <div class="inline-row" style="justify-content: space-between; margin-bottom: 6px;">
+              <span class="small-label">Cards Order (<span id="cardsCountLabel">0</span>)</span>
+              <div class="inline-row">
+                <button class="btn-outline mini-btn" id="loadMixedPresetBtn" type="button">Mixed Sample</button>
+                <button class="btn-outline mini-btn" id="loadTensesPresetBtn" type="button">Tenses Sample</button>
+              </div>
+            </div>
+            <div class="scroll-list" id="cardsOrderList"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Board Display & Timer -->
+        <div class="tab-panel" id="tab-board">
+          <div class="sub-box">
+            <div class="inline-row">
+              <div style="flex: 1;">
+                <label class="small-label" for="activeCardsCountInput">Cards in Play (0 = all)</label>
+                <input type="number" id="activeCardsCountInput" min="0" max="60" value="0" />
+              </div>
+              <div style="flex: 1;">
+                <label class="small-label" for="gridColsSelect">Grid Columns</label>
+                <select id="gridColsSelect">
+                  <option value="2">2 Columns</option>
+                  <option value="3">3 Columns</option>
+                  <option value="4" selected>4 Columns</option>
+                  <option value="5">5 Columns</option>
+                  <option value="6">6 Columns</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="checkbox-line">
+              <input type="checkbox" id="showCategoryCheckbox" checked />
+              <span>Show Category badge on cards</span>
+            </label>
+
+            <label class="checkbox-line">
+              <input type="checkbox" id="showTagsCheckbox" checked />
+              <span>Show Attribute tags on cards</span>
+            </label>
+
+            <label class="checkbox-line">
+              <input type="checkbox" id="showClueCheckbox" />
+              <span>Show Extra clue note on cards</span>
+            </label>
+
+            <label class="checkbox-line">
+              <input type="checkbox" id="shuffleOnRoundCheckbox" />
+              <span>Shuffle card order on New Round</span>
+            </label>
+          </div>
+
+          <div class="sub-box">
+            <span class="small-label">Timer Mode</span>
+            <div class="inline-row">
+              <button class="btn-primary mini-btn" id="modeStopwatchBtn" type="button">Stopwatch</button>
+              <button class="btn-outline mini-btn" id="modeCountdownBtn" type="button">Countdown</button>
+            </div>
+
+            <div id="countdownConfigRow" style="display: none;">
+              <label class="small-label" for="countdownMinutesInput">Countdown Minutes</label>
+              <div class="inline-row">
+                <input type="number" id="countdownMinutesInput" min="1" max="120" value="4" style="width: 100px;" />
+                <button class="btn-secondary mini-btn" id="applyCountdownBtn" type="button">Set &amp; Reset</button>
+              </div>
+            </div>
+
+            <div class="inline-row">
+              <button class="btn-secondary mini-btn" id="resetTimerTabBtn" type="button">Reset Timer</button>
+              <button class="btn-outline mini-btn" id="togglePauseTabBtn" type="button">Pause / Resume</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Multiple Firestore Saves -->
+        <div class="tab-panel" id="tab-saves">
+          <div class="sub-box">
+            <label class="small-label" for="saveSlotNameInput">Save New Load to Firestore (Keeps All Other Saves)</label>
+            <div class="inline-row">
+              <input type="text" id="saveSlotNameInput" placeholder="e.g. 11yo - Places & Things" />
+              <button class="btn-primary mini-btn" id="createSaveSlotBtn" type="button">Save New</button>
+            </div>
+          </div>
+
+          <div class="inline-row" style="justify-content: space-between;">
+            <span class="small-label">Saved Loads in Firestore</span>
+            <button class="btn-outline mini-btn" id="refreshSavesBtn" type="button">Refresh</button>
+          </div>
+
+          <div class="scroll-list" id="savesList">
+            <div class="item-sub">Loading saves...</div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Colors & Gothic Palette -->
+        <div class="tab-panel" id="tab-colors">
+          <div class="sub-box">
+            <span class="small-label">Decided Gothic Palette — Click a Swatch to Pick</span>
+            <div class="preset-swatches" id="presetSwatches"></div>
+            <div class="inline-row" style="justify-content: space-between;">
+              <span class="item-sub" id="activeSwatchTargetLabel">Target: Primary / Titles</span>
+              <button class="btn-outline mini-btn" id="resetGothicPaletteBtn" type="button">Reset Gothic Palette</button>
+            </div>
+          </div>
+
+          <div class="sub-box" id="colorPickersContainer"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      getDocs,
+      deleteDoc,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import {
+      getStorage,
+      ref,
+      uploadBytes,
+      getDownloadURL
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCYMnzZ33RMTSa14SwZWcOE2Ls-WoFK8kA",
+      authDomain: "resources-61cf9.firebaseapp.com",
+      projectId: "resources-61cf9",
+      storageBucket: "resources-61cf9.firebasestorage.app",
+      messagingSenderId: "111271223743",
+      appId: "1:111271223743:web:cef0fa441dbf5cdbe6810a"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const storage = getStorage(app);
+    const SAVES_COLLECTION = "guess_who_saves";
+
+    const GOTHIC_SWATCHES = [
+      { hex: "#502064", name: "Deep Plum" },
+      { hex: "#6B0F1A", name: "Crimson Wine" },
+      { hex: "#1A1A1A", name: "Ink Black" },
+      { hex: "#6B3A7E", name: "Royal Violet" },
+      { hex: "#D8B4D9", name: "Soft Lilac" },
+      { hex: "#F48FB1", name: "Blush Pink" }
+    ];
+
+    const COLOR_FIELDS = [
+      { key: "deepPlum", cssVar: "--deep-plum", label: "Primary / Titles", defaultHex: "#502064" },
+      { key: "crimsonWine", cssVar: "--crimson-wine", label: "Alert / Danger", defaultHex: "#6B0F1A" },
+      { key: "royalViolet", cssVar: "--royal-violet", label: "Accent / Muted Text", defaultHex: "#6B3A7E" },
+      { key: "softLilac", cssVar: "--soft-lilac", label: "Borders / Soft Fill", defaultHex: "#D8B4D9" },
+      { key: "blushPink", cssVar: "--blush-pink", label: "Highlight / Suspect", defaultHex: "#F48FB1" },
+      { key: "bgLight", cssVar: "--bg-light", label: "Page Background", defaultHex: "#FAF7FC" },
+      { key: "cardBg", cssVar: "--card-bg", label: "Card Surface", defaultHex: "#FFFFFF" },
+      { key: "cardTint", cssVar: "--card-tint", label: "Tinted Surface", defaultHex: "#F4EDF8" },
+      { key: "textMain", cssVar: "--text-main", label: "Body Text", defaultHex: "#1A1A1A" }
+    ];
+
+    const MIXED_PRESET = [
+      {
+        id: "gw-1",
+        title: "Volcano",
+        category: "Place",
+        tags: ["hot", "mountain", "lava", "nature"],
+        clue: "Can erupt with smoke and ash.",
+        imageUrl: ""
+      },
+      {
+        id: "gw-2",
+        title: "Compass",
+        category: "Object",
+        tags: ["navigation", "north", "pocket-size", "metal"],
+        clue: "Helps explorers find direction.",
+        imageUrl: ""
+      },
+      {
+        id: "gw-3",
+        title: "Astronaut",
+        category: "Person",
+        tags: ["space", "helmet", "zero-gravity", "rocket"],
+        clue: "Travels beyond Earth's atmosphere.",
+        imageUrl: ""
+      },
+      {
+        id: "gw-4",
+        title: "Past Simple",
+        category: "Time / Tense",
+        tags: ["finished action", "yesterday", "irregular", "-ed"],
+        clue: "Used for completed events in the past.",
+        imageUrl: ""
+      },
+      {
+        id: "gw-5",
+        title: "Submarine",
+        category: "Vehicle / Thing",
+        tags: ["underwater", "deep sea", "metal", "periscope"],
+        clue: "Moves beneath the ocean surface.",
+        imageUrl: ""
+      },
+      {
+        id: "gw-6",
+        title: "Library",
+        category: "Place",
+        tags: ["quiet", "books", "reading", "shelves"],
+        clue: "A place full of stories and study tables.",
+        imageUrl: ""
+      },
+      {
+        id: "gw-7",
+        title: "Future Going To",
+        category: "Time / Tense",
+        tags: ["plan", "intention", "next week", "am/is/are going to"],
+        clue: "Used for plans decided beforehand.",
+        imageUrl: ""
+      },
+      {
+        id: "gw-8",
+        title: "Detective",
+        category: "Person",
+        tags: ["mystery", "clues", "magnifying glass", "investigation"],
+        clue: "Solves puzzles and looks for evidence.",
+        imageUrl: ""
+      }
+    ];
+
+    const TENSES_PRESET = [
+      {
+        id: "t-1",
+        title: "Present Simple",
+        category: "Tense",
+        tags: ["routine", "habits", "every day", "do / does"],
+        clue: "Facts and daily routines.",
+        imageUrl: ""
+      },
+      {
+        id: "t-2",
+        title: "Present Continuous",
+        category: "Tense",
+        tags: ["right now", "am/is/are + -ing", "temporary", "at the moment"],
+        clue: "Happening at this exact moment.",
+        imageUrl: ""
+      },
+      {
+        id: "t-3",
+        title: "Past Simple",
+        category: "Tense",
+        tags: ["yesterday", "last night", "did / didn't", "completed"],
+        clue: "Finished action at a specific past time.",
+        imageUrl: ""
+      },
+      {
+        id: "t-4",
+        title: "Past Continuous",
+        category: "Tense",
+        tags: ["was/were + -ing", "interrupted", "background", "while"],
+        clue: "Action in progress in the past.",
+        imageUrl: ""
+      },
+      {
+        id: "t-5",
+        title: "Present Perfect",
+        category: "Tense",
+        tags: ["have/has + pp", "life experience", "ever / never", "result now"],
+        clue: "Connects past experience with the present.",
+        imageUrl: ""
+      },
+      {
+        id: "t-6",
+        title: "Future Will",
+        category: "Tense",
+        tags: ["prediction", "instant decision", "will / won't", "promise"],
+        clue: "On-the-spot decisions or predictions.",
+        imageUrl: ""
+      }
+    ];
+
+    let state = {
+      studioTitle: "GUESS WHO STUDIO",
+      boardTitle: "Mystery Board (People, Places, Things & Tenses)",
+      cards: JSON.parse(JSON.stringify(MIXED_PRESET)),
+      activeCardsCount: 0,
+      gridCols: 4,
+      showCategory: true,
+      showTags: true,
+      showClue: false,
+      shuffleOnRound: false,
+      soundEnabled: true,
+      timerMode: "stopwatch", // "stopwatch" | "countdown"
+      countdownMinutes: 4,
+      remainingSeconds: 240,
+      elapsedSeconds: 0,
+      timerPaused: false,
+      questionsCount: 0,
+      score: 0,
+      secretCardId: "",
+      revealSecret: false,
+      eliminatedIds: [],
+      suspectIds: [],
+      colors: {
+        deepPlum: "#502064",
+        crimsonWine: "#6B0F1A",
+        royalViolet: "#6B3A7E",
+        softLilac: "#D8B4D9",
+        blushPink: "#F48FB1",
+        bgLight: "#FAF7FC",
+        cardBg: "#FFFFFF",
+        cardTint: "#F4EDF8",
+        textMain: "#1A1A1A"
+      }
+    };
+
+    let boardOrderIds = [];
+    let savedSlots = [];
+    let editingCardId = null;
+    let draftImgUrl = "";
+    let draftImgFile = null;
+    let activeColorKey = "deepPlum";
+    let timerInterval = null;
+    let bannerFxTimeout = null;
+    let audioCtx = null;
+
+    const els = {
+      studioTitleHeading: document.getElementById("studioTitleHeading"),
+      cloudStatusText: document.getElementById("cloudStatusText"),
+      remainingHud: document.getElementById("remainingHud"),
+      questionsHud: document.getElementById("questionsHud"),
+      scoreHud: document.getElementById("scoreHud"),
+      timerPill: document.getElementById("timerPill"),
+      timerModeLabel: document.getElementById("timerModeLabel"),
+      timerDisplay: document.getElementById("timerDisplay"),
+      soundToggleBtn: document.getElementById("soundToggleBtn"),
+      resetTimerTopBtn: document.getElementById("resetTimerTopBtn"),
+      pauseTimerTopBtn: document.getElementById("pauseTimerTopBtn"),
+      boardNameDisplay: document.getElementById("boardNameDisplay"),
+      pickSecretBtn: document.getElementById("pickSecretBtn"),
+      addQuestionBtn: document.getElementById("addQuestionBtn"),
+      restoreAllBtn: document.getElementById("restoreAllBtn"),
+      newRoundBtn: document.getElementById("newRoundBtn"),
+      secretBanner: document.getElementById("secretBanner"),
+      secretPlaceholder: document.getElementById("secretPlaceholder"),
+      secretThumb: document.getElementById("secretThumb"),
+      secretNameDisplay: document.getElementById("secretNameDisplay"),
+      toggleRevealSecretBtn: document.getElementById("toggleRevealSecretBtn"),
+      awardRoundBtn: document.getElementById("awardRoundBtn"),
+      gwGrid: document.getElementById("gwGrid"),
+      boardTitleInput: document.getElementById("boardTitleInput"),
+      updateBoardTitleBtn: document.getElementById("updateBoardTitleBtn"),
+      cardFormHeading: document.getElementById("cardFormHeading"),
+      cancelEditCardBtn: document.getElementById("cancelEditCardBtn"),
+      cardTitleInput: document.getElementById("cardTitleInput"),
+      cardCategoryInput: document.getElementById("cardCategoryInput"),
+      cardTagsInput: document.getElementById("cardTagsInput"),
+      cardClueInput: document.getElementById("cardClueInput"),
+      cardImgUrlInput: document.getElementById("cardImgUrlInput"),
+      cardImgFileInput: document.getElementById("cardImgFileInput"),
+      cardDraftImgRow: document.getElementById("cardDraftImgRow"),
+      cardDraftImgThumb: document.getElementById("cardDraftImgThumb"),
+      cardDraftImgName: document.getElementById("cardDraftImgName"),
+      clearCardDraftImgBtn: document.getElementById("clearCardDraftImgBtn"),
+      saveCardBtn: document.getElementById("saveCardBtn"),
+      cardsCountLabel: document.getElementById("cardsCountLabel"),
+      loadMixedPresetBtn: document.getElementById("loadMixedPresetBtn"),
+      loadTensesPresetBtn: document.getElementById("loadTensesPresetBtn"),
+      cardsOrderList: document.getElementById("cardsOrderList"),
+      activeCardsCountInput: document.getElementById("activeCardsCountInput"),
+      gridColsSelect: document.getElementById("gridColsSelect"),
+      showCategoryCheckbox: document.getElementById("showCategoryCheckbox"),
+      showTagsCheckbox: document.getElementById("showTagsCheckbox"),
+      showClueCheckbox: document.getElementById("showClueCheckbox"),
+      shuffleOnRoundCheckbox: document.getElementById("shuffleOnRoundCheckbox"),
+      modeStopwatchBtn: document.getElementById("modeStopwatchBtn"),
+      modeCountdownBtn: document.getElementById("modeCountdownBtn"),
+      countdownConfigRow: document.getElementById("countdownConfigRow"),
+      countdownMinutesInput: document.getElementById("countdownMinutesInput"),
+      applyCountdownBtn: document.getElementById("applyCountdownBtn"),
+      resetTimerTabBtn: document.getElementById("resetTimerTabBtn"),
+      togglePauseTabBtn: document.getElementById("togglePauseTabBtn"),
+      saveSlotNameInput: document.getElementById("saveSlotNameInput"),
+      createSaveSlotBtn: document.getElementById("createSaveSlotBtn"),
+      refreshSavesBtn: document.getElementById("refreshSavesBtn"),
+      savesList: document.getElementById("savesList"),
+      presetSwatches: document.getElementById("presetSwatches"),
+      activeSwatchTargetLabel: document.getElementById("activeSwatchTargetLabel"),
+      resetGothicPaletteBtn: document.getElementById("resetGothicPaletteBtn"),
+      colorPickersContainer: document.getElementById("colorPickersContainer"),
+      toast: document.getElementById("toast")
+    };
+
+    function playSound(kind) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const tone = (freq, start, dur, wave = "triangle", vol = 0.14) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq, now + start);
+          gain.gain.setValueAtTime(vol, now + start);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + start);
+          osc.stop(now + start + dur);
+        };
+        if (kind === "flip") tone(460, 0, 0.06, "sine", 0.08);
+        else if (kind === "eliminate") tone(250, 0, 0.11, "sine", 0.09);
+        else if (kind === "win") {
+          tone(523.25, 0, 0.12, "triangle", 0.15);
+          tone(659.25, 0.11, 0.12, "triangle", 0.15);
+          tone(783.99, 0.22, 0.24, "triangle", 0.16);
+        } else if (kind === "miss") {
+          tone(185, 0, 0.2, "sawtooth", 0.11);
+        }
+      } catch (e) {}
+    }
+
+    function triggerBannerFx(kind) {
+      clearTimeout(bannerFxTimeout);
+      els.secretBanner.classList.remove("fx-win", "fx-miss");
+      void els.secretBanner.offsetWidth;
+      els.secretBanner.classList.add(kind === "win" ? "fx-win" : "fx-miss");
+      bannerFxTimeout = setTimeout(() => {
+        els.secretBanner.classList.remove("fx-win", "fx-miss");
+      }, 900);
+    }
+
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => els.toast.classList.remove("show"), 2500);
+    }
+
+    function formatClock(sec) {
+      const safe = Math.max(0, sec);
+      const m = Math.floor(safe / 60);
+      const s = safe % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function formatDate(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      return isNaN(d.getTime()) ? "" : d.toLocaleString([], { dateStyle: "short", timeStyle: "short" });
+    }
+
+    // Colors & Gothic Palette
+    function applyColorsToDom() {
+      const root = document.documentElement;
+      COLOR_FIELDS.forEach((f) => {
+        root.style.setProperty(f.cssVar, state.colors[f.key] || f.defaultHex);
+      });
+      renderColorCustomizer();
+    }
+
+    function renderColorCustomizer() {
+      els.presetSwatches.innerHTML = "";
+      const activeHex = (state.colors[activeColorKey] || "").toUpperCase();
+      const fieldMeta = COLOR_FIELDS.find((f) => f.key === activeColorKey);
+      els.activeSwatchTargetLabel.textContent = `Target: ${fieldMeta?.label || activeColorKey}`;
+
+      GOTHIC_SWATCHES.forEach((sw) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "swatch-btn" + (sw.hex.toUpperCase() === activeHex ? " selected-swatch" : "");
+        btn.style.backgroundColor = sw.hex;
+        btn.title = `${sw.name} (${sw.hex})`;
+        btn.addEventListener("click", () => {
+          state.colors[activeColorKey] = sw.hex;
+          applyColorsToDom();
+          showToast(`Applied ${sw.name} to ${fieldMeta?.label}`);
+        });
+        els.presetSwatches.appendChild(btn);
+      });
+
+      els.colorPickersContainer.innerHTML = "";
+      COLOR_FIELDS.forEach((field) => {
+        const val = state.colors[field.key] || field.defaultHex;
+        const row = document.createElement("div");
+        row.className = "color-row";
+
+        const targetBtn = document.createElement("button");
+        targetBtn.type = "button";
+        targetBtn.className = activeColorKey === field.key ? "btn-primary mini-btn" : "btn-outline mini-btn";
+        targetBtn.style.textAlign = "left";
+        targetBtn.textContent = activeColorKey === field.key ? `● ${field.label}` : field.label;
+        targetBtn.addEventListener("click", () => {
+          activeColorKey = field.key;
+          renderColorCustomizer();
+        });
+
+        const picker = document.createElement("input");
+        picker.type = "color";
+        picker.value = val;
+        picker.addEventListener("input", (e) => {
+          activeColorKey = field.key;
+          state.colors[field.key] = e.target.value.toUpperCase();
+          applyColorsToDom();
+        });
+
+        const hexInput = document.createElement("input");
+        hexInput.type = "text";
+        hexInput.value = val;
+        hexInput.maxLength = 7;
+        hexInput.addEventListener("change", (e) => {
+          let v = e.target.value.trim();
+          if (!v.startsWith("#")) v = "#" + v;
+          if (/^#[0-9A-Fa-f]{6}$/.test(v)) {
+            activeColorKey = field.key;
+            state.colors[field.key] = v.toUpperCase();
+            applyColorsToDom();
+          } else {
+            hexInput.value = val;
+            showToast("Use a 6-digit HEX code like #502064");
+          }
+        });
+
+        row.append(targetBtn, picker, hexInput);
+        els.colorPickersContainer.appendChild(row);
+      });
+    }
+
+    // Images
+    async function fileToCompressedDataUrl(file, maxDim = 480, quality = 0.76) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function resolveCardImage(file, pastedUrl, existingUrl) {
+      if (file) {
+        try {
+          const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+          const sRef = ref(storage, `guess_who_cards/${Date.now()}_${safeName}`);
+          const snap = await uploadBytes(sRef, file);
+          return await getDownloadURL(snap.ref);
+        } catch (e) {
+          return await fileToCompressedDataUrl(file);
+        }
+      }
+      const trimmed = (pastedUrl || "").trim();
+      if (trimmed) return trimmed;
+      return existingUrl || "";
+    }
+
+    function updateDraftImgPreview() {
+      const src = draftImgUrl || els.cardImgUrlInput.value.trim();
+      if (src) {
+        els.cardDraftImgThumb.src = src;
+        els.cardDraftImgName.textContent = draftImgFile ? draftImgFile.name : "URL selected";
+        els.cardDraftImgRow.style.display = "flex";
+      } else {
+        els.cardDraftImgRow.style.display = "none";
+        els.cardDraftImgThumb.src = "";
+      }
+    }
+
+    function clearDraftImg() {
+      draftImgUrl = "";
+      draftImgFile = null;
+      els.cardImgUrlInput.value = "";
+      els.cardImgFileInput.value = "";
+      updateDraftImgPreview();
+    }
+
+    // Board & Round Logic
+    function getDisplayedCards() {
+      const ordered = boardOrderIds.length
+        ? boardOrderIds
+            .map((id) => state.cards.find((c) => c.id === id))
+            .filter(Boolean)
+        : [...state.cards];
+      const missing = state.cards.filter((c) => !ordered.some((o) => o.id === c.id));
+      const full = [...ordered, ...missing];
+      if (state.activeCardsCount > 0) {
+        return full.slice(0, state.activeCardsCount);
+      }
+      return full;
+    }
+
+    function syncBoardOrder(shuffle = false) {
+      let ids = state.cards.map((c) => c.id);
+      if (shuffle) {
+        for (let i = ids.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [ids[i], ids[j]] = [ids[j], ids[i]];
+        }
+      }
+      boardOrderIds = ids;
+    }
+
+    function pickRandomSecret(silent = false) {
+      const pool = getDisplayedCards();
+      if (!pool.length) return;
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      state.secretCardId = chosen.id;
+      state.revealSecret = false;
+      playSound("flip");
+      if (!silent) showToast(`New secret target picked (${chosen.title} hidden).`);
+      renderAll();
+    }
+
+    function startNewRound(shuffle = false) {
+      syncBoardOrder(shuffle);
+      state.eliminatedIds = [];
+      state.suspectIds = [];
+      state.questionsCount = 0;
+      state.revealSecret = false;
+      pickRandomSecret(true);
+      renderAll();
+      showToast("New round ready!");
+    }
+
+    function toggleEliminateCard(card) {
+      const idx = state.eliminatedIds.indexOf(card.id);
+      if (idx >= 0) {
+        state.eliminatedIds.splice(idx, 1);
+        playSound("flip");
+      } else {
+        state.eliminatedIds.push(card.id);
+        state.suspectIds = state.suspectIds.filter((id) => id !== card.id);
+        playSound("eliminate");
+      }
+      renderBoard();
+      renderHUD();
+    }
+
+    function toggleSuspectCard(card) {
+      const idx = state.suspectIds.indexOf(card.id);
+      if (idx >= 0) {
+        state.suspectIds.splice(idx, 1);
+      } else {
+        state.suspectIds.push(card.id);
+        state.eliminatedIds = state.eliminatedIds.filter((id) => id !== card.id);
+      }
+      playSound("flip");
+      renderBoard();
+    }
+
+    function guessCardAsSecret(card) {
+      state.questionsCount += 1;
+      if (state.secretCardId && card.id === state.secretCardId) {
+        state.revealSecret = true;
+        state.score += 25;
+        playSound("win");
+        triggerBannerFx("win");
+        showToast(`Correct! "${card.title}" was the secret (+25 pts)!`);
+      } else {
+        if (!state.eliminatedIds.includes(card.id)) {
+          state.eliminatedIds.push(card.id);
+        }
+        playSound("miss");
+        triggerBannerFx("miss");
+        showToast(`Not "${card.title}" — eliminated!`);
+      }
+      renderAll();
+    }
+
+    // Timer
+    function startTimerLoop() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (state.timerPaused) return;
+        if (state.timerMode === "countdown") {
+          if (state.remainingSeconds > 0) state.remainingSeconds -= 1;
+        } else {
+          state.elapsedSeconds += 1;
+        }
+        renderTimerDisplay();
+      }, 1000);
+    }
+
+    function resetTimer() {
+      state.remainingSeconds = Math.max(1, Number(state.countdownMinutes) || 4) * 60;
+      state.elapsedSeconds = 0;
+      state.timerPaused = false;
+      renderTimerDisplay();
+      showToast("Timer reset.");
+    }
+
+    function renderTimerDisplay() {
+      const isCd = state.timerMode === "countdown";
+      els.timerModeLabel.textContent = isCd ? "Countdown" : "Stopwatch";
+      const secs = isCd ? state.remainingSeconds : state.elapsedSeconds;
+      els.timerDisplay.textContent = formatClock(secs);
+      els.timerPill.classList.toggle("danger", isCd && secs <= 15);
+      els.pauseTimerTopBtn.textContent = state.timerPaused ? "Resume" : "Pause";
+    }
+
+    // Rendering
+    function renderHUD() {
+      els.studioTitleHeading.textContent = state.studioTitle || "GUESS WHO STUDIO";
+      els.boardNameDisplay.textContent = state.boardTitle || "Mystery Board";
+      const visible = getDisplayedCards();
+      const rem = visible.filter((c) => !state.eliminatedIds.includes(c.id)).length;
+      els.remainingHud.textContent = `${rem} / ${visible.length}`;
+      els.questionsHud.textContent = state.questionsCount;
+      els.scoreHud.textContent = state.score;
+      els.soundToggleBtn.textContent = state.soundEnabled ? "Sound: ON" : "Sound: OFF";
+
+      els.activeCardsCountInput.value = state.activeCardsCount;
+      els.gridColsSelect.value = String(state.gridCols);
+      els.showCategoryCheckbox.checked = Boolean(state.showCategory);
+      els.showTagsCheckbox.checked = Boolean(state.showTags);
+      els.showClueCheckbox.checked = Boolean(state.showClue);
+      els.shuffleOnRoundCheckbox.checked = Boolean(state.shuffleOnRound);
+
+      els.modeStopwatchBtn.className = state.timerMode === "stopwatch" ? "btn-primary mini-btn" : "btn-outline mini-btn";
+      els.modeCountdownBtn.className = state.timerMode === "countdown" ? "btn-primary mini-btn" : "btn-outline mini-btn";
+      els.countdownConfigRow.style.display = state.timerMode === "countdown" ? "block" : "none";
+      els.countdownMinutesInput.value = state.countdownMinutes;
+      renderTimerDisplay();
+
+      const secretCard = state.cards.find((c) => c.id === state.secretCardId);
+      els.toggleRevealSecretBtn.textContent = state.revealSecret ? "Hide Secret" : "Reveal Secret";
+      if (!secretCard) {
+        els.secretPlaceholder.style.display = "flex";
+        els.secretPlaceholder.textContent = "?";
+        els.secretThumb.style.display = "none";
+        els.secretNameDisplay.textContent = "No secret selected";
+      } else if (state.revealSecret) {
+        if (secretCard.imageUrl) {
+          els.secretThumb.src = secretCard.imageUrl;
+          els.secretThumb.style.display = "block";
+          els.secretPlaceholder.style.display = "none";
+        } else {
+          els.secretThumb.style.display = "none";
+          els.secretPlaceholder.style.display = "flex";
+          els.secretPlaceholder.textContent = (secretCard.title || "?").slice(0, 2).toUpperCase();
+        }
+        els.secretNameDisplay.textContent = `${secretCard.title}${secretCard.category ? ` (${secretCard.category})` : ""}`;
+      } else {
+        els.secretThumb.style.display = "none";
+        els.secretPlaceholder.style.display = "flex";
+        els.secretPlaceholder.textContent = "?";
+        els.secretNameDisplay.textContent = "Secret Hidden (Teacher / Student Mode)";
+      }
+    }
+
+    function renderBoard() {
+      els.gwGrid.className = "gw-grid";
+      const cols = Number(state.gridCols) || 4;
+      if (cols !== 4) els.gwGrid.classList.add(`cols-${cols}`);
+
+      els.gwGrid.innerHTML = "";
+      const cards = getDisplayedCards();
+      if (!cards.length) {
+        els.gwGrid.innerHTML = `<div class="item-sub">Add cards in the 'Cards' tab to start.</div>`;
+        return;
+      }
+
+      cards.forEach((card) => {
+        const isElim = state.eliminatedIds.includes(card.id);
+        const isSusp = state.suspectIds.includes(card.id);
+        const isSecret = card.id === state.secretCardId;
+
+        const el = document.createElement("div");
+        el.className =
+          "gw-card" +
+          (isElim ? " eliminated" : "") +
+          (isSusp ? " suspect" : "");
+
+        const top = document.createElement("div");
+        top.className = "gw-card-top";
+        if (state.showCategory && card.category) {
+          const cat = document.createElement("span");
+          cat.className = "cat-pill";
+          cat.textContent = card.category;
+          top.appendChild(cat);
+        } else {
+          top.innerHTML = `<span></span>`;
+        }
+
+        const secretMarkBtn = document.createElement("button");
+        secretMarkBtn.type = "button";
+        secretMarkBtn.className = isSecret ? "btn-accent mini-btn" : "btn-outline mini-btn";
+        secretMarkBtn.title = "Set as Secret Target";
+        secretMarkBtn.textContent = isSecret ? "★ Secret" : "☆";
+        secretMarkBtn.addEventListener("click", () => {
+          state.secretCardId = card.id;
+          playSound("flip");
+          showToast(`Set "${card.title}" as secret target.`);
+          renderHUD();
+        });
+        top.appendChild(secretMarkBtn);
+
+        const imgBox = document.createElement("div");
+        imgBox.className = "gw-img-box";
+        if (card.imageUrl) {
+          const img = document.createElement("img");
+          img.src = card.imageUrl;
+          img.alt = card.title;
+          imgBox.appendChild(img);
+        } else {
+          const mono = document.createElement("span");
+          mono.className = "gw-monogram";
+          mono.textContent = (card.title || "?").slice(0, 2).toUpperCase();
+          imgBox.appendChild(mono);
+        }
+        imgBox.addEventListener("click", () => toggleEliminateCard(card));
+
+        const title = document.createElement("div");
+        title.className = "gw-title";
+        title.textContent = card.title;
+
+        el.append(top, imgBox, title);
+
+        if (state.showTags && Array.isArray(card.tags) && card.tags.length) {
+          const tagsWrap = document.createElement("div");
+          tagsWrap.className = "gw-tags";
+          card.tags.forEach((t) => {
+            const chip = document.createElement("span");
+            chip.className = "gw-tag";
+            chip.textContent = t;
+            tagsWrap.appendChild(chip);
+          });
+          el.appendChild(tagsWrap);
+        }
+
+        if (state.showClue && card.clue) {
+          const clue = document.createElement("div");
+          clue.className = "gw-clue";
+          clue.textContent = card.clue;
+          el.appendChild(clue);
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "gw-actions";
+
+        const elimBtn = document.createElement("button");
+        elimBtn.type = "button";
+        elimBtn.className = isElim ? "btn-secondary mini-btn" : "btn-outline mini-btn";
+        elimBtn.textContent = isElim ? "Restore" : "Eliminate";
+        elimBtn.addEventListener("click", () => toggleEliminateCard(card));
+
+        const suspBtn = document.createElement("button");
+        suspBtn.type = "button";
+        suspBtn.className = isSusp ? "btn-accent mini-btn" : "btn-outline mini-btn";
+        suspBtn.textContent = isSusp ? "Suspect ✓" : "Suspect";
+        suspBtn.addEventListener("click", () => toggleSuspectCard(card));
+
+        const guessBtn = document.createElement("button");
+        guessBtn.type = "button";
+        guessBtn.className = "btn-primary mini-btn full-span";
+        guessBtn.textContent = "Final Guess";
+        guessBtn.addEventListener("click", () => guessCardAsSecret(card));
+
+        actions.append(elimBtn, suspBtn, guessBtn);
+        el.appendChild(actions);
+        els.gwGrid.appendChild(el);
+      });
+    }
+
+    // Card CRUD & Ordering
+    function resetCardForm() {
+      editingCardId = null;
+      els.cardFormHeading.textContent = "Create New Card";
+      els.saveCardBtn.textContent = "Add Card to Board";
+      els.cancelEditCardBtn.style.display = "none";
+      els.cardTitleInput.value = "";
+      els.cardCategoryInput.value = "";
+      els.cardTagsInput.value = "";
+      els.cardClueInput.value = "";
+      clearDraftImg();
+    }
+
+    function startEditingCard(card) {
+      editingCardId = card.id;
+      els.cardFormHeading.textContent = `Editing: ${card.title}`;
+      els.saveCardBtn.textContent = "Save Card Changes";
+      els.cancelEditCardBtn.style.display = "inline-block";
+      els.cardTitleInput.value = card.title || "";
+      els.cardCategoryInput.value = card.category || "";
+      els.cardTagsInput.value = (card.tags || []).join(", ");
+      els.cardClueInput.value = card.clue || "";
+      clearDraftImg();
+      if (card.imageUrl) {
+        draftImgUrl = card.imageUrl;
+        if (!draftImgUrl.startsWith("data:")) els.cardImgUrlInput.value = draftImgUrl;
+        updateDraftImgPreview();
+      }
+    }
+
+    async function saveCardFromForm() {
+      const title = els.cardTitleInput.value.trim();
+      if (!title) {
+        showToast("Enter a title/name for the card.");
+        return;
+      }
+
+      els.saveCardBtn.disabled = true;
+      els.saveCardBtn.textContent = "Saving...";
+
+      try {
+        const existing = editingCardId ? state.cards.find((c) => c.id === editingCardId) : null;
+        const imgFinal = await resolveCardImage(
+          draftImgFile,
+          els.cardImgUrlInput.value.trim() || draftImgUrl,
+          existing?.imageUrl || ""
+        );
+        const tags = els.cardTagsInput.value
+          .split(/[,|]/)
+          .map((t) => t.trim())
+          .filter(Boolean);
+
+        const payload = {
+          id: editingCardId || `gw-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          title,
+          category: els.cardCategoryInput.value.trim(),
+          tags,
+          clue: els.cardClueInput.value.trim(),
+          imageUrl: imgFinal
+        };
+
+        if (editingCardId) {
+          const idx = state.cards.findIndex((c) => c.id === editingCardId);
+          if (idx >= 0) state.cards[idx] = payload;
+          showToast(`Updated "${title}".`);
+        } else {
+          state.cards.push(payload);
+          boardOrderIds.push(payload.id);
+          if (!state.secretCardId) state.secretCardId = payload.id;
+          showToast(`Added "${title}".`);
+        }
+
+        resetCardForm();
+        renderAll();
+      } catch (e) {
+        showToast("Could not save card.");
+      } finally {
+        els.saveCardBtn.disabled = false;
+        els.saveCardBtn.textContent = editingCardId ? "Save Card Changes" : "Add Card to Board";
+      }
+    }
+
+    function moveCard(idx, delta) {
+      const list = getDisplayedCards();
+      if (state.activeCardsCount > 0) {
+        const copy = [...state.cards];
+        const [moved] = copy.splice(idx, 1);
+        copy.splice(idx + delta, 0, moved);
+        state.cards = copy;
+        syncBoardOrder(false);
+      } else {
+        const ids = [...boardOrderIds];
+        const target = idx + delta;
+        if (target < 0 || target >= ids.length) return;
+        const [moved] = ids.splice(idx, 1);
+        ids.splice(target, 0, moved);
+        boardOrderIds = ids;
+        state.cards = ids.map((id) => state.cards.find((c) => c.id === id)).filter(Boolean);
+      }
+      renderAll();
+    }
+
+    function duplicateCard(idx) {
+      const src = state.cards[idx];
+      if (!src) return;
+      const clone = {
+        ...JSON.parse(JSON.stringify(src)),
+        id: `gw-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        title: `${src.title} (Copy)`
+      };
+      state.cards.splice(idx + 1, 0, clone);
+      boardOrderIds.splice(idx + 1, 0, clone.id);
+      renderAll();
+      showToast("Card duplicated.");
+    }
+
+    function deleteCard(idx) {
+      const removed = state.cards[idx];
+      state.cards.splice(idx, 1);
+      if (removed) {
+        boardOrderIds = boardOrderIds.filter((id) => id !== removed.id);
+        state.eliminatedIds = state.eliminatedIds.filter((id) => id !== removed.id);
+        state.suspectIds = state.suspectIds.filter((id) => id !== removed.id);
+        if (state.secretCardId === removed.id) {
+          state.secretCardId = state.cards[0]?.id || "";
+        }
+        if (editingCardId === removed.id) resetCardForm();
+      }
+      renderAll();
+      showToast("Card deleted.");
+    }
+
+    function renderCardsOrderList() {
+      els.cardsCountLabel.textContent = state.cards.length;
+      els.cardsOrderList.innerHTML = "";
+      state.cards.forEach((card, idx) => {
+        const row = document.createElement("div");
+        row.className = "list-card";
+
+        if (card.imageUrl) {
+          const thumb = document.createElement("img");
+          thumb.src = card.imageUrl;
+          thumb.alt = card.title;
+          thumb.className = "item-thumb";
+          row.appendChild(thumb);
+        }
+
+        const meta = document.createElement("div");
+        meta.className = "item-meta";
+        meta.innerHTML = `
+          <span class="item-title">${idx + 1}. ${card.title}</span>
+          <span class="item-sub">${card.category || "Item"}${(card.tags || []).length ? ` • ${card.tags.join(", ")}` : ""}</span>
+        `;
+
+        const actions = document.createElement("div");
+        actions.className = "item-actions";
+
+        const upBtn = document.createElement("button");
+        upBtn.type = "button";
+        upBtn.className = "btn-outline mini-btn";
+        upBtn.textContent = "↑";
+        upBtn.disabled = idx === 0;
+        upBtn.addEventListener("click", () => moveCard(idx, -1));
+
+        const downBtn = document.createElement("button");
+        downBtn.type = "button";
+        downBtn.className = "btn-outline mini-btn";
+        downBtn.textContent = "↓";
+        downBtn.disabled = idx === state.cards.length - 1;
+        downBtn.addEventListener("click", () => moveCard(idx, 1));
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "btn-secondary mini-btn";
+        editBtn.textContent = "Edit";
+        editBtn.addEventListener("click", () => startEditingCard(card));
+
+        const dupBtn = document.createElement("button");
+        dupBtn.type = "button";
+        dupBtn.className = "btn-outline mini-btn";
+        dupBtn.textContent = "Dup";
+        dupBtn.addEventListener("click", () => duplicateCard(idx));
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-danger mini-btn";
+        delBtn.textContent = "×";
+        delBtn.addEventListener("click", () => deleteCard(idx));
+
+        actions.append(upBtn, downBtn, editBtn, dupBtn, delBtn);
+        row.append(meta, actions);
+        els.cardsOrderList.appendChild(row);
+      });
+    }
+
+    // Firestore Multiple Saves
+    async function fetchAllSaves() {
+      try {
+        const q = query(collection(db, SAVES_COLLECTION), orderBy("updatedAt", "desc"));
+        const snap = await getDocs(q);
+        savedSlots = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        els.cloudStatusText.textContent = `Firestore (${firebaseConfig.projectId}) • ${savedSlots.length} saved load(s)`;
+        renderSavesList();
+      } catch (e) {
+        console.error(e);
+        els.cloudStatusText.textContent = "Firestore unavailable — check rules/connection";
+        els.savesList.innerHTML = `<div class="item-sub">Could not load saves from Firestore.</div>`;
+      }
+    }
+
+    async function createNewSave() {
+      const typed = els.saveSlotNameInput.value.trim();
+      const name = typed || `${state.boardTitle} #${savedSlots.length + 1}`;
+      const now = new Date().toISOString();
+      const refDoc = doc(collection(db, SAVES_COLLECTION));
+
+      els.createSaveSlotBtn.disabled = true;
+      try {
+        await setDoc(refDoc, {
+          name,
+          createdAt: now,
+          updatedAt: now,
+          state: JSON.parse(JSON.stringify(state)),
+          boardOrderIds: [...boardOrderIds]
+        });
+        els.saveSlotNameInput.value = "";
+        await fetchAllSaves();
+        showToast(`Saved "${name}" without affecting other saves.`);
+      } catch (e) {
+        console.error(e);
+        showToast("Error saving to Firestore.");
+      } finally {
+        els.createSaveSlotBtn.disabled = false;
+      }
+    }
+
+    function openSavedSlot(slot) {
+      if (!slot?.state) return;
+      const cloned = JSON.parse(JSON.stringify(slot.state));
+      state = {
+        ...state,
+        ...cloned,
+        cards: Array.isArray(cloned.cards) ? cloned.cards : JSON.parse(JSON.stringify(MIXED_PRESET)),
+        eliminatedIds: Array.isArray(cloned.eliminatedIds) ? cloned.eliminatedIds : [],
+        suspectIds: Array.isArray(cloned.suspectIds) ? cloned.suspectIds : [],
+        colors: { ...state.colors, ...(cloned.colors || {}) }
+      };
+      boardOrderIds = Array.isArray(slot.boardOrderIds) ? [...slot.boardOrderIds] : state.cards.map((c) => c.id);
+      els.boardTitleInput.value = state.boardTitle || "";
+      applyColorsToDom();
+      renderAll();
+      showToast(`Opened "${slot.name || "Save"}".`);
+    }
+
+    async function overwriteSavedSlot(slot) {
+      if (!slot?.id) return;
+      try {
+        await setDoc(
+          doc(db, SAVES_COLLECTION, slot.id),
+          {
+            updatedAt: new Date().toISOString(),
+            state: JSON.parse(JSON.stringify(state)),
+            boardOrderIds: [...boardOrderIds]
+          },
+          { merge: true }
+        );
+        await fetchAllSaves();
+        showToast(`Updated "${slot.name || "Save"}".`);
+      } catch (e) {
+        showToast("Could not overwrite save.");
+      }
+    }
+
+    async function deleteSavedSlot(slotId) {
+      if (!slotId) return;
+      try {
+        await deleteDoc(doc(db, SAVES_COLLECTION, slotId));
+        savedSlots = savedSlots.filter((s) => s.id !== slotId);
+        renderSavesList();
+        showToast("Save deleted.");
+      } catch (e) {
+        showToast("Could not delete save.");
+      }
+    }
+
+    function renderSavesList() {
+      els.savesList.innerHTML = "";
+      if (!savedSlots.length) {
+        els.savesList.innerHTML = `<div class="item-sub">No saved loads in Firestore yet.</div>`;
+        return;
+      }
+      savedSlots.forEach((slot) => {
+        const card = document.createElement("div");
+        card.className = "list-card";
+
+        const meta = document.createElement("div");
+        meta.className = "item-meta";
+        const totalCards = slot.state?.cards?.length ?? 0;
+        const pts = slot.state?.score ?? 0;
+        const dt = formatDate(slot.updatedAt);
+        meta.innerHTML = `
+          <span class="item-title">${slot.name || "Untitled Save"}</span>
+          <span class="item-sub">${totalCards} cards • ${pts} pts${dt ? ` • ${dt}` : ""}</span>
+        `;
+
+        const actions = document.createElement("div");
+        actions.className = "item-actions";
+
+        const openBtn = document.createElement("button");
+        openBtn.type = "button";
+        openBtn.className = "btn-secondary mini-btn";
+        openBtn.textContent = "Open";
+        openBtn.addEventListener("click", () => openSavedSlot(slot));
+
+        const overBtn = document.createElement("button");
+        overBtn.type = "button";
+        overBtn.className = "btn-outline mini-btn";
+        overBtn.textContent = "Save Here";
+        overBtn.addEventListener("click", () => overwriteSavedSlot(slot));
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-danger mini-btn";
+        delBtn.textContent = "×";
+        delBtn.addEventListener("click", () => deleteSavedSlot(slot.id));
+
+        actions.append(openBtn, overBtn, delBtn);
+        card.append(meta, actions);
+        els.savesList.appendChild(card);
+      });
+    }
+
+    function renderAll() {
+      renderHUD();
+      renderBoard();
+      renderCardsOrderList();
+      renderSavesList();
+    }
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${target}`));
+      });
+    });
+
+    // Events
+    els.soundToggleBtn.addEventListener("click", () => {
+      state.soundEnabled = !state.soundEnabled;
+      renderHUD();
+    });
+
+    els.resetTimerTopBtn.addEventListener("click", resetTimer);
+    els.resetTimerTabBtn.addEventListener("click", resetTimer);
+
+    const togglePause = () => {
+      state.timerPaused = !state.timerPaused;
+      renderTimerDisplay();
+    };
+    els.pauseTimerTopBtn.addEventListener("click", togglePause);
+    els.togglePauseTabBtn.addEventListener("click", togglePause);
+
+    els.pickSecretBtn.addEventListener("click", () => pickRandomSecret(false));
+
+    els.addQuestionBtn.addEventListener("click", () => {
+      state.questionsCount += 1;
+      playSound("flip");
+      renderHUD();
+    });
+
+    els.restoreAllBtn.addEventListener("click", () => {
+      state.eliminatedIds = [];
+      state.suspectIds = [];
+      playSound("flip");
+      renderAll();
+      showToast("All cards restored.");
+    });
+
+    els.newRoundBtn.addEventListener("click", () => startNewRound(state.shuffleOnRound));
+
+    els.toggleRevealSecretBtn.addEventListener("click", () => {
+      state.revealSecret = !state.revealSecret;
+      playSound("flip");
+      renderHUD();
+    });
+
+    els.awardRoundBtn.addEventListener("click", () => {
+      state.score += 25;
+      playSound("win");
+      triggerBannerFx("win");
+      renderHUD();
+      showToast("+25 points awarded!");
+    });
+
+    els.updateBoardTitleBtn.addEventListener("click", () => {
+      const t = els.boardTitleInput.value.trim();
+      if (t) {
+        state.boardTitle = t;
+        renderHUD();
+        showToast("Board title updated.");
+      }
+    });
+
+    els.cancelEditCardBtn.addEventListener("click", resetCardForm);
+    els.saveCardBtn.addEventListener("click", saveCardFromForm);
+
+    els.cardImgUrlInput.addEventListener("input", () => {
+      if (els.cardImgUrlInput.value.trim()) {
+        draftImgFile = null;
+        draftImgUrl = "";
+        els.cardImgFileInput.value = "";
+      }
+      updateDraftImgPreview();
+    });
+
+    els.cardImgFileInput.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      draftImgFile = file;
+      els.cardImgUrlInput.value = "";
+      draftImgUrl = await fileToCompressedDataUrl(file, 320, 0.75);
+      updateDraftImgPreview();
+    });
+
+    els.clearCardDraftImgBtn.addEventListener("click", clearDraftImg);
+
+    els.loadMixedPresetBtn.addEventListener("click", () => {
+      state.cards = JSON.parse(JSON.stringify(MIXED_PRESET));
+      state.boardTitle = "Mystery Board (People, Places, Things & Tenses)";
+      els.boardTitleInput.value = state.boardTitle;
+      resetCardForm();
+      startNewRound(false);
+      showToast("Mixed sample loaded.");
+    });
+
+    els.loadTensesPresetBtn.addEventListener("click", () => {
+      state.cards = JSON.parse(JSON.stringify(TENSES_PRESET));
+      state.boardTitle = "Guess the Verb Tense";
+      els.boardTitleInput.value = state.boardTitle;
+      resetCardForm();
+      startNewRound(false);
+      showToast("Verb tenses sample loaded.");
+    });
+
+    els.activeCardsCountInput.addEventListener("change", (e) => {
+      state.activeCardsCount = Math.max(0, parseInt(e.target.value, 10) || 0);
+      renderAll();
+    });
+
+    els.gridColsSelect.addEventListener("change", (e) => {
+      state.gridCols = parseInt(e.target.value, 10) || 4;
+      renderBoard();
+    });
+
+    els.showCategoryCheckbox.addEventListener("change", (e) => {
+      state.showCategory = e.target.checked;
+      renderBoard();
+    });
+
+    els.showTagsCheckbox.addEventListener("change", (e) => {
+      state.showTags = e.target.checked;
+      renderBoard();
+    });
+
+    els.showClueCheckbox.addEventListener("change", (e) => {
+      state.showClue = e.target.checked;
+      renderBoard();
+    });
+
+    els.shuffleOnRoundCheckbox.addEventListener("change", (e) => {
+      state.shuffleOnRound = e.target.checked;
+    });
+
+    els.modeStopwatchBtn.addEventListener("click", () => {
+      state.timerMode = "stopwatch";
+      state.elapsedSeconds = 0;
+      renderAll();
+    });
+
+    els.modeCountdownBtn.addEventListener("click", () => {
+      state.timerMode = "countdown";
+      state.remainingSeconds = Math.max(1, state.countdownMinutes) * 60;
+      renderAll();
+    });
+
+    els.applyCountdownBtn.addEventListener("click", () => {
+      const mins = Math.max(1, Math.min(120, parseInt(els.countdownMinutesInput.value, 10) || 4));
+      state.countdownMinutes = mins;
+      state.timerMode = "countdown";
+      state.remainingSeconds = mins * 60;
+      state.timerPaused = false;
+      renderAll();
+      showToast(`Countdown set to ${mins} min.`);
+    });
+
+    els.createSaveSlotBtn.addEventListener("click", createNewSave);
+    els.refreshSavesBtn.addEventListener("click", () => {
+      fetchAllSaves();
+      showToast("Refreshing saves...");
+    });
+
+    els.resetGothicPaletteBtn.addEventListener("click", () => {
+      COLOR_FIELDS.forEach((f) => {
+        state.colors[f.key] = f.defaultHex;
+      });
+      applyColorsToDom();
+      showToast("Restored Gothic Palette.");
+    });
+
+    // Init
+    els.boardTitleInput.value = state.boardTitle;
+    applyColorsToDom();
+    syncBoardOrder(false);
+    if (!state.secretCardId && state.cards.length) {
+      state.secretCardId = state.cards[0].id;
+    }
+    renderAll();
+    startTimerLoop();
+    fetchAllSaves();
+  </script>
+</body>
+</html>
